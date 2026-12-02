@@ -1,6 +1,7 @@
 // Android library: SDK levels, explicit public API, ktlint, lint, unit-test coverage.
 plugins {
     id("com.android.library")
+    id("factory.guards")
     id("org.jlleitschuh.gradle.ktlint")
 }
 

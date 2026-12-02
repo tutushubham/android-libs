@@ -1,0 +1,118 @@
+package guards
+
+import org.gradle.testkit.runner.GradleRunner
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+/** Each guard runs in a throwaway fixture project, once passing and once deliberately violating. */
+class GuardFixtureTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private fun runner(task: String, files: Map<String, String>): GradleRunner {
+        files.forEach { (path, text) ->
+            folder.root.resolve(path).apply { parentFile.mkdirs() }.writeText(text)
+        }
+        folder.root.resolve("settings.gradle.kts").writeText("rootProject.name = \"fixture\"")
+        folder.root.resolve("build.gradle.kts").writeText(
+            """
+            plugins { id("factory.guards") }
+            $task
+            """.trimIndent(),
+        )
+        return GradleRunner.create().withProjectDir(folder.root).withPluginClasspath().withArguments("guard", "-q")
+    }
+
+    private fun manifest(body: String, module: String = "access") =
+        runner(
+            """
+            tasks.register<guards.ManifestGuard>("guard") {
+                module.set("$module")
+                manifest.set(file("AndroidManifest.xml"))
+            }
+            """.trimIndent(),
+            mapOf(
+                "AndroidManifest.xml" to
+                    "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">$body</manifest>",
+            ),
+        )
+
+    private fun permission(name: String) = "<uses-permission android:name=\"$name\" />"
+
+    private fun dependencies(module: String, vararg components: String) =
+        runner(
+            """
+            tasks.register<guards.DependencyGuard>("guard") {
+                module.set("$module")
+                components.set(setOf(${components.joinToString { "\"$it\"" }}))
+            }
+            """.trimIndent(),
+            emptyMap(),
+        )
+
+    private fun copy(text: String) =
+        runner(
+            """
+            tasks.register<guards.CopyGuard>("guard") {
+                module.set("safety")
+                resources.from("src/main/res/values/strings.xml")
+                allowed.set(emptySet<String>())
+            }
+            """.trimIndent(),
+            mapOf("src/main/res/values/strings.xml" to "<resources><string name=\"title\">$text</string></resources>"),
+        )
+
+    private fun assertFails(runner: GradleRunner, expected: String) {
+        val output = runner.buildAndFail().output
+        assertTrue(output, output.contains(expected))
+    }
+
+    @Test
+    fun manifestPassesWithAllowedPermission() {
+        manifest(permission("android.permission.WRITE_SETTINGS")).build()
+    }
+
+    @Test
+    fun manifestFailsOnBannedPermission() {
+        assertFails(manifest(permission("android.permission.QUERY_ALL_PACKAGES")), "QUERY_ALL_PACKAGES")
+    }
+
+    @Test
+    fun manifestAllowsInternetOnlyInAdsAdapter() {
+        manifest(permission("android.permission.INTERNET"), module = "ads-admob").build()
+        assertFails(manifest(permission("android.permission.INTERNET")), "INTERNET")
+    }
+
+    @Test
+    fun dependenciesPassDownwards() {
+        dependencies("safety", ":model", ":prefs", ":haptics", "org.jetbrains.kotlin:kotlin-stdlib").build()
+    }
+
+    @Test
+    fun dependenciesFailUpwards() {
+        assertFails(dependencies("model", ":prefs"), "above L0")
+    }
+
+    @Test
+    fun dependenciesFailOnDiAndAdSdk() {
+        assertFails(dependencies("prefs", "com.google.dagger:hilt-android"), "banned dependency")
+        assertFails(dependencies("ads-ui", "com.google.android.gms:play-services-ads"), "banned dependency")
+    }
+
+    @Test
+    fun dependenciesFailOnUnknownModule() {
+        assertFails(dependencies("mystery"), "has no layer")
+    }
+
+    @Test
+    fun copyPassesWithHonestText() {
+        copy("Freed 312 MB (measured)").build()
+    }
+
+    @Test
+    fun copyFailsOnBoosterWording() {
+        assertFails(copy("Boost your phone"), "copyGuard")
+    }
+}
