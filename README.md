@@ -20,7 +20,12 @@ Layout, dependency rules, versioning and publishing are decided in phone-optimiz
 ./gradlew :model:check     # one module alone, as CI does
 ./gradlew ktlintFormat     # fix style
 ```
-Requires JDK 21 and the Android SDK (`ANDROID_HOME` set).
+Requires JDK 21 and the Android SDK (`ANDROID_HOME` set). The first test run downloads Robolectric's Android runtime (about 210 MB) and the screenshot renderer (about 115 MB).
+
+## UI and screenshot tests
+- Behaviour tests: apply `factory.ui-test`; Compose tests run on the JVM with Robolectric in `src/test`.
+- Screenshot tests: apply `factory.screenshot` (apps only so far); `@PreviewTest` functions in `src/screenshotTest`, validated by `check`.
+- After an intended visual change: `./gradlew :catalog:updateDebugScreenshotTestDefaultTestSuite`. Commit new reference images only after the owner has seen them.
 
 ## Guards
 `check` fails on a rule break (`build-logic/src/main/kotlin/guards/`):

@@ -1,6 +1,8 @@
 plugins {
     id("factory.android-app")
     id("factory.compose")
+    id("factory.ui-test")
+    id("factory.screenshot")
 }
 
 android {
