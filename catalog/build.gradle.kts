@@ -1,0 +1,19 @@
+plugins {
+    id("factory.android-app")
+    id("factory.compose")
+}
+
+android {
+    namespace = "io.github.tutushubham.catalog"
+
+    defaultConfig {
+        applicationId = "io.github.tutushubham.catalog"
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+}
+
+dependencies {
+    implementation(project(":model"))
+    implementation(libs.androidx.activity.compose)
+}
