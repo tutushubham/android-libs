@@ -26,6 +26,7 @@ Requires JDK 21 and the Android SDK (`ANDROID_HOME` set).
 1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`.
 2. Add a README of its contract, tests and a catalog entry.
 3. CI picks it up from `./gradlew listModules`.
+4. Add or update the module in the factory's `registry/modules.yml` (purpose, usage doc, version, maturity) so other apps can find it.
 
 ## Rules
 Feature branches only. No app identity or Hilt/Koin in libraries. New dependencies are vetted first and recorded in `docs/tech-stack.md`. No secrets in the repo.
