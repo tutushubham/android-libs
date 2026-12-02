@@ -1,5 +1,6 @@
 plugins {
     id("factory.android-library")
+    id("factory.compose")
     id("factory.publish")
 }
 
@@ -11,4 +12,6 @@ android {
 
 dependencies {
     api(project(":model"))
+    api(platform(libs.androidx.compose.bom))
+    api(libs.androidx.compose.ui.tooling.preview)
 }

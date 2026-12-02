@@ -12,8 +12,12 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | compileSdk / targetSdk / minSdk | 37.2 / 36 / 31 |
 | ktlint (plugin / tool) | 14.2.0 / 1.8.0 |
 | Tests | JUnit 4.13.2; JaCoCo for coverage reports |
+| Compose behaviour tests | Robolectric 4.18.1 (MIT) with `ui-test-junit4` |
+| Screenshot tests | Compose Preview Screenshot Testing 0.0.1-alpha17 (Google, experimental), AGP test suite |
 
 `build-logic` depends on the Gradle plugin artifacts of AGP, Kotlin, the Compose compiler and ktlint (the same plugins the template applied directly).
+
+`android preview list/render` works on this setup for `@Preview` functions in a module's main source set, but the first render downloads about 340 MB into `~/.android/cli/packs`. The build and CI do not use it; screenshot tests cover the need.
 
 ## Official Android skills
 Installed in `.claude/skills/`: `android-cli`, `testing-setup`. Others are added when a module needs them.

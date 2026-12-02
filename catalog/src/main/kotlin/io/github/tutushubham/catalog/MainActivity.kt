@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun CatalogIndex(entries: List<CatalogEntry>) {
+fun CatalogIndex(entries: List<CatalogEntry>) {
     Scaffold { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = padding) {
             items(entries, key = { it.id.value }) { entry ->
