@@ -22,6 +22,14 @@ Layout, dependency rules, versioning and publishing are decided in phone-optimiz
 ```
 Requires JDK 21 and the Android SDK (`ANDROID_HOME` set).
 
+## Guards
+`check` fails on a rule break (`build-logic/src/main/kotlin/guards/`):
+- `manifestGuard*`: no Play-problematic permission or accessibility service in a merged manifest; `INTERNET` and `AD_ID` only in `ads-admob`.
+- `dependencyGuard*`: a module depends only on its own layer or lower; `testing` is test-only; no Hilt/Koin, ad, billing, analytics or network SDK.
+- `copyGuard`: no booster or alarm wording in string resources.
+
+`./gradlew -p build-logic test` runs each guard against a passing and a violating fixture project. A new module needs its layer in `DependencyGuard.LAYERS`.
+
 ## Adding a module
 1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`.
 2. Add a README of its contract, tests and a catalog entry.

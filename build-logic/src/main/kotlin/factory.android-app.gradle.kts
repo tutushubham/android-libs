@@ -1,6 +1,7 @@
 // Sample app (catalog): SDK levels and ktlint. Not published.
 plugins {
     id("com.android.application")
+    id("factory.guards")
     id("org.jlleitschuh.gradle.ktlint")
 }
 

@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("org.jetbrains.kotlin.jvm")
     id("com.android.lint")
+    id("factory.guards")
     id("org.jlleitschuh.gradle.ktlint")
     jacoco
 }

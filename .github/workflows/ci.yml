@@ -26,7 +26,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6.4.1
-      - name: Build, unit tests, lint, ktlint, local publication check
+      - name: Guard tests (passing and violating fixtures)
+        run: ./gradlew -p build-logic test
+      - name: Build, unit tests, lint, ktlint, guards, local publication check
         run: ./gradlew build publishToMavenLocal
       - name: List modules
         id: modules
