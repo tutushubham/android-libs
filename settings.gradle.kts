@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -20,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "android-template"
-include(":app")
+rootProject.name = "android-libs"
+include(":model", ":testing", ":catalog")

@@ -1,18 +1,31 @@
-# android-template
+# android-libs
 
-Reusable Android template for the AI factory: Kotlin + Jetpack Compose, one `app` module, one screen, one ViewModel, unit tests, ktlint and CI.
+Reusable Android libraries built by the AI factory. Each module is a separate Gradle project with its own version, tests and README, published as `io.github.tutushubham:<module>`. First consumer: [phone-optimizer](https://github.com/tutushubham/phone-optimizer).
+
+Status: skeleton. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
+
+## Modules
+| Module | Kind | Content |
+|---|---|---|
+| `model` | pure Kotlin | Shared types (`model/README.md`) |
+| `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
+| `catalog` | sample app, not published | One row or screen per library |
+| `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |
+
+Layout, dependency rules, versioning and publishing are decided in phone-optimizer's `docs/architecture.md` (sections 2 and 3) and `docs/testing-strategy.md`.
 
 ## Build and test
 ```
-./gradlew build test lint
+./gradlew build            # all modules: unit tests, Android Lint, ktlint, catalog APK
+./gradlew :model:check     # one module alone, as CI does
+./gradlew ktlintFormat     # fix style
 ```
-Requires JDK 21 and the Android SDK (`ANDROID_HOME` set). `build` includes `ktlintCheck`; fix style issues with `./gradlew ktlintFormat`. Versions and rationale: `docs/tech-stack.md`.
+Requires JDK 21 and the Android SDK (`ANDROID_HOME` set).
 
-CI (`.github/workflows/ci.yml`) runs the same command on every pull request and on pushes to `main`.
+## Adding a module
+1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`.
+2. Add a README of its contract, tests and a catalog entry.
+3. CI picks it up from `./gradlew listModules`.
 
-## How factory agents use this template
-1. Create a new project repo from this template (GitHub "Use this template" or copy the files), then rename the package `dev.aifactory.template`, `applicationId` and `namespace` in `app/build.gradle.kts`.
-2. Work on a feature branch; never commit to `main`.
-3. Before handing off or opening a PR, run `./gradlew build test lint` and record the result in the task issue. CI must be green.
-4. Add dependencies only after the factory vetting check (license, maintenance, security, size); put versions in `gradle/libs.versions.toml` and record the choice in `docs/tech-stack.md`.
-5. Never commit keystores, `local.properties` or secrets (git-ignored by default).
+## Rules
+Feature branches only. No app identity or Hilt/Koin in libraries. New dependencies are vetted first and recorded in `docs/tech-stack.md`. No secrets in the repo.
