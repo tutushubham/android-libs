@@ -8,6 +8,7 @@ Status: skeleton. Nothing is published or released yet. Board: https://github.co
 | Module | Kind | Content |
 |---|---|---|
 | `model` | pure Kotlin | Shared types (`model/README.md`) |
+| `designsystem` | Android library (L1) | Tokens, theme, status roles (`designsystem/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
 | `catalog` | sample app, not published | One row or screen per library |
 | `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |
