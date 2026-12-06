@@ -8,4 +8,9 @@
     <string name="ds_state_needed">Needed</string>
     <string name="ds_state_unavailable">Unavailable</string>
     <string name="ds_state_blocked">Blocked</string>
+    <string name="ds_ad_label">Ad</string>
+    <string name="ds_ad_description">Advertisement</string>
+    <string name="ds_cancel">Cancel</string>
+    <string name="ds_selected">Selected</string>
+    <string name="ds_not_selected">Not selected</string>
 </resources>

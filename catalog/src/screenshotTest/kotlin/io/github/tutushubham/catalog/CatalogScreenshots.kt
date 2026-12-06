@@ -58,4 +58,32 @@ class CatalogScreenshots {
     fun ComponentsRtlPreview() {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Themed { ComponentsScreen() } }
     }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1000, showBackground = true)
+    @Composable
+    fun ListsPreview() {
+        Themed { ListsScreen(initial = setOf("Item A", "Item D")) }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1400, showBackground = true, fontScale = 2f)
+    @Composable
+    fun ListsLargeFontPreview() {
+        Themed { ListsScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 900, showBackground = true)
+    @Composable
+    fun AdSlotPreview() {
+        Themed { AdSlotScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1500, showBackground = true, fontScale = 2f)
+    @Composable
+    fun AdSlotLargeFontPreview() {
+        Themed { AdSlotScreen() }
+    }
 }

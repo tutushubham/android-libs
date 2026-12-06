@@ -1,0 +1,150 @@
+package io.github.tutushubham.designsystem
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class ListsAndSheetsTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private fun show(
+        fontScale: Float = 1f,
+        content: @Composable () -> Unit,
+    ) = rule.setContent {
+        DsTheme(neutralColorScheme(false), darkTheme = false, reducedMotion = true) {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) { content() }
+        }
+    }
+
+    private val groups =
+        listOf(
+            SelectableGroup(
+                "Group A",
+                listOf(SelectableItem("a1"), SelectableItem("a2"), SelectableItem("a3", lockedReason = "In use")),
+            ),
+        )
+
+    @Composable
+    private fun list(selected: MutableState<Set<String>>) =
+        SelectableList(
+            groups = groups,
+            selected = selected.value,
+            onSelectionChange = { selected.value = it },
+            row = { Text("row ${it.key}") },
+            totals = { Text("Total") },
+        )
+
+    @Test
+    fun rowsToggleAndTotalsShow() {
+        val selected = mutableStateOf(emptySet<String>())
+        show { list(selected) }
+        rule.onNodeWithText("Total").assertIsDisplayed()
+        rule.onNodeWithText("row a1").performClick()
+        assertEquals(setOf("a1"), selected.value)
+        rule.onNodeWithText("row a1").performClick()
+        assertEquals(emptySet<String>(), selected.value)
+    }
+
+    @Test
+    fun lockedRowShowsItsReasonAndCannotBeSelected() {
+        val selected = mutableStateOf(emptySet<String>())
+        show { list(selected) }
+        rule.onNodeWithText("In use").assertIsDisplayed()
+        rule.onNodeWithText("row a3").assertIsNotEnabled()
+        rule.onNodeWithText("row a3").performClick()
+        assertFalse("a3" in selected.value)
+    }
+
+    @Test
+    fun groupSelectsOnlyUnlockedRows() {
+        val selected = mutableStateOf(emptySet<String>())
+        show { list(selected) }
+        rule.onNodeWithText("Group A").performClick()
+        assertEquals(setOf("a1", "a2"), selected.value)
+        rule.onNodeWithText("Group A").performClick()
+        assertEquals(emptySet<String>(), selected.value)
+    }
+
+    @Test
+    fun adSlotShowsLabelAndContent() {
+        show { AdSlotFrame(content = { Text("creative") }) }
+        rule.onNodeWithText("Ad").assertIsDisplayed()
+        rule.onNodeWithText("creative").assertIsDisplayed()
+    }
+
+    @Test
+    fun adSlotWithoutContentHasNoFrameAndNoLabel() {
+        show { AdSlotFrame(content = null) }
+        rule.onNodeWithText("Ad").assertDoesNotExist()
+    }
+
+    @Test
+    fun adSlotWithEmptyContentCollapsesToZeroHeight() {
+        show { AdSlotFrame(modifier = Modifier.testTag("slot"), content = { Box(Modifier) }) }
+        rule.onNodeWithTag("slot").assertHeightIsEqualTo(0.dp)
+    }
+
+    @Test
+    fun adSlotLabelCanBeReplaced() {
+        show { AdSlotFrame(label = "Sponsored", content = { Box(Modifier.height(50.dp)) { Text("creative") } }) }
+        rule.onNodeWithText("Sponsored").assertIsDisplayed()
+    }
+
+    @Test
+    fun confirmButtonRepeatsTheVerbAndActionsFire() {
+        var confirmed = false
+        var cancelled = false
+        show {
+            ConfirmSheetContent(
+                verb = "Delete 12 files",
+                summary = listOf("48 MB will be removed"),
+                onConfirm = { confirmed = true },
+                onCancel = { cancelled = true },
+                notAffected = "Other files are not touched",
+                undoNote = "This cannot be undone",
+            )
+        }
+        assertEquals(2, rule.onAllNodesWithText("Delete 12 files").fetchSemanticsNodes().size)
+        rule.onNodeWithText("48 MB will be removed").assertIsDisplayed()
+        rule.onNodeWithText("Other files are not touched").assertIsDisplayed()
+        rule.onNodeWithText("This cannot be undone").assertIsDisplayed()
+        rule.onNode(hasText("Delete 12 files") and hasClickAction()).performClick()
+        rule.onNodeWithText("Cancel").performClick()
+        assertTrue(confirmed && cancelled)
+    }
+
+    @Test
+    fun confirmSheetShowsAtLargeFont() {
+        show(fontScale = 2f) { ConfirmSheet("Delete 12 files", listOf("48 MB"), onConfirm = {}, onDismiss = {}) }
+        rule.onNodeWithText("48 MB").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+}
