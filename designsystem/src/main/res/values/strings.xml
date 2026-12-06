@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_source_reported">Reported by phone</string>
+    <string name="ds_source_measured">Measured</string>
+    <string name="ds_source_estimate">Estimate</string>
+    <string name="ds_source_unavailable">Not reported</string>
+    <string name="ds_state_granted">Granted</string>
+    <string name="ds_state_needed">Needed</string>
+    <string name="ds_state_unavailable">Unavailable</string>
+    <string name="ds_state_blocked">Blocked</string>
+</resources>

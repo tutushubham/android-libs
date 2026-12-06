@@ -4,6 +4,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import io.github.tutushubham.designsystem.DsTheme
+import io.github.tutushubham.designsystem.neutralColorScheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,5 +24,18 @@ class CatalogIndexTest {
             compose.onNodeWithText(it.id.value).assertIsDisplayed()
             compose.onNodeWithText(it.summary).assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun screensRenderTheirContent() {
+        compose.setContent {
+            DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) {
+                TokensScreen()
+                ComponentsScreen()
+            }
+        }
+
+        compose.onNodeWithText("Status roles").assertExists()
+        compose.onNodeWithText("StateCard").assertExists()
     }
 }
