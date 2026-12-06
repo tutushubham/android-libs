@@ -21,6 +21,10 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `ConfirmSheet(verb, summary, onConfirm, onDismiss, notAffected, undoNote)`, `ConfirmSheetContent` | Final confirmation; Cancel first, confirm button repeats the verb. The sheet uses an experimental Material 3 API internally, so callers need no opt-in |
 | `AdSlotFrame(modifier, label, content)` | Outline, label top-start, content slot; zero size when `content` is null or measures zero height. No ad type |
 
+| `AdaptiveInfo.of(width, height, fold)`, `rememberAdaptiveInfo()` | `WidthClass`, `HeightClass`, `Posture` (Flat, Book, Tabletop) and the `Fold`; classes per ux-flows 6.1 |
+| `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider` |
+| `HingeSafe(modifier, info) { }` | Lays content out in the larger side of a separating or occluding fold, never across the safe zone (fold bounds plus 16dp); the scope gives bounds and safe zone in local coordinates |
+
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
 
 Tests: `./gradlew :designsystem:check` (contrast of every status and scheme pair, theme behaviour under Robolectric).
