@@ -21,4 +21,12 @@ val catalogEntries =
             FeatureId("designsystem: components"),
             "Source label, state card, result card, locked badge, empty state.",
         ) { ComponentsScreen() },
+        CatalogEntry(
+            FeatureId("designsystem: lists and sheets"),
+            "Selectable list with locked rows and totals, confirm sheet.",
+        ) { ListsScreen() },
+        CatalogEntry(
+            FeatureId("designsystem: ad slot"),
+            "Ad slot frame with a fake creative, with none, with a long label.",
+        ) { AdSlotScreen() },
     )

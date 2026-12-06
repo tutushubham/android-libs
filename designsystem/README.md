@@ -17,6 +17,9 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row |
 | `LockedBadge(text)` | An item that cannot be selected, with the reason |
 | `EmptyState(title, reason, action)` | Nothing found: what, why, next step |
+| `SelectableList(groups, selected, onSelectionChange, row, totals)`, `SelectableGroup`, `SelectableItem` | Grouped list; group checkbox selects unlocked rows only; a locked row shows its reason and is disabled |
+| `ConfirmSheet(verb, summary, onConfirm, onDismiss, notAffected, undoNote)`, `ConfirmSheetContent` | Final confirmation; Cancel first, confirm button repeats the verb. The sheet uses an experimental Material 3 API internally, so callers need no opt-in |
+| `AdSlotFrame(modifier, label, content)` | Outline, label top-start, content slot; zero size when `content` is null or measures zero height. No ad type |
 
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
 
