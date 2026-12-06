@@ -17,5 +17,6 @@ android {
 
 dependencies {
     implementation(project(":model"))
+    implementation(project(":designsystem"))
     implementation(libs.androidx.activity.compose)
 }

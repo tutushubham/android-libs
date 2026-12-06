@@ -1,6 +1,6 @@
 # designsystem
 
-Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, no DI, no permissions; the public API uses only stable Material 3 APIs. Components arrive in later cards and are listed here as they land.
+Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, no DI, no permissions; the public API uses only stable Material 3 APIs. Further components arrive in later cards and are listed here as they land.
 
 | API | Contract |
 |---|---|
@@ -12,5 +12,12 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `DsTypography`, `DsTabularFigures` | M3 scale; semibold `titleMedium` and `headlineSmall`; tabular figures on `displaySmall` |
 | `systemReducedMotion()`, `dsSpatialSpec()`, `dsEffectsSpec()` | Springs from `MaterialTheme.motionScheme`; a 100 ms fade when animations are off (A5) |
 | `DsTokens.status`, `.spacing`, `.reducedMotion` | Read what `DsTheme` provides |
+| `SourceLabel(source, text)` | Reported / Measured / Estimate, or null for "not reported"; words are `ds_source_*` strings |
+| `StateCard(state, title, body, stateLabel, actions)` | `CardState` Granted / Needed / Unavailable / Blocked by icon and word, announced as the state description |
+| `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row |
+| `LockedBadge(text)` | An item that cannot be selected, with the reason |
+| `EmptyState(title, reason, action)` | Nothing found: what, why, next step |
+
+Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
 
 Tests: `./gradlew :designsystem:check` (contrast of every status and scheme pair, theme behaviour under Robolectric).
