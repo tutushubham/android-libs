@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntRect
 
 /** The fold in the local coordinates of a [HingeSafe]: [bounds] of the fold, [safeZone] 16dp wider (H1). */
 public class HingeSafeScope internal constructor(
@@ -37,16 +38,9 @@ public fun HingeSafe(
     var origin by remember { mutableStateOf(Offset.Zero) }
     val fold = info.fold
     val margin = with(density) { DsTokens.spacing.m.toPx() }.toInt()
-    val bounds =
-        fold?.let {
-            Rect(
-                it.bounds.left - origin.x,
-                it.bounds.top - origin.y,
-                it.bounds.right - origin.x,
-                it.bounds.bottom - origin.y,
-            )
-        }
-    val zone = fold?.safeZone(margin)?.let { Rect(it.left - origin.x, it.top - origin.y, it.right - origin.x, it.bottom - origin.y) }
+    val zones = fold?.localZones(origin, margin)
+    val bounds = zones?.first
+    val zone = zones?.second
     val scope = HingeSafeScope(fold, bounds, zone)
     val avoid = fold != null && fold.avoid && zone != null
     Layout(
@@ -75,4 +69,13 @@ public fun HingeSafe(
         val placeable = measurables.single().measure(inner)
         layout(width, height) { if (vertical) placeable.placeRelative(regionStart, 0) else placeable.placeRelative(0, regionStart) }
     }
+}
+
+/** The fold bounds and its safe zone, translated from window pixels to a container whose window position is [origin]. */
+internal fun Fold.localZones(
+    origin: Offset,
+    margin: Int,
+): Pair<Rect, Rect> {
+    fun IntRect.local() = Rect(left - origin.x, top - origin.y, right - origin.x, bottom - origin.y)
+    return bounds.local() to safeZone(margin).local()
 }
