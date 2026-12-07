@@ -25,7 +25,7 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider` |
 | `HingeSafe(modifier, info) { }` | Lays content out in the larger side of a separating or occluding fold, never across the safe zone (fold bounds plus 16dp); the scope gives bounds and safe zone in local coordinates |
 
-| `TwoPane(first, second, info, scrollPanes)` | Splits at a separating fold's safe zone, else 40% / 60% by width; stacks (halves) if a pane would be under 320dp; 24dp gutters; reading order first then second |
+| `TwoPane(first, second, info, scrollPanes)` | Splits at a separating fold's safe zone, else 40% / 60% by width; stacks (halves) if a pane would be under 320dp, on the fold's wider side when there is one; 24dp gutters; reading order first then second |
 | `TabletopLayout(top, bottom, info)` | Top above and bottom below a horizontal half-open fold; one scrolling column if the top does not fit or the posture is not tabletop |
 
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.

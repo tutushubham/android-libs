@@ -74,8 +74,17 @@ class PanesTest {
     @Test
     fun stacksWhenAFoldLeavesAPaneUnder320() {
         show(book(left = 200)) { panes() }
-        rule.onNodeWithTag("first").assertTopPositionInRootIsEqualTo(24.dp).assertWidthIsEqualTo(852.dp)
-        rule.onNodeWithTag("second").assertTopPositionInRootIsEqualTo(424.dp).assertLeftPositionInRootIsEqualTo(24.dp)
+        // safe zone 184..236, so the stack uses the 664dp right side
+        rule.onNodeWithTag("first").assertTopPositionInRootIsEqualTo(24.dp).assertLeftPositionInRootIsEqualTo(260.dp)
+        rule.onNodeWithTag("second").assertTopPositionInRootIsEqualTo(424.dp).assertWidthIsEqualTo(616.dp)
+    }
+
+    @Test
+    fun stackedPanesNeverCrossAFoldWithBothSidesNarrow() {
+        show(book(left = 295), width = 610) { panes() }
+        // safe zone 279..331: sides of 279 and 279, the stack takes the first
+        rule.onNodeWithTag("first").assertWidthIsEqualTo(231.dp)
+        rule.onNodeWithTag("second").assertWidthIsEqualTo(231.dp).assertLeftPositionInRootIsEqualTo(24.dp)
     }
 
     @Test

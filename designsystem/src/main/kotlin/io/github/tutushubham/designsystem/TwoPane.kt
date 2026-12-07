@@ -27,7 +27,7 @@ private val MinPane = 320.dp
  * Two panes side by side. A fold that separates or occludes sets the boundary: the panes end and start at the
  * fold's safe zone, never a 50/50 guess. Without such a fold the split is by width, the first pane taking 40%
  * but at least 320dp. If either pane would be under 320dp, the panes stack, first above second, each in half
- * the height. Each pane has 24dp gutters and, with [scrollPanes], its own vertical scroll; pass false for
+ * the height; with a fold, the stack stays on its wider side, even if that side is under 320dp. Each pane has 24dp gutters and, with [scrollPanes], its own vertical scroll; pass false for
  * panes that scroll themselves (lazy lists). Screen readers read the first pane, then the second.
  *
  * Which pane is shown when only one fits (list-detail on a phone) is Navigation 3's job, not this layout's.
@@ -84,20 +84,29 @@ public fun TwoPane(
                 b.placeRelative(secondStart, 0)
             }
         } else {
+            // Stacked panes still may not cross a fold (H2): with one, they use its wider side.
+            val onSecondSide = zone != null && secondWidth > firstWidth
+            val stackStart = if (onSecondSide) secondStart else 0
+            val stackWidth =
+                when {
+                    zone == null -> width
+                    onSecondSide -> secondWidth
+                    else -> firstWidth
+                }
             val half = height / 2
             val a =
                 measurables[0].measure(
                     androidx.compose.ui.unit.Constraints
-                        .fixed(width, half),
+                        .fixed(stackWidth, half),
                 )
             val b =
                 measurables[1].measure(
                     androidx.compose.ui.unit.Constraints
-                        .fixed(width, height - half),
+                        .fixed(stackWidth, height - half),
                 )
             layout(width, height) {
-                a.placeRelative(0, 0)
-                b.placeRelative(0, half)
+                a.placeRelative(stackStart, 0)
+                b.placeRelative(stackStart, half)
             }
         }
     }
