@@ -12,6 +12,7 @@ android {
 
 dependencies {
     api(project(":model"))
+    api(project(":designsystem"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui.tooling.preview)
 }

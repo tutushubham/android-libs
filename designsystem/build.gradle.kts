@@ -17,6 +17,7 @@ dependencies {
     api(project(":model"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.window)
+    implementation(libs.androidx.compose.material3.navigation.suite)
 
     testImplementation(libs.androidx.window.testing)
 }

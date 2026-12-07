@@ -29,4 +29,12 @@ val catalogEntries =
             FeatureId("designsystem: ad slot"),
             "Ad slot frame with a fake creative, with none, with a long label.",
         ) { AdSlotScreen() },
+        CatalogEntry(
+            FeatureId("designsystem: adaptive shell"),
+            "Navigation bar or rail by width, list beside a placeholder.",
+        ) { AdaptiveShellScreen() },
+        CatalogEntry(
+            FeatureId("designsystem: posture lab"),
+            "Fold simulator: width, posture, fold position, safe zone.",
+        ) { PostureLabScreen() },
     )

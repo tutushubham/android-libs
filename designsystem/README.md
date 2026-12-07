@@ -28,6 +28,8 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `TwoPane(first, second, info, scrollPanes)` | Splits at a separating fold's safe zone, else 40% / 60% by width; stacks (halves) if a pane would be under 320dp, on the fold's wider side when there is one; 24dp gutters; reading order first then second |
 | `TabletopLayout(top, bottom, info)` | Top above and bottom below a horizontal half-open fold; one scrolling column if the top does not fit or the posture is not tabletop |
 
+| `AdaptiveScaffold(destinations, selected, onSelect, info)`, `DsDestination`, `navigationFor(info)` | Navigation bar on compact width, rail from medium; uses `NavigationSuiteScaffold` |
+
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
 
 Tests: `./gradlew :designsystem:check` (contrast of every status and scheme pair, theme behaviour under Robolectric).

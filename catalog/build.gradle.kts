@@ -18,5 +18,7 @@ android {
 dependencies {
     implementation(project(":model"))
     implementation(project(":designsystem"))
+    implementation(project(":testing"))
+    implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
 }
