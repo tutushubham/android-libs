@@ -1,6 +1,23 @@
 package io.github.tutushubham.catalog
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import io.github.tutushubham.designsystem.AdaptiveInfo
+import io.github.tutushubham.designsystem.TabletopLayout
+import io.github.tutushubham.designsystem.TwoPane
+import io.github.tutushubham.testing.bookFold
+import io.github.tutushubham.testing.tabletopFold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -86,4 +103,67 @@ class CatalogScreenshots {
     fun AdSlotLargeFontPreview() {
         Themed { AdSlotScreen() }
     }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 700, showBackground = true)
+    @Preview(widthDp = 900, heightDp = 500, showBackground = true)
+    @Composable
+    fun AdaptiveShellPreview() {
+        Themed {
+            BoxWithConstraints {
+                AdaptiveShellScreen(info = AdaptiveInfo.of(maxWidth, maxHeight))
+            }
+        }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 610, heightDp = 500, showBackground = true)
+    @Preview(widthDp = 900, heightDp = 500, showBackground = true)
+    @Composable
+    fun BookPreview() {
+        Themed { Folded(book = true) }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 610, heightDp = 500, showBackground = true)
+    @Preview(widthDp = 900, heightDp = 500, showBackground = true)
+    @Composable
+    fun TabletopPreview() {
+        Themed { Folded(book = false) }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 900, heightDp = 900, showBackground = true)
+    @Composable
+    fun PostureLabPreview() {
+        Themed { PostureLabScreen() }
+    }
 }
+
+/** The layouts at full preview size with a simulated 16dp occluding hinge in the middle. */
+@Composable
+private fun Folded(book: Boolean) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val hinge = with(LocalDensity.current) { 16.dp.roundToPx() }
+        val fold = if (book) bookFold(width, height, hinge, true) else tabletopFold(width, height, hinge, true)
+        val info = AdaptiveInfo.of(maxWidth, maxHeight, fold)
+        if (book) {
+            TwoPane(info = info, first = { Region("First pane") }, second = { Region("Second pane") })
+        } else {
+            TabletopLayout(info = info, top = { Region("Top region") }, bottom = { Region("Bottom region") })
+        }
+    }
+}
+
+@Composable
+private fun Region(name: String) {
+    Box(
+        Modifier.fillMaxWidth().height(160.dp).background(MaterialTheme.colorScheme.primaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(name, color = MaterialTheme.colorScheme.onPrimaryContainer)
+    }
+}
+
