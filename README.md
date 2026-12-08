@@ -12,6 +12,7 @@ Status: skeleton. Nothing is published or released yet. Board: https://github.co
 | `prefs` | Android library (L1) | Shared settings on DataStore (`prefs/README.md`) |
 | `device` | Android library (L1) | Read-only battery, memory, display; system screens (`device/README.md`) |
 | `haptics` | Android library (L2) | Haptics and completion sound that respect settings (`haptics/README.md`) |
+| `feature-api` | Android library (L1) | Feature entries, registry and entitlements for an app shell (`feature-api/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
 | `catalog` | sample app, not published | One row or screen per library |
 | `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |
