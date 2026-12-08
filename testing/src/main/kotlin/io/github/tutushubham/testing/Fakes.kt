@@ -1,16 +1,20 @@
 package io.github.tutushubham.testing
 
+import io.github.tutushubham.access.AccessProvider
 import io.github.tutushubham.device.BatteryReader
 import io.github.tutushubham.device.BatteryStatus
 import io.github.tutushubham.device.SystemScreen
 import io.github.tutushubham.device.SystemScreens
 import io.github.tutushubham.haptics.HapticEvent
 import io.github.tutushubham.haptics.Haptics
+import io.github.tutushubham.model.AccessId
+import io.github.tutushubham.model.AccessState
 import io.github.tutushubham.prefs.Settings
 import io.github.tutushubham.prefs.SettingsRepository
 import io.github.tutushubham.prefs.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
 /** A [SettingsRepository] that keeps nothing on disk. */
@@ -57,4 +61,48 @@ public class RecordingHaptics : Haptics {
     override fun perform(event: HapticEvent) {
         events += event
     }
+}
+
+/** An [AccessProvider] the test grants by setting [granted], seen after [refresh] like a real one. */
+public class FakeAccessProvider(
+    override val id: AccessId,
+    public var granted: Boolean = false,
+) : AccessProvider {
+    private val current = MutableStateFlow(read())
+
+    override val state: StateFlow<AccessState> = current
+
+    /** How many times the user was sent to grant it. */
+    public var requests: Int = 0
+        private set
+
+    override fun refresh() {
+        current.value = read()
+    }
+
+    override fun request(): Boolean {
+        requests++
+        return true
+    }
+
+    private fun read() = if (granted) AccessState.Granted else AccessState.Needed
+}
+
+/**
+ * What every [AccessProvider] must do. Start with the access not granted;
+ * [setGranted] changes what the platform answers.
+ */
+public fun verifyAccessProviderContract(
+    provider: AccessProvider,
+    setGranted: (Boolean) -> Unit,
+) {
+    check(provider.state.value == AccessState.Needed) { "Not granted must read Needed, was ${provider.state.value}" }
+    check(provider.request()) { "A needed access must have somewhere to send the user" }
+    setGranted(true)
+    check(provider.state.value == AccessState.Needed) { "State must change only on refresh" }
+    provider.refresh()
+    check(provider.state.value == AccessState.Granted) { "Granted must read Granted, was ${provider.state.value}" }
+    setGranted(false)
+    provider.refresh()
+    check(provider.state.value == AccessState.Needed) { "Revoked must read Needed again, was ${provider.state.value}" }
 }
