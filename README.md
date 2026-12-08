@@ -2,7 +2,7 @@
 
 Reusable Android libraries built by the AI factory. Each module is a separate Gradle project with its own version, tests and README, published as `io.github.tutushubham:<module>`. First consumer: [phone-optimizer](https://github.com/tutushubham/phone-optimizer).
 
-Status: skeleton. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
+Status: early. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
 
 ## Modules
 | Module | Kind | Content |
@@ -18,6 +18,16 @@ Status: skeleton. Nothing is published or released yet. Board: https://github.co
 | `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |
 
 Layout, dependency rules, versioning and publishing are decided in phone-optimizer's `docs/architecture.md` (sections 2 and 3) and `docs/testing-strategy.md`.
+
+## Releasing and using
+Releasing needs the owner's approval. Set the module's `version`, merge, then push the tag `<module>/vX.Y.Z` from `main`: the release workflow checks the module and publishes it to GitHub Packages. Release dependencies first; a release that depends on a SNAPSHOT is refused. `DRY_RUN=1 scripts/release.sh <tag>` runs the checks locally.
+
+A consumer needs:
+- Kotlin at the version in `gradle/libs.versions.toml` on its build classpath (see `consumer-check/build.gradle.kts`); AGP's built-in Kotlin is too old.
+- For published artifacts, the repository `https://maven.pkg.github.com/tutushubham/android-libs` with a token that has `read:packages` (`gpr.user`, `gpr.key` in the user-level `gradle.properties`, never in a repo). A consumer's CI also needs access granted in the package settings.
+- Before anything is published, `includeBuild` of a local clone.
+
+`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. `model` has a public API dump in `model/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
 
 ## Build and test
 ```

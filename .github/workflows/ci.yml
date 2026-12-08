@@ -30,6 +30,10 @@ jobs:
         run: ./gradlew -p build-logic test
       - name: Build, unit tests, lint, ktlint, guards, local publication check
         run: ./gradlew build publishToMavenLocal
+      - name: A separate build can use the published libraries
+        run: ./gradlew -p consumer-check assembleDebug
+      - name: A separate build can use the libraries from source
+        run: ./gradlew -p consumer-check assembleDebug -PfromSource
       - name: List modules
         id: modules
         run: echo "modules=$(./gradlew -q listModules)" >> "$GITHUB_OUTPUT"

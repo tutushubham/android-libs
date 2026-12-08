@@ -1,0 +1,101 @@
+public final class io/github/tutushubham/model/AccessId : java/lang/Enum {
+	public static final field AllFiles Lio/github/tutushubham/model/AccessId;
+	public static final field Elevated Lio/github/tutushubham/model/AccessId;
+	public static final field Media Lio/github/tutushubham/model/AccessId;
+	public static final field UsageAccess Lio/github/tutushubham/model/AccessId;
+	public static final field WriteSettings Lio/github/tutushubham/model/AccessId;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/AccessId;
+	public static fun values ()[Lio/github/tutushubham/model/AccessId;
+}
+
+public final class io/github/tutushubham/model/AccessState : java/lang/Enum {
+	public static final field Blocked Lio/github/tutushubham/model/AccessState;
+	public static final field Granted Lio/github/tutushubham/model/AccessState;
+	public static final field Needed Lio/github/tutushubham/model/AccessState;
+	public static final field Unavailable Lio/github/tutushubham/model/AccessState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/AccessState;
+	public static fun values ()[Lio/github/tutushubham/model/AccessState;
+}
+
+public final class io/github/tutushubham/model/ActionResult {
+	public fun <init> (Lio/github/tutushubham/model/ActionStatus;ILio/github/tutushubham/model/Measurement;)V
+	public synthetic fun <init> (Lio/github/tutushubham/model/ActionStatus;ILio/github/tutushubham/model/Measurement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/tutushubham/model/ActionStatus;
+	public final fun component2 ()I
+	public final fun component3 ()Lio/github/tutushubham/model/Measurement;
+	public final fun copy (Lio/github/tutushubham/model/ActionStatus;ILio/github/tutushubham/model/Measurement;)Lio/github/tutushubham/model/ActionResult;
+	public static synthetic fun copy$default (Lio/github/tutushubham/model/ActionResult;Lio/github/tutushubham/model/ActionStatus;ILio/github/tutushubham/model/Measurement;ILjava/lang/Object;)Lio/github/tutushubham/model/ActionResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getMeasured ()Lio/github/tutushubham/model/Measurement;
+	public final fun getStatus ()Lio/github/tutushubham/model/ActionStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/model/ActionStatus : java/lang/Enum {
+	public static final field Cancelled Lio/github/tutushubham/model/ActionStatus;
+	public static final field Done Lio/github/tutushubham/model/ActionStatus;
+	public static final field Interrupted Lio/github/tutushubham/model/ActionStatus;
+	public static final field Partial Lio/github/tutushubham/model/ActionStatus;
+	public static final field Undone Lio/github/tutushubham/model/ActionStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/ActionStatus;
+	public static fun values ()[Lio/github/tutushubham/model/ActionStatus;
+}
+
+public final class io/github/tutushubham/model/FeatureId {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lio/github/tutushubham/model/FeatureId;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/model/HistoryEntry {
+	public synthetic fun <init> (Ljava/lang/String;Ljava/time/Instant;Lio/github/tutushubham/model/ActionResult;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-2JwCwJ4 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/time/Instant;
+	public final fun component3 ()Lio/github/tutushubham/model/ActionResult;
+	public final fun copy-xEE0Wao (Ljava/lang/String;Ljava/time/Instant;Lio/github/tutushubham/model/ActionResult;)Lio/github/tutushubham/model/HistoryEntry;
+	public static synthetic fun copy-xEE0Wao$default (Lio/github/tutushubham/model/HistoryEntry;Ljava/lang/String;Ljava/time/Instant;Lio/github/tutushubham/model/ActionResult;ILjava/lang/Object;)Lio/github/tutushubham/model/HistoryEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFeature-2JwCwJ4 ()Ljava/lang/String;
+	public final fun getResult ()Lio/github/tutushubham/model/ActionResult;
+	public final fun getTimestamp ()Ljava/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/model/Measurement {
+	public fun <init> (Ljava/lang/Object;Lio/github/tutushubham/model/Source;Ljava/time/Instant;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Lio/github/tutushubham/model/Source;
+	public final fun component3 ()Ljava/time/Instant;
+	public final fun copy (Ljava/lang/Object;Lio/github/tutushubham/model/Source;Ljava/time/Instant;)Lio/github/tutushubham/model/Measurement;
+	public static synthetic fun copy$default (Lio/github/tutushubham/model/Measurement;Ljava/lang/Object;Lio/github/tutushubham/model/Source;Ljava/time/Instant;ILjava/lang/Object;)Lio/github/tutushubham/model/Measurement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSource ()Lio/github/tutushubham/model/Source;
+	public final fun getTimestamp ()Ljava/time/Instant;
+	public final fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/model/Source : java/lang/Enum {
+	public static final field Estimate Lio/github/tutushubham/model/Source;
+	public static final field Measured Lio/github/tutushubham/model/Source;
+	public static final field Reported Lio/github/tutushubham/model/Source;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/Source;
+	public static fun values ()[Lio/github/tutushubham/model/Source;
+}
+
