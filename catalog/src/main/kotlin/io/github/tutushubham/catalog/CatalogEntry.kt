@@ -42,6 +42,10 @@ val catalogEntries =
             "Live battery, memory and display values; system screen buttons.",
         ) { DeviceScreen() },
         CatalogEntry(
+            FeatureId("access"),
+            "State of each special access, and the way to grant it.",
+        ) { AccessScreen() },
+        CatalogEntry(
             FeatureId("prefs and haptics"),
             "Stored settings, every haptic and the completion sound.",
         ) { SettingsScreen() },

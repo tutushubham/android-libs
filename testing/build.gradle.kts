@@ -15,6 +15,7 @@ dependencies {
     api(project(":designsystem"))
     api(project(":haptics"))
     api(project(":device"))
+    api(project(":access"))
     api(project(":prefs"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui.tooling.preview)

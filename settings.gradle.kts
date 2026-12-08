@@ -22,4 +22,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-libs"
-include(":model", ":designsystem", ":prefs", ":device", ":haptics", ":feature-api", ":testing", ":catalog")
+include(":model", ":designsystem", ":prefs", ":device", ":haptics", ":feature-api", ":access", ":testing", ":catalog")

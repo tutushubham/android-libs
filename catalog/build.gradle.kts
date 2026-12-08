@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":haptics"))
     implementation(project(":device"))
     implementation(project(":prefs"))
+    implementation(project(":access"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
 }
