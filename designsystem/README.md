@@ -25,8 +25,8 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider` |
 | `HingeSafe(modifier, info) { }` | Lays content out in the larger side of a separating or occluding fold, never across the safe zone (fold bounds plus 16dp); the scope gives bounds and safe zone in local coordinates |
 
-| `TwoPane(first, second, info, scrollPanes)` | Splits at a separating fold's safe zone, else 40% / 60% by width; stacks (halves) if a pane would be under 320dp, on the fold's wider side when there is one; 24dp gutters; reading order first then second |
-| `TabletopLayout(top, bottom, info)` | Top above and bottom below a horizontal half-open fold; one scrolling column if the top does not fit or the posture is not tabletop |
+| `TwoPane(first, second, info, scrollPanes)` | A separating fold is the boundary: side by side at a vertical one, above and below a horizontal one; else 40% / 60% by width; stacks (halves) if a side-by-side pane would be under 320dp, on the fold's wider side when there is one; first pane on the start side; 24dp gutters; needs a bounded size |
+| `TabletopLayout(top, bottom, info, scrollBottom)` | Top above and bottom below a separating horizontal fold, else one scrolling column; state is kept across folding; `top` must not scroll itself; pass `scrollBottom = false` for a lazy list |
 
 | `AdaptiveScaffold(destinations, selected, onSelect, info)`, `DsDestination`, `navigationFor(info)` | Navigation bar on compact width, rail from medium; uses `NavigationSuiteScaffold` |
 
