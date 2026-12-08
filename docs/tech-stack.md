@@ -20,4 +20,4 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 `android preview list/render` works on this setup for `@Preview` functions in a module's main source set, but the first render downloads about 340 MB into `~/.android/cli/packs`. The build and CI do not use it; screenshot tests cover the need.
 
 ## Official Android skills
-Installed in `.claude/skills/`: `adaptive`, `android-cli`, `testing-setup`, and the review checklists `android-permissions-security`, `jetpack-compose-performance`, `play-policy-insights`. Others are added when a module needs them.
+Installed in `.claude/skills/`: `adaptive`, `android-cli`, `navigation-3`, `testing-setup`, and the review checklists `android-permissions-security`, `jetpack-compose-performance`, `play-policy-insights`. Others are added when a module needs them.

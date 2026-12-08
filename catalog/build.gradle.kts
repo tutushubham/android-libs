@@ -19,6 +19,7 @@ dependencies {
     implementation(project(":model"))
     implementation(project(":designsystem"))
     implementation(project(":testing"))
+    implementation(project(":feature-api"))
     implementation(project(":haptics"))
     implementation(project(":device"))
     implementation(project(":prefs"))

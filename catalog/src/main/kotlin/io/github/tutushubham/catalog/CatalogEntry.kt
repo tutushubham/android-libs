@@ -45,4 +45,8 @@ val catalogEntries =
             FeatureId("prefs and haptics"),
             "Stored settings, every haptic and the completion sound.",
         ) { SettingsScreen() },
+        CatalogEntry(
+            FeatureId("feature-api"),
+            "A home screen and destinations built from a feature registry.",
+        ) { FeaturesScreen() },
     )

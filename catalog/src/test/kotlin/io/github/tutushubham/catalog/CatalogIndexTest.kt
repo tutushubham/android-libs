@@ -68,4 +68,14 @@ class CatalogIndexTest {
             compose.onAllNodes(hasText("Haptic feedback") and isOff()).fetchSemanticsNodes().isNotEmpty()
         }
     }
+
+    @Test
+    fun theRegistryHomeOpensAFeatureAndComesBack() {
+        compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { FeaturesScreen() } }
+
+        compose.onNodeWithText("Battery (PS)").performClick()
+        compose.onNodeWithText("Screen of Battery").assertExists()
+        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithText("Cache (PP)").assertExists()
+    }
 }
