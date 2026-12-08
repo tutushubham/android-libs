@@ -13,8 +13,8 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.LayoutDirection
 
 /** The fold in the local coordinates of a [HingeSafe]: [bounds] of the fold, [safeZone] 16dp wider (H1). */
 public class HingeSafeScope internal constructor(
@@ -47,27 +47,32 @@ public fun HingeSafe(
         content = { Box { scope.content() } },
         modifier = modifier.onGloballyPositioned { origin = it.positionInWindow() },
     ) { measurables, constraints ->
-        val width = constraints.maxWidth
-        val height = constraints.maxHeight
-        if (!avoid || zone == null || !constraints.hasBoundedWidth || !constraints.hasBoundedHeight) {
-            val placeable = measurables.single().measure(constraints)
-            return@Layout layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
-        }
         val vertical = fold?.orientation == FoldOrientation.Vertical
-        val before = (if (vertical) zone.left else zone.top).toInt().coerceIn(0, if (vertical) width else height)
-        val afterStart = (if (vertical) zone.right else zone.bottom).toInt().coerceIn(0, if (vertical) width else height)
-        val after = (if (vertical) width else height) - afterStart
-        val useBefore = before >= after
+        // Only the axis the fold splits needs a bound: a vertical hinge is avoided inside a vertical scroll too.
+        val bounded = if (vertical) constraints.hasBoundedWidth else constraints.hasBoundedHeight
+        if (!avoid || zone == null || !bounded) {
+            val placeable = measurables.single().measure(constraints)
+            return@Layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+        }
+        val size = if (vertical) constraints.maxWidth else constraints.maxHeight
+        val before = (if (vertical) zone.left else zone.top).toInt().coerceIn(0, size)
+        val afterStart = (if (vertical) zone.right else zone.bottom).toInt().coerceIn(0, size)
+        val after = size - afterStart
+        // On a tie take the start side, which is the right one in right-to-left.
+        val useBefore = if (vertical && layoutDirection == LayoutDirection.Rtl) before > after else before >= after
         val regionStart = if (useBefore) 0 else afterStart
         val regionSize = if (useBefore) before else after
         val inner =
             if (vertical) {
-                Constraints(maxWidth = regionSize, maxHeight = height, minWidth = regionSize, minHeight = constraints.minHeight)
+                constraints.copy(minWidth = regionSize, maxWidth = regionSize)
             } else {
-                Constraints(maxWidth = width, maxHeight = regionSize, minWidth = constraints.minWidth, minHeight = regionSize)
+                constraints.copy(minHeight = regionSize, maxHeight = regionSize)
             }
         val placeable = measurables.single().measure(inner)
-        layout(width, height) { if (vertical) placeable.placeRelative(regionStart, 0) else placeable.placeRelative(0, regionStart) }
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+        val height = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
+        // The fold is a physical place, so offsets are not mirrored: place, not placeRelative.
+        layout(width, height) { if (vertical) placeable.place(regionStart, 0) else placeable.place(0, regionStart) }
     }
 }
 
