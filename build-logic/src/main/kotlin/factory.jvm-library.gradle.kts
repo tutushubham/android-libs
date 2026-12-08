@@ -17,6 +17,9 @@ ktlint {
 
 kotlin {
     explicitApi()
+    // Fails the build when the public API differs from the committed api/ dump.
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation()
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
     }
