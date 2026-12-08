@@ -9,6 +9,6 @@ Asking for special access, and knowing whether the app has it. Declares no permi
 | `writeSettingsAccess(context)` | Needs `android.permission.WRITE_SETTINGS` in the app manifest |
 | `usageAccess(context)` | Needs `android.permission.PACKAGE_USAGE_STATS` in the app manifest |
 
-Call `refresh()` when a screen resumes: the user grants these in system settings and nothing announces it. Pass an Activity as `context` to keep the settings page in the app's task.
+Call `refresh()` when a screen resumes: the user grants these in system settings and nothing announces it. Pass an Activity as `context` to keep the settings page in the app's task; then create the providers in that Activity and keep them no longer than it lives (not in a ViewModel or singleton).
 
 For tests use `FakeAccessProvider` and `verifyAccessProviderContract` from `testing`.

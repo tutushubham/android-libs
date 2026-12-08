@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.AppOpsManager
 import android.os.Process
 import io.github.tutushubham.device.SystemScreen
+import io.github.tutushubham.device.SystemScreens
 import io.github.tutushubham.model.AccessId
 import io.github.tutushubham.model.AccessState
 import io.github.tutushubham.testing.FakeAccessProvider
@@ -72,6 +73,21 @@ class AccessTest {
             assertFalse(it.request())
         }
         assertTrue(screens.opened.isEmpty())
+    }
+
+    @Test
+    fun usageAccessTriesThisAppsPageFirst() {
+        declare(Manifest.permission.PACKAGE_USAGE_STATS)
+
+        assertTrue(usageAccess(app, screens).request())
+        assertEquals(listOf(SystemScreen.UsageAccessForApp), screens.opened)
+    }
+
+    @Test
+    fun thePerAppPageNamesThisApp() {
+        SystemScreens(app).open(SystemScreen.WriteSettings)
+
+        assertEquals("package:${app.packageName}", shadowOf(app).nextStartedActivity.dataString)
     }
 
     @Test
