@@ -37,4 +37,12 @@ val catalogEntries =
             FeatureId("designsystem: posture lab"),
             "Fold simulator: width, posture, fold position, safe zone.",
         ) { PostureLabScreen() },
+        CatalogEntry(
+            FeatureId("device"),
+            "Live battery, memory and display values; system screen buttons.",
+        ) { DeviceScreen() },
+        CatalogEntry(
+            FeatureId("prefs and haptics"),
+            "Stored settings, every haptic and the completion sound.",
+        ) { SettingsScreen() },
     )

@@ -1,9 +1,18 @@
 package io.github.tutushubham.catalog
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import io.github.tutushubham.designsystem.DsTheme
 import io.github.tutushubham.designsystem.neutralColorScheme
 import org.junit.Rule
@@ -39,5 +48,24 @@ class CatalogIndexTest {
 
         compose.onNodeWithText("Status roles").assertExists()
         compose.onNodeWithText("StateCard").assertExists()
+    }
+
+    @Test
+    fun deviceAndSettingsScreensReadTheirLibraries() {
+        compose.setContent {
+            DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) {
+                Column {
+                    Box(Modifier.height(1000.dp)) { DeviceScreen() }
+                    Box(Modifier.height(1000.dp)) { SettingsScreen() }
+                }
+            }
+        }
+
+        compose.onNodeWithText("Memory").assertExists()
+        compose.onNodeWithText("Haptic feedback").assertIsOn()
+        compose.onNodeWithText("Haptic feedback").performClick()
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(hasText("Haptic feedback") and isOff()).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 }

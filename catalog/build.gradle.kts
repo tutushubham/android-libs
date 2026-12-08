@@ -19,6 +19,9 @@ dependencies {
     implementation(project(":model"))
     implementation(project(":designsystem"))
     implementation(project(":testing"))
+    implementation(project(":haptics"))
+    implementation(project(":device"))
+    implementation(project(":prefs"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
 }

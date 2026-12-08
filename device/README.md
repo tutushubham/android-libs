@@ -1,0 +1,12 @@
+# device
+
+Read-only device information. No permissions. A value the phone does not report is null, never guessed.
+
+| API | Use |
+|---|---|
+| `BatteryReader(context).battery()` | Flow of `BatteryStatus`, updating while collected; includes battery saver on or off |
+| `MemoryReader(context).read()` | Total and available RAM, low-memory flag |
+| `DisplayInfoReader(context).read()` | Default display mode and density |
+| `SystemScreens(context).open(screen)` | Opens a system settings screen; false if this phone has none |
+
+For tests use `FakeBatteryReader` and `FakeSystemScreens` from `testing`.
