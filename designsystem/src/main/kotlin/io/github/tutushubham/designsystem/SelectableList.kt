@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -42,7 +43,9 @@ public data class SelectableGroup<K : Any>(
 /**
  * A grouped list with per-row and per-group selection. Selection lives in the caller ([selected],
  * [onSelectionChange]). Each row's content comes from [row]; [totals] is a slot after the last group.
- * Locked rows are shown with a [LockedBadge], are disabled for accessibility, and never enter the selection.
+ * Locked rows are shown with a [LockedBadge], are disabled for accessibility, and never enter the selection: a
+ * locked key in [selected] is shown unticked, left out of every set passed to [onSelectionChange], and reported
+ * once by calling [onSelectionChange] with the selection minus the locked keys.
  */
 @Composable
 public fun <K : Any> SelectableList(
@@ -53,6 +56,11 @@ public fun <K : Any> SelectableList(
     modifier: Modifier = Modifier,
     totals: @Composable () -> Unit = {},
 ) {
+    val lockedKeys = groups.flatMap { g -> g.items.filter { it.locked }.map { it.key } }.toSet()
+    val unlockedSelected = selected - lockedKeys
+    if (unlockedSelected.size != selected.size) {
+        LaunchedEffect(selected, lockedKeys) { onSelectionChange(unlockedSelected) }
+    }
     LazyColumn(modifier = modifier) {
         groups.forEach { group ->
             val unlocked =
@@ -60,7 +68,7 @@ public fun <K : Any> SelectableList(
                     .filterNot { it.locked }
                     .map { it.key }
                     .toSet()
-            val chosen = unlocked.intersect(selected)
+            val chosen = unlocked.intersect(unlockedSelected)
             val state =
                 when {
                     chosen.isEmpty() -> ToggleableState.Off
@@ -77,7 +85,15 @@ public fun <K : Any> SelectableList(
                                 enabled = unlocked.isNotEmpty(),
                                 role = Role.Checkbox,
                             ) {
-                                onSelectionChange(if (state == ToggleableState.On) selected - unlocked else selected + unlocked)
+                                onSelectionChange(
+                                    if (state ==
+                                        ToggleableState.On
+                                    ) {
+                                        unlockedSelected - unlocked
+                                    } else {
+                                        unlockedSelected + unlocked
+                                    },
+                                )
                             }.padding(horizontal = DsTokens.spacing.m),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -90,13 +106,13 @@ public fun <K : Any> SelectableList(
                 }
             }
             items(group.items, key = { "row:${group.title}:${it.key}" }) { item ->
-                val isSelected = item.key in selected
+                val isSelected = item.key in unlockedSelected
                 Row(
                     modifier =
                         Modifier
                             .heightIn(min = DsTokens.spacing.touchTarget)
                             .toggleable(value = isSelected, enabled = !item.locked, role = Role.Checkbox) {
-                                onSelectionChange(if (isSelected) selected - item.key else selected + item.key)
+                                onSelectionChange(if (isSelected) unlockedSelected - item.key else unlockedSelected + item.key)
                             }.semantics { if (item.locked) disabled() }
                             .padding(horizontal = DsTokens.spacing.m),
                     verticalAlignment = Alignment.CenterVertically,

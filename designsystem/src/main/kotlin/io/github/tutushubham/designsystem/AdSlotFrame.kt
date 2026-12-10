@@ -2,6 +2,7 @@ package io.github.tutushubham.designsystem
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,7 +17,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * The visual frame for an ad: a 1dp outline, the word from [label] top-start, and the [content] below it.
- * With no content, or content that measures zero height, the whole slot has zero size: no empty frame and no
+ * [content] is laid out in a [Box], so it may emit no node (no fill) or several. With no content, or content that
+ * measures zero height, the whole slot has zero size: no empty frame and no
  * lone label. The library knows no ad type; the ads library fills the slot.
  */
 @Composable
@@ -32,7 +34,7 @@ public fun AdSlotFrame(
     Layout(
         content = {
             Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            content()
+            Box { content() }
         },
         modifier =
             modifier

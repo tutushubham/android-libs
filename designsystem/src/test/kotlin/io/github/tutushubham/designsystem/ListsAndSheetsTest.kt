@@ -3,6 +3,7 @@ package io.github.tutushubham.designsystem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
@@ -12,7 +13,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -20,6 +24,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
@@ -146,5 +151,78 @@ class ListsAndSheetsTest {
         show(fontScale = 2f) { ConfirmSheet("Delete 12 files", listOf("48 MB"), onConfirm = {}, onDismiss = {}) }
         rule.onNodeWithText("48 MB").assertIsDisplayed()
         rule.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
+    @Test
+    fun preselectedLockedKeyIsUnselectedAndStripped() {
+        val selected = mutableStateOf(setOf("a3"))
+        show { list(selected) }
+        rule.onNodeWithText("row a3").assertIsOff()
+        rule.waitForIdle()
+        assertEquals(emptySet<String>(), selected.value)
+    }
+
+    @Test
+    fun lockedKeyNeverLeavesInAnEmittedSet() {
+        val emitted = mutableListOf<Set<String>>()
+        show {
+            SelectableList(
+                groups = groups,
+                selected = setOf("a1", "a3"),
+                onSelectionChange = { emitted += it },
+                row = { Text("row ${it.key}") },
+            )
+        }
+        rule.onNodeWithText("Group A").performClick()
+        rule.onNodeWithText("row a2").performClick()
+        assertTrue(emitted.size >= 3)
+        assertTrue(emitted.none { "a3" in it })
+        assertTrue(setOf("a1", "a2") in emitted)
+    }
+
+    @Test
+    fun adSlotWithContentThatEmitsNothingCollapses() {
+        show { AdSlotFrame(modifier = Modifier.testTag("slot"), content = {}) }
+        rule.onNodeWithTag("slot").assertHeightIsEqualTo(0.dp)
+        rule.onNodeWithText("Ad").assertIsNotDisplayed()
+    }
+
+    @Test
+    fun adSlotShowsEveryNodeTheContentEmits() {
+        show {
+            AdSlotFrame(
+                content = {
+                    Text("first")
+                    TextButton(onClick = {}) { Text("second") }
+                },
+            )
+        }
+        rule.onNodeWithText("first").assertIsDisplayed()
+        rule.onNodeWithText("second").assertIsDisplayed()
+    }
+
+    @Test
+    fun confirmFiresOncePerShowing() {
+        var confirms = 0
+        show { ConfirmSheetContent("Delete 12 files", listOf("48 MB"), onConfirm = { confirms++ }, onCancel = {}) }
+        val confirm = rule.onNode(hasText("Delete 12 files") and hasClickAction())
+        confirm.performClick()
+        confirm.performClick()
+        assertEquals(1, confirms)
+    }
+
+    @Test
+    fun longConfirmTextScrollsWithButtonsPinnedAtLargeFontAndShortHeight() {
+        val lines = (1..20).map { "Summary line $it" }
+        show(fontScale = 2f) {
+            Box(Modifier.height(240.dp)) {
+                ConfirmSheetContent("Delete 12 files", lines, onConfirm = {}, onCancel = {}, modifier = Modifier.testTag("sheet"))
+            }
+        }
+        val bottom = rule.onNodeWithTag("sheet").getBoundsInRoot().bottom
+        assertTrue(rule.onNodeWithText("Cancel").getBoundsInRoot().bottom <= bottom)
+        assertTrue(rule.onNode(hasText("Delete 12 files") and hasClickAction()).getBoundsInRoot().bottom <= bottom)
+        rule.onNodeWithText("Cancel").assertIsDisplayed()
+        rule.onNodeWithText("Summary line 20").performScrollTo().assertIsDisplayed()
     }
 }
