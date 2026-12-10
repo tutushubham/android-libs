@@ -3,6 +3,7 @@ plugins {
     id("factory.compose")
     id("factory.ui-test")
     id("factory.screenshot")
+    id("factory.serialization")
 }
 
 android {
@@ -26,4 +27,5 @@ dependencies {
     implementation(project(":access"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation3.ui)
 }

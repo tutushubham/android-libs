@@ -28,9 +28,15 @@ private class Fake(
     override val tier = Tier.L0
     override val distributionClass = DistributionClass.PS
     override val route = Key(name)
+    private val detail = Key("$name detail")
 
-    override fun EntryProviderScope<NavKey>.destinations(onBack: () -> Unit) {
+    /** What the first screen's "open" button does; set when the destinations are registered. */
+    var openDetail: () -> Unit = {}
+
+    override fun EntryProviderScope<NavKey>.destinations(navigator: FeatureNavigator) {
+        openDetail = { navigator.push(detail) }
         addEntryProvider(route, route.name) { _: NavKey -> }
+        addEntryProvider(detail, detail.name) { _: NavKey -> }
     }
 
     @Composable
@@ -73,9 +79,25 @@ class FeatureRegistryTest {
     @Test
     fun everyFeatureRegistersItsRoute() {
         val registry = FeatureRegistry(listOf(Fake("a"), Fake("b")))
-        val provider = entryProvider<NavKey> { registry.destinations(this) {} }
+        val provider = entryProvider<NavKey> { registry.destinations(this, FeatureNavigator(mutableListOf())) }
         registry.entries.forEach { assertEquals(it.id.value, provider(it.route).contentKey) }
         assertThrows(IllegalStateException::class.java) { provider(Key("missing")) }
+    }
+
+    @Test
+    fun aFeatureOpensItsOwnSecondScreenAndBackReturnsToTheFirst() {
+        val feature = Fake("a")
+        val backStack = mutableListOf<NavKey>(feature.route)
+        val provider = entryProvider<NavKey> { FeatureRegistry(listOf(feature)).destinations(this, FeatureNavigator(backStack)) }
+
+        feature.openDetail()
+        assertEquals(listOf(Key("a"), Key("a detail")), backStack)
+        assertEquals("a detail", provider(backStack.last()).contentKey)
+
+        FeatureNavigator(backStack).back()
+        assertEquals(listOf<NavKey>(Key("a")), backStack)
+        FeatureNavigator(backStack).back()
+        assertEquals("the last screen stays", listOf<NavKey>(Key("a")), backStack)
     }
 
     @Test

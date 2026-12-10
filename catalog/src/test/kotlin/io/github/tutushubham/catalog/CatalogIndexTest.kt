@@ -70,10 +70,14 @@ class CatalogIndexTest {
     }
 
     @Test
-    fun theRegistryHomeOpensAFeatureAndComesBack() {
+    fun theRegistryHomeOpensAFeatureItsDetailAndComesBack() {
         compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { FeaturesScreen() } }
 
         compose.onNodeWithText("Battery (PS)").performClick()
+        compose.onNodeWithText("Screen of Battery").assertExists()
+        compose.onNodeWithText("Open Battery detail").performClick()
+        compose.onNodeWithText("Detail of Battery").assertExists()
+        compose.onNodeWithText("Back").performClick()
         compose.onNodeWithText("Screen of Battery").assertExists()
         compose.onNodeWithText("Back").performClick()
         compose.onNodeWithText("Cache (PP)").assertExists()

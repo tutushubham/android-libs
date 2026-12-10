@@ -29,12 +29,12 @@ public class FeatureRegistry(
 
     public val widgetActions: List<WidgetAction> = this.entries.mapNotNull { it.widgetAction }
 
-    /** Registers every feature's destinations in the app's entry provider. */
+    /** Registers every feature's destinations in the app's entry provider; they move with [navigator]. */
     public fun destinations(
         scope: EntryProviderScope<NavKey>,
-        onBack: () -> Unit,
+        navigator: FeatureNavigator,
     ) {
-        entries.forEach { entry -> with(entry) { scope.destinations(onBack) } }
+        entries.forEach { entry -> with(entry) { scope.destinations(navigator) } }
     }
 
     private fun requireUnique(
