@@ -1,7 +1,10 @@
 package io.github.tutushubham.designsystem
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -199,6 +202,9 @@ class ListsAndSheetsTest {
         }
         rule.onNodeWithText("first").assertIsDisplayed()
         rule.onNodeWithText("second").assertIsDisplayed()
+        val first = rule.onNodeWithText("first").getBoundsInRoot()
+        val second = rule.onNode(hasText("second") and hasClickAction()).getBoundsInRoot()
+        assertTrue(second.top >= first.bottom)
     }
 
     @Test
@@ -207,6 +213,7 @@ class ListsAndSheetsTest {
         show { ConfirmSheetContent("Delete 12 files", listOf("48 MB"), onConfirm = { confirms++ }, onCancel = {}) }
         val confirm = rule.onNode(hasText("Delete 12 files") and hasClickAction())
         confirm.performClick()
+        confirm.assertIsNotEnabled()
         confirm.performClick()
         assertEquals(1, confirms)
     }
@@ -224,5 +231,17 @@ class ListsAndSheetsTest {
         assertTrue(rule.onNode(hasText("Delete 12 files") and hasClickAction()).getBoundsInRoot().bottom <= bottom)
         rule.onNodeWithText("Cancel").assertIsDisplayed()
         rule.onNodeWithText("Summary line 20").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun confirmTextShowsUnderAScrollingParent() {
+        show {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                ConfirmSheetContent("Delete 12 files", listOf("48 MB will be removed"), onConfirm = {}, onCancel = {})
+            }
+        }
+        rule.onNode(hasText("Delete 12 files") and !hasClickAction()).assertIsDisplayed()
+        rule.onNodeWithText("48 MB will be removed").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").assertIsDisplayed()
     }
 }
