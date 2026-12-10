@@ -6,6 +6,7 @@ dependencies {
     implementation(libs.android.gradle.plugin)
     implementation(libs.kotlin.gradle.plugin)
     implementation(libs.compose.gradle.plugin)
+    implementation(libs.kotlin.serialization.plugin)
     implementation(libs.ktlint.gradle.plugin)
     testImplementation(libs.junit)
 }

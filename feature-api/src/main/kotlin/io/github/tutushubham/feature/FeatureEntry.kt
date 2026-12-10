@@ -54,7 +54,10 @@ public interface FeatureEntry {
 
     public val distributionClass: DistributionClass
 
-    /** The key that opens the feature's first screen. */
+    /**
+     * The key that opens the feature's first screen. It must be `@Serializable`, as must every key the feature
+     * pushes, so the app can keep a restorable back stack with `rememberNavBackStack`.
+     */
     public val route: NavKey
 
     /** Position on the home screen; equal values are ordered by [id]. */
@@ -68,8 +71,8 @@ public interface FeatureEntry {
 
     public val widgetAction: WidgetAction? get() = null
 
-    /** Registers the feature's destinations, [route] among them. */
-    public fun EntryProviderScope<NavKey>.destinations(onBack: () -> Unit)
+    /** Registers the feature's destinations, [route] among them; they move with [navigator]. */
+    public fun EntryProviderScope<NavKey>.destinations(navigator: FeatureNavigator)
 
     /** The feature's card on the home screen. */
     @Composable
