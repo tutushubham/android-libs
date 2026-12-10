@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOff
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -81,5 +82,19 @@ class CatalogIndexTest {
         compose.onNodeWithText("Screen of Battery").assertExists()
         compose.onNodeWithText("Back").performClick()
         compose.onNodeWithText("Cache (PP)").assertExists()
+    }
+
+    @Test
+    fun theFeatureBackStackSurvivesStateRestoration() {
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { FeaturesScreen() } }
+
+        compose.onNodeWithText("Battery (PS)").performClick()
+        compose.onNodeWithText("Open Battery detail").performClick()
+        restoration.emulateSavedInstanceStateRestore()
+
+        compose.onNodeWithText("Detail of Battery").assertExists()
+        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithText("Screen of Battery").assertExists()
     }
 }
