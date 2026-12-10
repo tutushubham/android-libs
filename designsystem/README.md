@@ -17,12 +17,12 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row |
 | `LockedBadge(text)` | An item that cannot be selected, with the reason |
 | `EmptyState(title, reason, action)` | Nothing found: what, why, next step |
-| `SelectableList(groups, selected, onSelectionChange, row, totals)`, `SelectableGroup`, `SelectableItem` | Grouped list; group checkbox selects unlocked rows only; a locked row shows its reason and is disabled |
-| `ConfirmSheet(verb, summary, onConfirm, onDismiss, notAffected, undoNote)`, `ConfirmSheetContent` | Final confirmation; Cancel first, confirm button repeats the verb. The sheet uses an experimental Material 3 API internally, so callers need no opt-in |
-| `AdSlotFrame(modifier, label, content)` | Outline, label top-start, content slot; zero size when `content` is null or measures zero height. No ad type |
+| `SelectableList(groups, selected, onSelectionChange, row, totals)`, `SelectableGroup`, `SelectableItem` | Grouped list; group checkbox selects unlocked rows only; a locked row shows its reason and is disabled. A locked key passed in `selected` shows unticked, is left out of every emitted set, and is reported by one `onSelectionChange` call without it |
+| `ConfirmSheet(verb, summary, onConfirm, onDismiss, notAffected, undoNote)`, `ConfirmSheetContent` | Final confirmation; Cancel first, confirm button repeats the verb. In a bounded height the text scrolls with the buttons pinned below it (under a scrolling parent it takes its full height); the sheet opens fully expanded; `onConfirm` fires at most once per action and the button is then disabled. The sheet uses an experimental Material 3 API internally, so callers need no opt-in |
+| `AdSlotFrame(modifier, label, content)` | Outline, label top-start, content slot; zero size when `content` is null, emits nothing or measures zero height; `content` may emit several nodes (laid out in a `Column`). No ad type |
 
 | `AdaptiveInfo.of(width, height, fold)`, `rememberAdaptiveInfo()` | `WidthClass`, `HeightClass`, `Posture` (Flat, Book, Tabletop) and the `Fold`; classes per ux-flows 6.1 |
-| `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider` |
+| `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider`. The live path `WindowInfoTracker` -> `WindowFoldProvider` is not verified on a device; only the `toFold()` mapping is unit-tested (check tracked on tutushubham/phone-optimizer#33) |
 | `HingeSafe(modifier, info) { }` | Lays content out in the larger side of a separating or occluding fold, never across the safe zone (fold bounds plus 16dp); the scope gives bounds and safe zone in local coordinates |
 
 | `TwoPane(first, second, info, scrollPanes)` | A separating fold is the boundary: side by side at a vertical one, above and below a horizontal one; else 40% / 60% by width; stacks (halves) if a side-by-side pane would be under 320dp, on the fold's wider side when there is one; first pane on the start side; 24dp gutters; needs a bounded size |
