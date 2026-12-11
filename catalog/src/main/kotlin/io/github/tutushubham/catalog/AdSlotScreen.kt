@@ -32,7 +32,10 @@ private fun FakeCreative(height: Int) {
     }
 }
 
-/** The frame with a fake creative, with none (zero height, between guides), and with a long label. */
+/**
+ * The frame with a fake creative, with none (zero height, between guides), and with a long label. Each slot sits in a group with no
+ * `spacedBy`, as callers must place it: the slot draws its own 24dp top clearance, shown between the guides when it has an ad.
+ */
 @Composable
 fun AdSlotScreen() {
     Surface(color = MaterialTheme.colorScheme.background) {
@@ -40,20 +43,28 @@ fun AdSlotScreen() {
             modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            Text("With a creative", style = MaterialTheme.typography.titleMedium)
-            AdSlotFrame(modifier = Modifier.fillMaxWidth()) { FakeCreative(90) }
+            Text("With a creative: 24dp clearance below the guide", style = MaterialTheme.typography.titleMedium)
+            Guided { AdSlotFrame(modifier = Modifier.fillMaxWidth()) { FakeCreative(90) } }
             Text("No creative: zero height between the two guides", style = MaterialTheme.typography.titleMedium)
-            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
-            AdSlotFrame(modifier = Modifier.fillMaxWidth(), content = null)
-            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
+            Guided { AdSlotFrame(modifier = Modifier.fillMaxWidth(), content = null) }
             Text("Empty content: zero height too", style = MaterialTheme.typography.titleMedium)
-            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
-            AdSlotFrame(modifier = Modifier.fillMaxWidth()) { Box(Modifier) }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
+            Guided { AdSlotFrame(modifier = Modifier.fillMaxWidth()) { Box(Modifier) } }
             Text("A long label", style = MaterialTheme.typography.titleMedium)
-            AdSlotFrame(modifier = Modifier.fillMaxWidth(), label = "A much longer label that has to wrap on a narrow screen") {
-                FakeCreative(60)
+            Guided {
+                AdSlotFrame(modifier = Modifier.fillMaxWidth(), label = "A much longer label that has to wrap on a narrow screen") {
+                    FakeCreative(60)
+                }
             }
         }
+    }
+}
+
+/** [slot] between two 1dp guides, with no spacing of its own. */
+@Composable
+private fun Guided(slot: @Composable () -> Unit) {
+    Column {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
+        slot()
+        Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
     }
 }
