@@ -10,11 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -35,6 +37,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import io.github.tutushubham.designsystem.AdaptiveInfo
@@ -68,7 +73,10 @@ fun PostureLabScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text("Window width", style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             widths.forEach { FilterChip(selected = it == width, onClick = { width = it }, label = { Text("$it") }) }
         }
         Text("Posture", style = MaterialTheme.typography.titleMedium)
@@ -79,9 +87,22 @@ fun PostureLabScreen(
             LabPosture.entries.forEach { FilterChip(selected = it == posture, onClick = { posture = it }, label = { Text(it.name) }) }
         }
         Text("Fold position ${(position * 100).roundToInt()}%")
-        Slider(value = position, onValueChange = { position = it }, valueRange = 0.2f..0.8f)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Switch(checked = occluding, onCheckedChange = { occluding = it })
+        Slider(
+            value = position,
+            onValueChange = { position = it },
+            valueRange = 0.2f..0.8f,
+            modifier = Modifier.semantics { contentDescription = "Fold position" },
+        )
+        // The whole row toggles, so the switch is announced with its label.
+        Row(
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .toggleable(value = occluding, role = Role.Switch) { occluding = it },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Switch(checked = occluding, onCheckedChange = null)
             Text("The hinge hides content")
         }
         SimulatedWindow(width, posture, position, occluding)

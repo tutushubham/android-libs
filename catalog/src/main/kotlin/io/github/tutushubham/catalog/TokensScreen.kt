@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,7 +44,8 @@ private fun Swatch(
     on: Color,
     onName: String,
 ) {
-    Row(
+    // Wraps the contrast onto its own line when the name and contrast do not fit (large font).
+    FlowRow(
         modifier = Modifier.fillMaxWidth().background(color).padding(8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {

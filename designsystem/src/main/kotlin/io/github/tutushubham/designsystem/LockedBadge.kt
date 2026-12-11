@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.semantics
 
 /** Marks an item that cannot be selected and says why in [text]. */
 @Composable
@@ -21,7 +20,8 @@ public fun LockedBadge(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier.semantics(mergeDescendants = true) {},
+        // No merge of its own: inside a row, the reason must join the row's merged label (android-libs#36).
+        modifier = modifier,
         shape = MaterialTheme.shapes.small,
         color = MaterialTheme.colorScheme.surfaceVariant,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
