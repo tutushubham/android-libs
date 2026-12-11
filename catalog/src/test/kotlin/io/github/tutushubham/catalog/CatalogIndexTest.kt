@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
@@ -24,6 +25,8 @@ import io.github.tutushubham.scan.ScanEvent
 import io.github.tutushubham.scan.Scanner
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.flow
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -95,13 +98,26 @@ class CatalogIndexTest {
 
         compose.onNodeWithText("Scan sample folder").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Found 6 files, 3.2 MB")).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("backup.bin, 2.0 MB").assertExists()
+        val row = compose.onNode(hasText("backup.bin, 2.0 MB")).fetchSemanticsNode().config
+        assertEquals("backup.bin, 2.0 MB", row[SemanticsProperties.Text].first().text)
+        assertFalse(row.contains(SemanticsProperties.ContentDescription))
         compose.onNodeWithText("/storage/emulated/0/DCIM/Camera/a.jpg: user media, never deleted").assertExists()
         compose.onNodeWithText("Back").performClick()
 
         compose.onNodeWithText("Scan a missing folder").performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Could not read the folder")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Back").performClick()
+    }
+
+    @Test
+    fun anEmptyFolderShowsTheEmptyState() {
+        compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { ScanScreen() } }
+
+        compose.onNodeWithText("Scan an empty folder").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("No files found")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("The folder exists but holds no files.").assertExists()
+        compose.onNodeWithText("Back").performClick()
+        compose.onNodeWithText("Scan an empty folder").assertExists()
     }
 
     @Test

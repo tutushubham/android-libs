@@ -13,7 +13,7 @@ public fun formatBytes(
     locale: Locale = Locale.getDefault(),
 ): String {
     require(bytes >= 0) { "bytes must not be negative: $bytes" }
-    if (bytes < 1000) return "$bytes B"
+    if (bytes < 1000) return String.format(locale, "%d B", bytes)
     var value = bytes / 1000.0
     var unit = 0
     while (value >= 999.95 && unit < UNITS.lastIndex) {

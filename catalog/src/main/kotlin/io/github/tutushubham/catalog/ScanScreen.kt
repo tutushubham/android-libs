@@ -53,6 +53,7 @@ private sealed interface ScanUi {
 
     data class Results(
         val files: List<FoundFile>,
+        val unreadable: Int,
     ) : ScanUi
 
     data object Empty : ScanUi
@@ -103,16 +104,21 @@ private fun seed(dir: File) =
 fun ScanScreen(scannerFor: (File) -> Scanner = { FileTreeScanner(listOf(it)) }) {
     val context = LocalContext.current
     val sample = remember(context) { File(context.filesDir, "scan-sample") }
+    val empty = remember(context) { File(context.filesDir, "scan-empty") }
     val policy = remember(context) { PathPolicy(context.packageName) }
     val scope = rememberCoroutineScope()
     var ui by remember { mutableStateOf<ScanUi>(ScanUi.Idle()) }
     var job by remember { mutableStateOf<Job?>(null) }
 
     fun start(root: File) {
+        job?.cancel()
         ui = ScanUi.Scanning()
         job =
             scope.launch {
-                if (root == sample) withContext(Dispatchers.IO) { seed(sample) }
+                withContext(Dispatchers.IO) {
+                    if (root == sample) seed(sample)
+                    if (root == empty) root.mkdirs()
+                }
                 scannerFor(root).scan().collect { event ->
                     ui =
                         when (event) {
@@ -122,9 +128,20 @@ fun ScanScreen(scannerFor: (File) -> Scanner = { FileTreeScanner(listOf(it)) }) 
 
                             is ScanEvent.Finished -> {
                                 when {
-                                    event.files.isNotEmpty() -> ScanUi.Results(event.files.sortedByDescending { it.sizeBytes })
-                                    event.unreadable.isNotEmpty() -> ScanUi.Error(event.unreadable.first())
-                                    else -> ScanUi.Empty
+                                    event.files.isNotEmpty() -> {
+                                        ScanUi.Results(
+                                            event.files.sortedByDescending { it.sizeBytes },
+                                            event.unreadable.size,
+                                        )
+                                    }
+
+                                    event.unreadable.isNotEmpty() -> {
+                                        ScanUi.Error(event.unreadable.first())
+                                    }
+
+                                    else -> {
+                                        ScanUi.Empty
+                                    }
                                 }
                             }
                         }
@@ -139,8 +156,11 @@ fun ScanScreen(scannerFor: (File) -> Scanner = { FileTreeScanner(listOf(it)) }) 
         when (val state = ui) {
             is ScanUi.Idle -> {
                 Text("Scans a sample folder in this app's own storage. Nothing is deleted.")
-                if (state.cancelled) Text("Scan cancelled. No results kept.")
+                if (state.cancelled) {
+                    Text("Scan cancelled. No results kept.", Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
                 Button(onClick = { start(sample) }) { Text("Scan sample folder") }
+                OutlinedButton(onClick = { start(empty) }) { Text("Scan an empty folder") }
                 OutlinedButton(onClick = { start(File(context.filesDir, "missing-folder")) }) { Text("Scan a missing folder") }
             }
 
@@ -162,6 +182,7 @@ fun ScanScreen(scannerFor: (File) -> Scanner = { FileTreeScanner(listOf(it)) }) 
                     Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
                 )
+                if (state.unreadable > 0) Text("${state.unreadable} folders could not be read, so this list may be incomplete.")
                 state.files.forEach { file ->
                     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
                         Text("${File(file.path).name}, ${formatBytes(file.sizeBytes)}")

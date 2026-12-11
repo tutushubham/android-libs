@@ -29,6 +29,10 @@ class PathPolicyTest {
             "/storage/emulated/0/Android/obb/com.other/main.obb" to OtherAppData,
             "/storage/emulated/0/android/MEDIA/com.other/x.tmp" to OtherAppData,
             "/storage/emulated/0/Android/data" to OtherAppData,
+            "/storage/emulated/0/Android" to OtherAppData,
+            "/sdcard/Android/" to OtherAppData,
+            "/storage/emulated/0/android/../Android" to OtherAppData,
+            "/storage/emulated/0/Android/other/x.tmp" to OtherAppData,
             "/data/data/com.other/cache/a.tmp" to OtherAppData,
             "/data/user/0/com.other/files/a" to OtherAppData,
             "/data/user_de/0/com.other/a" to OtherAppData,
@@ -67,5 +71,6 @@ class PathPolicyTest {
             "/storage/emulated/0/../../../system/x" to OutsideStorage,
             "/storage/emulated/0/Download/../Android/data/com.other/a" to OtherAppData,
             "/storage/emulated/0/Download/../DCIM/a.tmp" to UserMedia,
+            "/storage/emulated/0/Download/a\u0000.tmp" to OutsideStorage,
         )
 }

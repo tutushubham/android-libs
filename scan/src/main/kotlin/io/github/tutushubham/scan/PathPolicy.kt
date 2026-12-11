@@ -9,19 +9,19 @@ public enum class DeleteVerdict { Allowed, OutsideStorage, StorageRoot, OtherApp
  * The allow-list a cleaner checks before deleting anything it found itself. Only files in shared storage or in this
  * app's own private folders are allowed; never another app's private data, never the user's media. Shared storage is
  * case-insensitive, so names are compared ignoring case. A file the user picks to delete goes through the system's own
- * delete request instead.
+ * delete request instead. The verdict is for a file, or for a folder only when it is empty: a folder in shared
+ * storage that holds media (`WhatsApp/Media`) is `Allowed` as a path, so check each file inside it.
  */
 public class PathPolicy(
     private val ownPackage: String,
     private val storageRoots: List<String> = listOf("/storage/emulated/0", "/sdcard", "/storage/self/primary"),
 ) {
     public fun canDelete(path: String): DeleteVerdict {
-        if (!path.startsWith("/")) return DeleteVerdict.OutsideStorage
+        if (!path.startsWith("/") || '\u0000' in path) return DeleteVerdict.OutsideStorage
+        // On Windows (JVM tests) Paths uses '\'; turning it into '/' can only add segments, never skip a check.
+        val normalized = runCatching { Paths.get(path).normalize().toString() }.getOrNull() ?: return DeleteVerdict.OutsideStorage
         val parts =
-            Paths
-                .get(path)
-                .normalize()
-                .toString()
+            normalized
                 .replace('\\', '/')
                 .split('/')
                 .filter { it.isNotEmpty() }
@@ -33,7 +33,8 @@ public class PathPolicy(
         val inside = parts.drop(root.size)
         if (inside.isEmpty()) return DeleteVerdict.StorageRoot
         val top = inside.first().lowercase()
-        if (top == "android" && inside.size >= 2 && inside[1].lowercase() in APP_FOLDERS) {
+        if (top == "android") {
+            if (inside.size < 2 || inside[1].lowercase() !in APP_FOLDERS) return DeleteVerdict.OtherAppData
             val owner = inside.getOrNull(2) ?: return DeleteVerdict.OtherAppData
             return ownVerdict(owner, inside.size > 3)
         }
