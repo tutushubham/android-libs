@@ -10,6 +10,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `model` | pure Kotlin | Shared types (`model/README.md`) |
 | `designsystem` | Android library (L1) | Tokens, theme, status roles (`designsystem/README.md`) |
 | `prefs` | Android library (L1) | Shared settings on DataStore (`prefs/README.md`) |
+| `scan` | pure Kotlin (L1) | Cancellable file scanner, delete allow-list, byte formatting (`scan/README.md`) |
 | `device` | Android library (L1) | Read-only battery, memory, display; system screens (`device/README.md`) |
 | `haptics` | Android library (L2) | Haptics and completion sound that respect settings (`haptics/README.md`) |
 | `feature-api` | Android library (L1) | Feature entries, registry and entitlements for an app shell (`feature-api/README.md`) |
@@ -28,7 +29,7 @@ A consumer needs:
 - For published artifacts, the repository `https://maven.pkg.github.com/tutushubham/android-libs` with a token that has `read:packages` (`gpr.user`, `gpr.key` in the user-level `gradle.properties`, never in a repo). A consumer's CI also needs access granted in the package settings.
 - Before anything is published, `includeBuild` of a local clone.
 
-`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. `model` has a public API dump in `model/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
+`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. `model` and `scan` have a public API dump in `<module>/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
 
 ## Build and test
 ```

@@ -42,6 +42,10 @@ val catalogEntries =
             "Live battery, memory and display values; system screen buttons.",
         ) { DeviceScreen() },
         CatalogEntry(
+            FeatureId("scan"),
+            "Scan a sample folder, cancel it, and the delete allow-list.",
+        ) { ScanScreen() },
+        CatalogEntry(
             FeatureId("access"),
             "State of each special access, and the way to grant it.",
         ) { AccessScreen() },

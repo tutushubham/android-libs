@@ -18,7 +18,7 @@ android {
 }
 
 dependencies {
-    listOf("model", "designsystem", "prefs", "device", "haptics", "feature-api", "testing").forEach {
+    listOf("model", "designsystem", "prefs", "device", "scan", "haptics", "feature-api", "testing").forEach {
         implementation("io.github.tutushubham:$it:0.1.0-SNAPSHOT")
     }
 }

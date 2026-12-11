@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
@@ -16,6 +20,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import io.github.tutushubham.designsystem.DsTheme
 import io.github.tutushubham.designsystem.neutralColorScheme
+import io.github.tutushubham.scan.ScanEvent
+import io.github.tutushubham.scan.Scanner
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.flow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,6 +76,53 @@ class CatalogIndexTest {
         compose.waitUntil(5_000) {
             compose.onAllNodes(hasText("Haptic feedback") and isOff()).fetchSemanticsNodes().isNotEmpty()
         }
+    }
+
+    @Test
+    fun everyEntryWithAScreenOpens() {
+        var current by mutableStateOf<(@Composable () -> Unit)?>(null)
+        compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { current?.invoke() } }
+
+        catalogEntries.mapNotNull { it.content }.forEach {
+            current = it
+            compose.waitForIdle()
+        }
+    }
+
+    @Test
+    fun scanFindsTheSampleFolderAndCancelLeavesIdle() {
+        compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { ScanScreen() } }
+
+        compose.onNodeWithText("Scan sample folder").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Found 6 files, 3.2 MB")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("backup.bin, 2.0 MB").assertExists()
+        compose.onNodeWithText("/storage/emulated/0/DCIM/Camera/a.jpg: user media, never deleted").assertExists()
+        compose.onNodeWithText("Back").performClick()
+
+        compose.onNodeWithText("Scan a missing folder").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Could not read the folder")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Back").performClick()
+    }
+
+    @Test
+    fun cancelLeavesIdleWithNoStaleProgress() {
+        val running =
+            object : Scanner {
+                override fun scan() =
+                    flow<ScanEvent> {
+                        emit(ScanEvent.Progress(100, 3_200_000))
+                        awaitCancellation()
+                    }
+            }
+        compose.setContent { DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false) { ScanScreen { running } } }
+
+        compose.onNodeWithText("Scan sample folder").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Scanned 100 files, 3.2 MB so far")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Cancel scan").performClick()
+
+        compose.onNodeWithText("Scan cancelled. No results kept.").assertExists()
+        compose.onNodeWithText("Scan sample folder").assertExists()
+        compose.onNodeWithText("Cancel scan").assertDoesNotExist()
     }
 
     @Test
