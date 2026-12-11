@@ -1,0 +1,76 @@
+public final class io/github/tutushubham/scan/BytesKt {
+	public static final fun formatBytes (JLjava/util/Locale;)Ljava/lang/String;
+	public static synthetic fun formatBytes$default (JLjava/util/Locale;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/scan/DeleteVerdict : java/lang/Enum {
+	public static final field Allowed Lio/github/tutushubham/scan/DeleteVerdict;
+	public static final field OtherAppData Lio/github/tutushubham/scan/DeleteVerdict;
+	public static final field OutsideStorage Lio/github/tutushubham/scan/DeleteVerdict;
+	public static final field StorageRoot Lio/github/tutushubham/scan/DeleteVerdict;
+	public static final field UserMedia Lio/github/tutushubham/scan/DeleteVerdict;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/scan/DeleteVerdict;
+	public static fun values ()[Lio/github/tutushubham/scan/DeleteVerdict;
+}
+
+public final class io/github/tutushubham/scan/FileTreeScanner : io/github/tutushubham/scan/Scanner {
+	public fun <init> (Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun scan ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/tutushubham/scan/FoundFile {
+	public fun <init> (Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;JJ)Lio/github/tutushubham/scan/FoundFile;
+	public static synthetic fun copy$default (Lio/github/tutushubham/scan/FoundFile;Ljava/lang/String;JJILjava/lang/Object;)Lio/github/tutushubham/scan/FoundFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLastModifiedMillis ()J
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/scan/PathPolicy {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun canDelete (Ljava/lang/String;)Lio/github/tutushubham/scan/DeleteVerdict;
+}
+
+public abstract interface class io/github/tutushubham/scan/ScanEvent {
+}
+
+public final class io/github/tutushubham/scan/ScanEvent$Finished : io/github/tutushubham/scan/ScanEvent {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lio/github/tutushubham/scan/ScanEvent$Finished;
+	public static synthetic fun copy$default (Lio/github/tutushubham/scan/ScanEvent$Finished;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/tutushubham/scan/ScanEvent$Finished;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getUnreadable ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/scan/ScanEvent$Progress : io/github/tutushubham/scan/ScanEvent {
+	public fun <init> (IJ)V
+	public final fun component1 ()I
+	public final fun component2 ()J
+	public final fun copy (IJ)Lio/github/tutushubham/scan/ScanEvent$Progress;
+	public static synthetic fun copy$default (Lio/github/tutushubham/scan/ScanEvent$Progress;IJILjava/lang/Object;)Lio/github/tutushubham/scan/ScanEvent$Progress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesSeen ()J
+	public final fun getFilesSeen ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/tutushubham/scan/Scanner {
+	public abstract fun scan ()Lkotlinx/coroutines/flow/Flow;
+}
+
