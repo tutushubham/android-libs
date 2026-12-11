@@ -1,7 +1,6 @@
 package io.github.tutushubham.catalog
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,25 +31,30 @@ private fun FakeCreative(height: Int) {
     }
 }
 
+@Composable
+private fun Heading(text: String) {
+    Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 12.dp))
+}
+
 /** The frame with a fake creative, with none (zero height, between guides), and with a long label. */
 @Composable
 fun AdSlotScreen() {
     Surface(color = MaterialTheme.colorScheme.background) {
         Column(
+            // No spacedBy: an empty slot is still a child, so the gaps would show. The frame brings its own 24dp clearance.
             modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            Text("With a creative", style = MaterialTheme.typography.titleMedium)
+            Heading("With a creative")
             AdSlotFrame(modifier = Modifier.fillMaxWidth()) { FakeCreative(90) }
-            Text("No creative: zero height between the two guides", style = MaterialTheme.typography.titleMedium)
+            Heading("No creative: zero height between the two guides")
             Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
             AdSlotFrame(modifier = Modifier.fillMaxWidth(), content = null)
             Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
-            Text("Empty content: zero height too", style = MaterialTheme.typography.titleMedium)
+            Heading("Empty content: zero height too")
             Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
             AdSlotFrame(modifier = Modifier.fillMaxWidth()) { Box(Modifier) }
             Box(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.primary))
-            Text("A long label", style = MaterialTheme.typography.titleMedium)
+            Heading("A long label")
             AdSlotFrame(modifier = Modifier.fillMaxWidth(), label = "A much longer label that has to wrap on a narrow screen") {
                 FakeCreative(60)
             }
