@@ -76,6 +76,14 @@ class ListsAndSheetsTest {
         )
 
     @Test
+    fun aLockedRowIsAnnouncedWithItsReason() {
+        val selected = mutableStateOf(emptySet<String>())
+        show { list(selected) }
+        // The row merges its children, so TalkBack reads the reason with the name (android-libs#36).
+        rule.onNodeWithText("row a3").assert(hasText("In use")).assertIsNotEnabled()
+    }
+
+    @Test
     fun rowsToggleAndTotalsShow() {
         val selected = mutableStateOf(emptySet<String>())
         show { list(selected) }
