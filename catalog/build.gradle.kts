@@ -26,6 +26,7 @@ dependencies {
     implementation(project(":scan"))
     implementation(project(":prefs"))
     implementation(project(":access"))
+    implementation(project(":disclosure"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation3.ui)

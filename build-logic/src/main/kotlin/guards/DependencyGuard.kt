@@ -59,7 +59,7 @@ abstract class DependencyGuard : DefaultTask() {
             mapOf(
                 "model" to 0,
                 "designsystem" to 1, "prefs" to 1, "device" to 1, "scan" to 1, "feature-api" to 1, "ads-api" to 1,
-                "haptics" to 2, "access" to 2, "safety" to 2, "widgetkit" to 2, "ads-ui" to 2, "ads-fake" to 2,
+                "haptics" to 2, "access" to 2, "disclosure" to 2, "safety" to 2, "widgetkit" to 2, "ads-ui" to 2, "ads-fake" to 2,
                 "onboarding" to 3, "settings" to 3, "ads-admob" to 3,
             )
 

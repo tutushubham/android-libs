@@ -50,6 +50,10 @@ val catalogEntries =
             "State of each special access, and the way to grant it.",
         ) { AccessScreen() },
         CatalogEntry(
+            FeatureId("disclosure"),
+            "Disclosure sheet before notifications and usage access; the last result.",
+        ) { DisclosureScreen() },
+        CatalogEntry(
             FeatureId("prefs and haptics"),
             "Stored settings, every haptic and the completion sound.",
         ) { SettingsScreen() },
