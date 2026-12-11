@@ -12,8 +12,10 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
@@ -26,7 +28,9 @@ import androidx.compose.ui.unit.offset
  *
  * A shown slot keeps `spacing.l` (24dp) clear above and below the frame (ux-flows AS3); horizontal gutters come from the pane.
  * An empty slot is still a layout child: inside `Arrangement.spacedBy` the parent's gaps around it remain, so place it without one.
- * The slot is one focus target (AS9): its description, label and content text are read together; clickable content stays its own target.
+ * The slot is one focus target (AS9): it reads "Advertisement" (not the visible [label]) and then the content text; clickable content
+ * stays its own target. [modifier] wraps the clearance too, so a background, border or tag set there covers it. A container shorter
+ * than the clearance leaves no room and the slot collapses to zero size.
  */
 @Composable
 public fun AdSlotFrame(
@@ -42,19 +46,25 @@ public fun AdSlotFrame(
     val shape = MaterialTheme.shapes.medium
     Layout(
         content = {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                // Spoken as the first text of the merged slot (AS1): a contentDescription on the slot would replace the ad's own text.
+                modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(description) },
+            )
             Column { content() }
         },
         modifier =
             modifier
                 .layout { measurable, constraints ->
-                    val frame = measurable.measure(constraints.offset(vertical = -2 * clearance))
+                    val frame = measurable.measure(constraints.offset(vertical = -2 * clearance).copy(minHeight = 0))
                     if (frame.height == 0) {
                         layout(0, 0) { frame.placeRelative(0, 0) }
                     } else {
                         layout(frame.width, frame.height + 2 * clearance) { frame.placeRelative(0, clearance) }
                     }
-                }.semantics(mergeDescendants = true) { contentDescription = description }
+                }.semantics(mergeDescendants = true) {}
                 .clip(shape)
                 .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), shape),
     ) { measurables, constraints ->

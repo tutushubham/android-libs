@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsEqualTo
@@ -113,14 +112,14 @@ class ListsAndSheetsTest {
     @Test
     fun adSlotShowsLabelAndContent() {
         show { AdSlotFrame(content = { Text("creative") }) }
-        rule.onNodeWithText("Ad").assertIsDisplayed()
+        rule.onNodeWithText("Advertisement").assertIsDisplayed()
         rule.onNodeWithText("creative").assertIsDisplayed()
     }
 
     @Test
     fun adSlotWithoutContentHasNoFrameAndNoLabel() {
         show { AdSlotFrame(content = null) }
-        rule.onNodeWithText("Ad").assertDoesNotExist()
+        rule.onNodeWithText("Advertisement").assertDoesNotExist()
     }
 
     @Test
@@ -130,9 +129,10 @@ class ListsAndSheetsTest {
     }
 
     @Test
-    fun adSlotLabelCanBeReplaced() {
+    fun adSlotLabelCanBeReplacedAndTheSpokenWordStays() {
+        // The visible label is checked by the catalog screenshots; semantics carry only the spoken word.
         show { AdSlotFrame(label = "Sponsored", content = { Box(Modifier.height(50.dp)) { Text("creative") } }) }
-        rule.onNodeWithText("Sponsored").assertIsDisplayed()
+        rule.onNode(hasText("creative")).assert(hasText("Advertisement"))
     }
 
     @Test
@@ -196,7 +196,7 @@ class ListsAndSheetsTest {
     fun adSlotWithContentThatEmitsNothingCollapses() {
         show { AdSlotFrame(modifier = Modifier.testTag("slot"), content = {}) }
         rule.onNodeWithTag("slot").assertHeightIsEqualTo(0.dp)
-        rule.onNodeWithText("Ad").assertIsNotDisplayed()
+        rule.onNodeWithText("Advertisement").assertIsNotDisplayed()
     }
 
     @Test
@@ -229,19 +229,26 @@ class ListsAndSheetsTest {
 
     @Test
     fun adSlotIsOneFocusTargetWithLabelAndContent() {
-        show { AdSlotFrame(content = { Text("creative") }) }
-        rule
-            .onNode(hasText("creative"))
-            .assert(hasText("Ad"))
-            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription))
+        show {
+            AdSlotFrame(
+                content = {
+                    Text("creative")
+                    TextButton(onClick = {}) { Text("install") }
+                },
+            )
+        }
+        val slot = rule.onNode(hasText("creative")).fetchSemanticsNode()
+        assertEquals(listOf("Advertisement", "creative"), slot.config[SemanticsProperties.Text].map { it.text })
+        assertFalse(slot.config.contains(SemanticsProperties.ContentDescription))
         rule.onAllNodes(hasText("creative")).assertCountEquals(1)
+        rule.onNode(hasText("install") and hasClickAction()).assertIsDisplayed()
     }
 
     @Test
     fun adSlotKeepsClearanceAboveAndBelowTheFrame() {
         show { Box(Modifier.testTag("slot")) { AdSlotFrame(content = { Box(Modifier.height(50.dp)) }) } }
         val slot = rule.onNodeWithTag("slot").getBoundsInRoot()
-        val label = rule.onNodeWithText("Ad", useUnmergedTree = true).getBoundsInRoot()
+        val label = rule.onNodeWithText("Advertisement", useUnmergedTree = true).getBoundsInRoot()
         assertEquals(32f, (label.top - slot.top).value, 0.5f)
         assertEquals((label.height + 114.dp).value, (slot.bottom - slot.top).value, 0.5f)
     }
