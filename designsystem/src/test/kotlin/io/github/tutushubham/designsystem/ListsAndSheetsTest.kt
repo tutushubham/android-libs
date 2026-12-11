@@ -1,8 +1,11 @@
 package io.github.tutushubham.designsystem
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -14,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -24,6 +28,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -121,6 +126,39 @@ class ListsAndSheetsTest {
     }
 
     @Test
+    fun adSlotIsOneFocusTargetReadAsAdvertisement() {
+        show { AdSlotFrame(content = { Text("creative") }) }
+        rule.onNodeWithContentDescription("Advertisement").assert(hasText("Ad")).assert(hasText("creative"))
+    }
+
+    @Test
+    fun adSlotDrawsItsTopClearanceOnlyWhenLoaded() {
+        show {
+            Column {
+                AdSlotFrame(modifier = Modifier.testTag("slot"), content = { Box(Modifier.height(50.dp)) })
+                AdSlotFrame(modifier = Modifier.testTag("empty"), label = "Empty", content = { Box(Modifier) })
+            }
+        }
+        val slotTop = rule.onNodeWithTag("slot").getBoundsInRoot().top
+        val labelTop = rule.onNodeWithText("Ad", useUnmergedTree = true).getBoundsInRoot().top
+        // 24dp clearance (space.l) plus the 8dp frame padding (space.s)
+        assertEquals(32f, (labelTop - slotTop).value, 0.5f)
+        rule.onNodeWithTag("empty").assertHeightIsEqualTo(0.dp)
+    }
+
+    @Test
+    fun adSlotMeasuresUnderUnboundedWidth() {
+        show {
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                AdSlotFrame(modifier = Modifier.testTag("slot"), content = { Box(Modifier.width(100.dp).height(50.dp)) })
+            }
+        }
+        rule.onNodeWithTag("slot").assertIsDisplayed()
+        val bounds = rule.onNodeWithTag("slot").getBoundsInRoot()
+        assertTrue(bounds.right - bounds.left >= 100.dp)
+    }
+
+    @Test
     fun adSlotLabelCanBeReplaced() {
         show { AdSlotFrame(label = "Sponsored", content = { Box(Modifier.height(50.dp)) { Text("creative") } }) }
         rule.onNodeWithText("Sponsored").assertIsDisplayed()
@@ -202,7 +240,8 @@ class ListsAndSheetsTest {
         }
         rule.onNodeWithText("first").assertIsDisplayed()
         rule.onNodeWithText("second").assertIsDisplayed()
-        val first = rule.onNodeWithText("first").getBoundsInRoot()
+        // The slot merges its semantics, so the text node itself is in the unmerged tree.
+        val first = rule.onNodeWithText("first", useUnmergedTree = true).getBoundsInRoot()
         val second = rule.onNode(hasText("second") and hasClickAction()).getBoundsInRoot()
         assertTrue(second.top >= first.bottom)
     }
