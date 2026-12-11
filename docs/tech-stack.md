@@ -13,6 +13,7 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | ktlint (plugin / tool) | 14.2.0 / 1.8.0 |
 | Tests | JUnit 4.13.2; JaCoCo for coverage reports |
 | Compose behaviour tests | Robolectric 4.18.1 (MIT) with `ui-test-junit4` |
+| Activity Result (`disclosure`) | AndroidX Activity Compose 1.13.0 (Apache 2.0) |
 | Screenshot tests | Compose Preview Screenshot Testing 0.0.1-alpha17 (Google, experimental), AGP test suite |
 
 `build-logic` depends on the Gradle plugin artifacts of AGP, Kotlin, the Compose compiler and ktlint (the same plugins the template applied directly).

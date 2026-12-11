@@ -2,6 +2,7 @@ package consumer
 
 import io.github.tutushubham.designsystem.AdaptiveInfo
 import io.github.tutushubham.device.SystemScreens
+import io.github.tutushubham.disclosure.DisclosureResult
 import io.github.tutushubham.feature.FeatureRegistry
 import io.github.tutushubham.haptics.HapticEvent
 import io.github.tutushubham.model.FeatureId
@@ -19,4 +20,5 @@ fun use(screens: SystemScreens): List<Any?> =
         screens,
         FeatureRegistry(emptyList()),
         RecordingHaptics().apply { perform(HapticEvent.Confirm) },
+        DisclosureResult.Declined,
     )
