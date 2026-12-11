@@ -14,7 +14,7 @@ A prominent disclosure before an access is requested (Google Play's rule for sen
 Behaviour:
 - Already granted: nothing shown, `Granted`. An access this build cannot grant (`Unavailable`): nothing shown, `Denied`.
 - Decline and every dismissal (back, swipe, tap outside, accessibility dismiss) give `Declined` and request nothing. The sheet never closes by itself.
-- Refused in the system prompt: `Denied`, or `PermanentlyDenied` when the system will not ask again. The same requester's next launch shows `settingsNote`, and its accept (`settingsLabel`) opens App Info; the permission is read again on return.
+- Refused in the system prompt: `Denied`, or `PermanentlyDenied` when the system will not ask again (rationale shown before this request, or a second denial; closing the dialog on a first request is `Denied`). A permission the device's API level does not define (e.g. `POST_NOTIFICATIONS` below 33) counts as granted: nothing shown. The same requester's next launch shows `settingsNote`, and its accept (`settingsLabel`) opens App Info; the permission is read again on return.
 - Several accesses: one requester each, launched in turn from `onResult`. One decline does not cancel the others. When to ask again is the app's call; the library never nags.
 - The sheet and a pending request survive rotation and process recreation; the result is delivered once.
 

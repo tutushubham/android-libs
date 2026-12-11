@@ -7,6 +7,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
@@ -35,10 +36,29 @@ internal interface PermissionReader {
 private class ContextPermissionReader(
     private val context: Context,
 ) : PermissionReader {
-    override fun granted(permission: String): Boolean = context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+    // A permission the platform does not define yet is granted: the system never asks for it.
+    override fun granted(permission: String): Boolean =
+        !definedOn(permission, Build.VERSION.SDK_INT) || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
     override fun rationale(permission: String): Boolean = context.findActivity()?.shouldShowRequestPermissionRationale(permission) ?: false
 }
+
+/** Runtime permissions added after minSdk 31, with the API level that defines them. Others exist on every supported level. */
+private val introducedIn =
+    mapOf(
+        "android.permission.POST_NOTIFICATIONS" to 33,
+        "android.permission.READ_MEDIA_IMAGES" to 33,
+        "android.permission.READ_MEDIA_VIDEO" to 33,
+        "android.permission.READ_MEDIA_AUDIO" to 33,
+        "android.permission.NEARBY_WIFI_DEVICES" to 33,
+        "android.permission.BODY_SENSORS_BACKGROUND" to 33,
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED" to 34,
+    )
+
+internal fun definedOn(
+    permission: String,
+    sdk: Int,
+): Boolean = sdk >= (introducedIn[permission] ?: 0)
 
 private tailrec fun Context.findActivity(): Activity? =
     when (this) {
@@ -82,6 +102,10 @@ internal fun rememberDisclosureRequester(
     var blocked by rememberSaveable { mutableStateOf(false) }
     // The user left the screen after a special access request.
     var left by rememberSaveable { mutableStateOf(false) }
+    // Permanent needs evidence: the rationale was shown before this request, or this requester saw a denial before.
+    // Closing the system dialog on a first request leaves the rationale false too, and is only Denied.
+    var rationaleBefore by rememberSaveable { mutableStateOf(false) }
+    var deniedBefore by rememberSaveable { mutableStateOf(false) }
 
     fun finish(result: DisclosureResult) {
         step = Step.Idle
@@ -99,12 +123,13 @@ internal fun rememberDisclosureRequester(
                     finish(DisclosureResult.Granted)
                 }
 
-                missing.any { !reader.rationale(it) } -> {
+                missing.any { !reader.rationale(it) } && (rationaleBefore || deniedBefore) -> {
                     blocked = true
                     finish(DisclosureResult.PermanentlyDenied)
                 }
 
                 else -> {
+                    deniedBefore = true
                     finish(DisclosureResult.Denied)
                 }
             }
@@ -166,6 +191,7 @@ internal fun rememberDisclosureRequester(
                                 finish(DisclosureResult.PermanentlyDenied)
                             }
                         } else {
+                            rationaleBefore = t.permissions.any(reader::rationale)
                             step = Step.AwaitingPermission
                             permissionLauncher.launch(t.permissions.toTypedArray())
                         }

@@ -59,8 +59,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 private const val CAMERA = "android.permission.CAMERA"
+private const val NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS"
 
 private val text = DisclosureText("Camera access", "Used to scan codes.", "Continue", "Not now", "Turned off in settings.", "Open App Info")
 
@@ -353,5 +355,51 @@ class DisclosureTest {
         assertTrue("decline below accept", decline.top >= accept.bottom)
         assertTrue("buttons inside the sheet", decline.bottom <= bottom)
         rule.onNodeWithText("Body line 30", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun closingTheFirstSystemDialogIsDeniedNotPermanent() {
+        permissions.rationale = false
+        show()
+        open()
+        rule.onNodeWithText("Continue").performClick()
+        registry.answer(mapOf(CAMERA to false))
+        assertEquals(listOf(DisclosureResult.Denied), results)
+
+        open()
+        rule.onNodeWithText("Turned off in settings.").assertDoesNotExist()
+        rule.onNodeWithText("Continue").performClick()
+        registry.answer(mapOf(CAMERA to false))
+        assertEquals(DisclosureResult.PermanentlyDenied, results.last())
+    }
+
+    @Test
+    @Config(sdk = [32])
+    fun aPermissionThePlatformDoesNotDefineIsGrantedWithoutASheet() {
+        rule.setContent {
+            Host {
+                val requester =
+                    rememberDisclosureRequester(DisclosureTarget.Runtime(listOf(NOTIFICATIONS)), text, { results += it })
+                Button(onClick = requester::launch) { Text("Ask") }
+            }
+        }
+        rule.onNodeWithText("Ask").performClick()
+        assertClosed()
+        assertEquals(listOf(DisclosureResult.Granted), results)
+        assertTrue(registry.inputs.isEmpty())
+    }
+
+    @Test
+    @Config(sdk = [33])
+    fun theSamePermissionIsDisclosedWhereThePlatformDefinesIt() {
+        rule.setContent {
+            Host {
+                val requester =
+                    rememberDisclosureRequester(DisclosureTarget.Runtime(listOf(NOTIFICATIONS)), text, { results += it })
+                Button(onClick = requester::launch) { Text("Ask") }
+            }
+        }
+        open()
+        assertTrue(results.isEmpty())
     }
 }
