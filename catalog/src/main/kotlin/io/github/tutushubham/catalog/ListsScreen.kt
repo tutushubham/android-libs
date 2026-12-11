@@ -61,19 +61,22 @@ fun ListsScreen(initial: Set<String> = setOf("Item A")) {
                     )
                 },
             )
-            HorizontalDivider()
-            // Sample sizes: 24 MB per item. Real apps build this wording with plurals resources.
-            val count = selected.size
-            val items = if (count == 1) "1 item" else "$count items"
-            ConfirmSheetContent(
-                verb = "Delete $items",
-                summary = listOf("$items, ${count * 24} MB"),
-                onConfirm = {},
-                // Cancel ends the confirmation: nothing is done and the selection is cleared.
-                onCancel = { selected = emptySet() },
-                notAffected = "Locked items and everything else stay as they are.",
-                undoNote = "This cannot be undone.",
-            )
+            // The sheet shows only while something is selected; Cancel clears the selection and so closes it.
+            if (selected.isNotEmpty()) {
+                HorizontalDivider()
+                // Sample sizes: 24 MB per item. Real apps build this wording with plurals resources.
+                val count = selected.size
+                val items = if (count == 1) "1 item" else "$count items"
+                ConfirmSheetContent(
+                    verb = "Delete $items",
+                    summary = listOf("$items, ${count * 24} MB"),
+                    onConfirm = {},
+                    // Cancel ends the confirmation: nothing is done and the selection is cleared.
+                    onCancel = { selected = emptySet() },
+                    notAffected = "Locked items and everything else stay as they are.",
+                    undoNote = "This cannot be undone.",
+                )
+            }
         }
     }
 }

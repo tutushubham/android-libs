@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import io.github.tutushubham.designsystem.AdaptiveInfo
@@ -91,7 +92,12 @@ fun PostureLabScreen(
             value = position,
             onValueChange = { position = it },
             valueRange = 0.2f..0.8f,
-            modifier = Modifier.semantics { contentDescription = "Fold position" },
+            modifier =
+                Modifier.semantics {
+                    contentDescription = "Fold position"
+                    // The range is 20-80%; without this TalkBack reads the share of the range.
+                    stateDescription = "${(position * 100).roundToInt()}%"
+                },
         )
         // The whole row toggles, so the switch is announced with its label.
         Row(

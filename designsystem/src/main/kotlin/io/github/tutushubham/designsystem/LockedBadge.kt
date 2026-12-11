@@ -13,7 +13,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-/** Marks an item that cannot be selected and says why in [text]. */
+/**
+ * Marks an item that cannot be selected and says why in [text].
+ *
+ * Not a semantics merge boundary on purpose: inside a [SelectableList] row the reason joins the row's
+ * merged label, so TalkBack reads it with the name. Do not add `mergeDescendants` here.
+ */
 @Composable
 public fun LockedBadge(
     text: String,
