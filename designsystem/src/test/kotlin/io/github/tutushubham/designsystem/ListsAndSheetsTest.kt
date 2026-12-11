@@ -155,7 +155,8 @@ class ListsAndSheetsTest {
         }
         rule.onNodeWithTag("slot").assertIsDisplayed()
         val bounds = rule.onNodeWithTag("slot").getBoundsInRoot()
-        assertTrue(bounds.right - bounds.left >= 100.dp)
+        // The content width plus the 8dp frame padding on each side
+        assertEquals(116f, (bounds.right - bounds.left).value, 0.5f)
     }
 
     @Test

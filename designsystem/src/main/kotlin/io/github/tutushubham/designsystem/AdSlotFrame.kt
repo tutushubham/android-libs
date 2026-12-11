@@ -23,8 +23,9 @@ import androidx.compose.ui.unit.dp
  *
  * When it shows an ad, the slot draws its own 24dp (`space.l`) clearance above the frame (ux-flows AS3), so put it last in the
  * content and outside any `Arrangement.spacedBy`, which would add a gap even when the slot is empty. Gutters and the fold come
- * from the pane: the slot takes the width it is given (AS4). The slot is one accessibility focus target, read as
- * "Advertisement" before its content (AS1, AS9). The library knows no ad type; the ads library fills the slot.
+ * from the pane: the slot takes the width it is given (AS4). The frame is one accessibility focus target, read as
+ * "Advertisement" before its label and text (AS1, AS9); a clickable creative or an ad view hosted in `AndroidView` stays its own
+ * focus stop inside it. The library knows no ad type; the ads library fills the slot.
  */
 @Composable
 public fun AdSlotFrame(
@@ -45,7 +46,11 @@ public fun AdSlotFrame(
                     Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Column { content() }
                 },
-                modifier = Modifier.clip(shape).border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), shape),
+                modifier =
+                    Modifier
+                        .semantics(mergeDescendants = true) { contentDescription = description }
+                        .clip(shape)
+                        .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), shape),
             ) { measurables, constraints ->
                 // Under unbounded width (a LazyRow, a horizontal scroll) the content keeps its own width.
                 val innerMaxWidth =
@@ -70,7 +75,7 @@ public fun AdSlotFrame(
                 }
             }
         },
-        modifier = modifier.semantics(mergeDescendants = true) { contentDescription = description },
+        modifier = modifier,
     ) { measurables, constraints ->
         val frame = measurables[0].measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
         if (frame.height == 0) {
