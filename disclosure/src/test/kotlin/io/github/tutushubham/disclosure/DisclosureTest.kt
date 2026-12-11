@@ -402,4 +402,22 @@ class DisclosureTest {
         open()
         assertTrue(results.isEmpty())
     }
+
+    @Test
+    @Config(sdk = [32])
+    fun aReplacedPermissionIsNotTreatedAsGrantedBelowItsLevel() {
+        rule.setContent {
+            Host {
+                val requester =
+                    rememberDisclosureRequester(
+                        DisclosureTarget.Runtime(listOf("android.permission.READ_MEDIA_IMAGES")),
+                        text,
+                        { results += it },
+                    )
+                Button(onClick = requester::launch) { Text("Ask") }
+            }
+        }
+        open()
+        assertTrue(results.isEmpty())
+    }
 }

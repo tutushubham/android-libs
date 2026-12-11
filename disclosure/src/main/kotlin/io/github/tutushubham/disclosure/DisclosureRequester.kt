@@ -43,17 +43,13 @@ private class ContextPermissionReader(
     override fun rationale(permission: String): Boolean = context.findActivity()?.shouldShowRequestPermissionRationale(permission) ?: false
 }
 
-/** Runtime permissions added after minSdk 31, with the API level that defines them. Others exist on every supported level. */
-private val introducedIn =
-    mapOf(
-        "android.permission.POST_NOTIFICATIONS" to 33,
-        "android.permission.READ_MEDIA_IMAGES" to 33,
-        "android.permission.READ_MEDIA_VIDEO" to 33,
-        "android.permission.READ_MEDIA_AUDIO" to 33,
-        "android.permission.NEARBY_WIFI_DEVICES" to 33,
-        "android.permission.BODY_SENSORS_BACKGROUND" to 33,
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED" to 34,
-    )
+/**
+ * Permissions that do not exist below an API level and need nothing else there: the system never asks for them, so
+ * they count as granted. Only `POST_NOTIFICATIONS` (33) qualifies. Replaced permissions (`READ_MEDIA_*` for
+ * `READ_EXTERNAL_STORAGE`, `NEARBY_WIFI_DEVICES` for location, `BODY_SENSORS_BACKGROUND` for `BODY_SENSORS`) are the
+ * app's to choose for the running API level; guessing here would report a missing access as granted.
+ */
+private val introducedIn = mapOf("android.permission.POST_NOTIFICATIONS" to 33)
 
 internal fun definedOn(
     permission: String,
