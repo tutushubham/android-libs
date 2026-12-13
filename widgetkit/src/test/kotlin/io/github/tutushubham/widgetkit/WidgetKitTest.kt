@@ -12,6 +12,7 @@ import androidx.glance.appwidget.testing.unit.GlanceAppWidgetUnitTest
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
 import androidx.glance.color.DayNightColorProvider
 import androidx.glance.testing.unit.assertHasClickAction
+import androidx.glance.testing.unit.hasClickAction
 import androidx.glance.testing.unit.hasContentDescription
 import androidx.glance.testing.unit.hasText
 import org.junit.Assert.assertEquals
@@ -117,6 +118,45 @@ class WidgetKitTest {
             onNode(hasText("Charging")).assertExists()
             onNode(hasContentDescription("Copy")).assertHasClickAction()
             onNode(hasContentDescription("Select all")).assertDoesNotExist()
+        }
+
+    @Test
+    fun buttonsThatDoNotFitAtFullSizeAreLeftOut() {
+        fun buttons(
+            width: Int,
+            height: Int,
+        ) = fit(DpSize(width.dp, height.dp), 1f).buttons
+
+        assertEquals(2, buttons(220, 80))
+        assertEquals(3, buttons(232, 80))
+        assertEquals(2, buttons(231, 80))
+        assertEquals(4, buttons(220, 130))
+        assertEquals(5, buttons(256, 130))
+        assertEquals(1, buttons(130, 48))
+        assertEquals(0, buttons(130, 47))
+        assertEquals(0, buttons(300, 47))
+    }
+
+    @Test
+    fun linesAndThenLabelsGiveWayToTheButtons() {
+        assertEquals(1, fit(DpSize(300.dp, 130.dp), 1f).lines)
+        assertEquals(2, fit(DpSize(300.dp, 150.dp), 1f).lines)
+        assertEquals(WidgetLayout.Wide, fit(DpSize(300.dp, 139.dp), 2f).layout)
+        assertEquals(WidgetLayout.Full, fit(DpSize(300.dp, 140.dp), 2f).layout)
+    }
+
+    @Test
+    fun onlyTheButtonsThatFitAreDrawn() =
+        runGlanceAppWidgetUnitTest {
+            setContext(context)
+            setAppWidgetSize(DpSize(220.dp, 130.dp))
+            val six = (1..6).map { TestAction("a$it", order = it) }
+            provideComposable {
+                StatusWidgetContent(title = "82%", lines = listOf("Charging", "Updated 10:42"), actions = six)
+            }
+            onAllNodes(hasClickAction()).assertCountEquals(4)
+            onNode(hasText("Charging")).assertExists()
+            onNode(hasText("Updated 10:42")).assertDoesNotExist()
         }
 
     private fun render(

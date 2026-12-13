@@ -5,6 +5,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import androidx.glance.GlanceId
+import androidx.glance.appwidget.GlanceAppWidget
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.TestListenableWorkerBuilder
@@ -20,6 +22,16 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
 class TestProvider : AppWidgetProvider()
+
+class TestReceiver : RefreshingWidgetReceiver() {
+    override val glanceAppWidget =
+        object : GlanceAppWidget() {
+            override suspend fun provideGlance(
+                context: Context,
+                id: GlanceId,
+            ) = Unit
+        }
+}
 
 @RunWith(RobolectricTestRunner::class)
 class WidgetUpdatesTest {
@@ -62,6 +74,20 @@ class WidgetUpdatesTest {
         val sent = updateBroadcasts().single()
         assertEquals(component, sent.component)
         assertArrayEquals(intArrayOf(7), sent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS))
+    }
+
+    @Test
+    fun theReceiverSchedulesOnUpdateAndCancelsWhenTheLastWidgetGoes() {
+        val receiver = TestReceiver()
+        val work = {
+            WorkManager.getInstance(context).getWorkInfosForUniqueWork(WidgetUpdates.workName(TestReceiver::class.java)).get()
+        }
+
+        receiver.onUpdate(context, AppWidgetManager.getInstance(context), intArrayOf())
+        assertEquals(WorkInfo.State.ENQUEUED, work().single().state)
+
+        receiver.onDisabled(context)
+        assertEquals(WorkInfo.State.CANCELLED, work().single().state)
     }
 
     @Test

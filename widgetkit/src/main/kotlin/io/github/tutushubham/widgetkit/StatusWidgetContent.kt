@@ -48,11 +48,55 @@ public fun widgetLayout(size: DpSize): WidgetLayout =
         else -> WidgetLayout.Full
     }
 
+private val Padding = 8.dp
+private val Target = 48.dp
+private val TitleWidth = 72.dp
+private val ButtonRow = 64.dp
+
+/** Height of one line of the title and of a text line at font scale 1. */
+private val TitleHeight = 30.dp
+private val LineHeight = 20.dp
+
+/** What fits: the layout, how many buttons keep their size, and how many text lines are left room for. */
+internal data class Fit(
+    val layout: WidgetLayout,
+    val buttons: Int,
+    val lines: Int,
+)
+
+internal fun fit(
+    size: DpSize,
+    fontScale: Float,
+): Fit {
+    var layout = widgetLayout(size)
+    // Large text can leave no room for the labelled row under the title.
+    if (layout == WidgetLayout.Full && size.height < Padding * 2 + TitleHeight * fontScale + ButtonRow) {
+        layout = WidgetLayout.Wide
+    }
+    val width = size.width - Padding * 2
+    val tallEnough = size.height >= Target
+    return when (layout) {
+        WidgetLayout.Compact -> {
+            Fit(layout, if (tallEnough && width >= Target) 1 else 0, 1)
+        }
+
+        WidgetLayout.Wide -> {
+            Fit(layout, if (tallEnough) ((width - TitleWidth) / Target).toInt() else 0, 0)
+        }
+
+        WidgetLayout.Full -> {
+            val spare = size.height - Padding * 2 - TitleHeight * fontScale - ButtonRow
+            Fit(layout, (width / Target).toInt(), (spare / (LineHeight * fontScale)).toInt())
+        }
+    }
+}
+
 /**
  * A status and a few buttons. It takes text and [WidgetAction]s and has no content slot, so nothing else, an ad
  * included, can be placed on it. Use `SizeMode.Exact` so the layout follows the widget's size.
  *
- * Pass [actions] through [widgetActions]. The compact layout shows only [compactAction].
+ * Pass [actions] through [widgetActions]. Buttons that do not fit at full size are left out from the end, and text lines
+ * give way to the buttons. The compact layout shows only [compactAction].
  */
 @Composable
 public fun StatusWidgetContent(
@@ -64,7 +108,9 @@ public fun StatusWidgetContent(
 ) {
     val heading = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 22.sp, fontWeight = FontWeight.Bold)
     val body = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 14.sp)
-    val layout = widgetLayout(LocalSize.current)
+    val size = LocalSize.current
+    val room = fit(size, LocalContext.current.resources.configuration.fontScale)
+    val shown = actions.take(room.buttons)
     Column(
         modifier =
             modifier
@@ -72,34 +118,34 @@ public fun StatusWidgetContent(
                 .appWidgetBackground()
                 .background(GlanceTheme.colors.widgetBackground)
                 .cornerRadius(android.R.dimen.system_app_widget_background_radius)
-                .padding(8.dp),
+                .padding(horizontal = Padding, vertical = if (size.height < Target + Padding * 2) 0.dp else Padding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        when (layout) {
+        when (room.layout) {
             WidgetLayout.Compact -> {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(GlanceModifier.defaultWeight()) {
                         Text(title, style = heading, maxLines = 1)
                         lines.firstOrNull()?.let { Text(it, style = body, maxLines = 1) }
                     }
-                    compactAction?.let { ActionButton(it, labelled = false) }
+                    compactAction?.takeIf { room.buttons > 0 }?.let { ActionButton(it, labelled = false) }
                 }
             }
 
             WidgetLayout.Wide -> {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = heading, maxLines = 1, modifier = GlanceModifier.defaultWeight())
-                    actions.forEach { ActionButton(it, labelled = false) }
+                    shown.forEach { ActionButton(it, labelled = false) }
                 }
             }
 
             WidgetLayout.Full -> {
                 Text(title, style = heading, maxLines = 1)
-                lines.forEach { Text(it, style = body, maxLines = 1) }
-                if (actions.isNotEmpty()) {
+                lines.take(room.lines).forEach { Text(it, style = body, maxLines = 1) }
+                if (shown.isNotEmpty()) {
                     Row(GlanceModifier.fillMaxWidth().padding(top = 8.dp)) {
-                        actions.forEach { ActionButton(it, labelled = true, GlanceModifier.defaultWeight()) }
+                        shown.forEach { ActionButton(it, labelled = true, GlanceModifier.defaultWeight()) }
                     }
                 }
             }
