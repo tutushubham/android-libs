@@ -30,6 +30,21 @@ public fun neutralColorScheme(darkTheme: Boolean): ColorScheme =
             onBackground = Color(0xFFE1E3E0),
             surface = Color(0xFF191C1B),
             onSurface = Color(0xFFE1E3E0),
+            surfaceVariant = Color(0xFF43474E),
+            onSurfaceVariant = Color(0xFFC3C6CF),
+            outline = Color(0xFF969AA2),
+            outlineVariant = Color(0xFF43474E),
+            surfaceTint = Color(0xFFA5C8FF),
+            surfaceDim = Color(0xFF191C1B),
+            surfaceBright = Color(0xFF37393E),
+            surfaceContainerLowest = Color(0xFF101314),
+            surfaceContainerLow = Color(0xFF1D2022),
+            surfaceContainer = Color(0xFF212426),
+            surfaceContainerHigh = Color(0xFF2B2E31),
+            surfaceContainerHighest = Color(0xFF36393C),
+            inverseSurface = Color(0xFFE1E3E0),
+            inverseOnSurface = Color(0xFF2E3135),
+            inversePrimary = Color(0xFF3F5F7F),
         )
     } else {
         lightColorScheme(
@@ -49,6 +64,21 @@ public fun neutralColorScheme(darkTheme: Boolean): ColorScheme =
             onBackground = Color(0xFF191C1B),
             surface = Color(0xFFFBFCF8),
             onSurface = Color(0xFF191C1B),
+            surfaceVariant = Color(0xFFDFE3EB),
+            onSurfaceVariant = Color(0xFF43474E),
+            outline = Color(0xFF73777F),
+            outlineVariant = Color(0xFFC3C6CF),
+            surfaceTint = Color(0xFF3F5F7F),
+            surfaceDim = Color(0xFFD9DAE0),
+            surfaceBright = Color(0xFFFBFCF8),
+            surfaceContainerLowest = Color(0xFFFFFFFF),
+            surfaceContainerLow = Color(0xFFF3F4F9),
+            surfaceContainer = Color(0xFFEDEEF3),
+            surfaceContainerHigh = Color(0xFFE7E8EE),
+            surfaceContainerHighest = Color(0xFFE1E2E8),
+            inverseSurface = Color(0xFF2E3135),
+            inverseOnSurface = Color(0xFFF0F0F7),
+            inversePrimary = Color(0xFFA5C8FF),
         )
     }
 

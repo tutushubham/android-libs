@@ -2,6 +2,7 @@ package io.github.tutushubham.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Warning
@@ -25,10 +27,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 
 /** The state a [StateCard] shows. The card knows nothing about what the state is a state of. */
-public enum class CardState { Granted, Needed, Unavailable, Blocked }
+public enum class CardState {
+    Granted,
+
+    /** Required to go on and not there yet. */
+    Needed,
+    Unavailable,
+    Blocked,
+
+    /** Optional and not on: skipped, denied or switched off. Neutral, not a warning. */
+    Off,
+}
 
 private class StateStyle(
     val container: Color,
@@ -57,12 +68,17 @@ private fun CardState.style(): StateStyle {
         CardState.Blocked -> {
             StateStyle(status.blockedContainer, status.onBlockedContainer, Icons.Filled.Lock, R.string.ds_state_blocked)
         }
+
+        CardState.Off -> {
+            StateStyle(scheme.surfaceContainerHigh, scheme.onSurface, Icons.Filled.Close, R.string.ds_state_off)
+        }
     }
 }
 
 /**
- * A card for one state with a title, a body and actions. The state is shown by icon and word, never colour alone,
- * and announced as the card's state description. [stateLabel] replaces the default word.
+ * A card for one state with a title, a body and actions. The state is shown by icon and word, never colour alone.
+ * A screen reader reads the word with the title as one heading. [stateLabel] replaces the default word.
+ * Actions wrap onto further lines when they do not fit.
  */
 @Composable
 public fun StateCard(
@@ -75,7 +91,7 @@ public fun StateCard(
 ) {
     val style = state.style()
     Surface(
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { stateDescription = stateLabel },
+        modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         color = style.container,
         contentColor = style.content,
@@ -84,19 +100,25 @@ public fun StateCard(
             modifier = Modifier.padding(DsTokens.spacing.m),
             verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.s),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(style.icon, contentDescription = null, modifier = Modifier.size(DsTokens.spacing.m))
-                Text(
-                    text = stateLabel,
-                    modifier = Modifier.padding(start = DsTokens.spacing.xs),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-            }
-            Column(modifier = Modifier.semantics { heading() }) {
+            Column(
+                modifier = Modifier.semantics(mergeDescendants = true) { heading() },
+                verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.s),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(style.icon, contentDescription = null, modifier = Modifier.size(DsTokens.spacing.m))
+                    Text(
+                        text = stateLabel,
+                        modifier = Modifier.padding(start = DsTokens.spacing.xs),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
                 ProvideTextStyle(MaterialTheme.typography.titleMedium) { title() }
             }
             ProvideTextStyle(MaterialTheme.typography.bodyMedium) { body() }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsTokens.spacing.s), content = actions)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(DsTokens.spacing.s),
+                verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
+            ) { actions() }
         }
     }
 }

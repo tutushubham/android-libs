@@ -10,11 +10,11 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `DsSpacing` (xs 4, s 8, m 16, l 24, xl 32, `touchTarget` 48) | 4dp grid |
 | `DsShapes` | Shape scale XS 4dp to XL 28dp |
 | `DsTypography`, `DsTabularFigures` | M3 scale; semibold `titleMedium` and `headlineSmall`; tabular figures on `displaySmall` |
-| `systemReducedMotion()`, `dsSpatialSpec()`, `dsEffectsSpec()` | Springs from `MaterialTheme.motionScheme`; a 100 ms fade when animations are off (A5) |
+| `systemReducedMotion()`, `dsSpatialSpec()`, `dsEffectsSpec()` | Springs from `MaterialTheme.motionScheme`; when animations are off, followed live, movement snaps and effects take a 100 ms fade (A5) |
 | `DsTokens.status`, `.spacing`, `.reducedMotion` | Read what `DsTheme` provides |
 | `SourceLabel(source, text)` | Reported / Measured / Estimate, or null for "not reported"; words are `ds_source_*` strings |
-| `StateCard(state, title, body, stateLabel, actions)` | `CardState` Granted / Needed / Unavailable / Blocked by icon and word, announced as the state description |
-| `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row |
+| `StateCard(state, title, body, stateLabel, actions)` | `CardState` Granted / Needed / Unavailable / Blocked / Off by icon and word. `Needed` is for what is required to go on; `Off` is the neutral state for an optional access skipped or denied. Word and title read as one heading; actions wrap |
+| `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row, read as one item; a "Not reported" value without a source is shown once |
 | `LockedBadge(text)` | An item that cannot be selected, with the reason |
 | `EmptyState(title, reason, action)` | Nothing found: what, why, next step |
 | `SelectableList(groups, selected, onSelectionChange, row, totals, readOnly, state, contentPadding)`, `SelectableGroup`, `SelectableItem` | Grouped list; group checkbox selects unlocked rows only; a locked row shows its reason and is disabled. A locked key passed in `selected` shows unticked, is left out of every emitted set, and is reported by one `onSelectionChange` call without it. Group headers show "N of M selected" and collapse; `readOnly` dims and disables selection. Remove keys that leave the list from `selected` yourself |
@@ -32,4 +32,4 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
 
-Tests: `./gradlew :designsystem:check` (contrast of every status and scheme pair, theme behaviour under Robolectric).
+Tests: `./gradlew :designsystem:check` (contrast of the status pairs and the scheme pairs, surface roles included, theme behaviour under Robolectric).

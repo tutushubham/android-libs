@@ -74,6 +74,12 @@ fun ComponentsScreen() {
                     title = { Text("Blocked by the system") },
                     body = { Text("The system does not allow it for this item.") },
                 )
+                StateCard(
+                    CardState.Off,
+                    title = { Text("Optional access is off") },
+                    body = { Text("The rest works without it.") },
+                    actions = { OutlinedButton(onClick = {}) { Text("Turn on") } },
+                )
             }
             Section("ResultCard") {
                 ResultCard(

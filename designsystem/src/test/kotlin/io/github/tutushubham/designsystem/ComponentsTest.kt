@@ -1,17 +1,29 @@
 package io.github.tutushubham.designsystem
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import io.github.tutushubham.model.Source
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -53,15 +65,34 @@ class ComponentsTest {
                 CardState.Needed to "Needed",
                 CardState.Unavailable to "Unavailable",
                 CardState.Blocked to "Blocked",
+                CardState.Off to "Off",
             )
         show {
             states.forEach { (state, word) -> StateCard(state, title = { Text("title $word") }, body = { Text("body") }) }
         }
         states.values.forEach { word ->
+            // One heading node carries the word and the title, once; the body is not part of it.
+            rule.onNodeWithText("title $word").assert(isHeading() and hasText(word) and !hasText("body"))
             rule.onNodeWithText("title $word").assert(
-                SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, word),
+                SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription),
             )
         }
+    }
+
+    @Test
+    fun stateCardActionsWrapInsteadOfSqueezing() {
+        show {
+            Box(Modifier.width(300.dp)) {
+                StateCard(CardState.Off, title = { Text("t") }, body = { Text("b") }, actions = {
+                    Box(Modifier.size(200.dp, 48.dp).testTag("first"))
+                    Box(Modifier.size(200.dp, 48.dp).testTag("second"))
+                })
+            }
+        }
+        rule.onNodeWithTag("second", useUnmergedTree = true).assertWidthIsEqualTo(200.dp)
+        val first = rule.onNodeWithTag("first", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val second = rule.onNodeWithTag("second", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue(second.top >= first.bottom)
     }
 
     @Test
@@ -86,7 +117,22 @@ class ComponentsTest {
                 rows = listOf(ResultRow("Free", "312 MB", Source.Measured), ResultRow("Temperature", "38 °C", Source.Reported)),
             )
         }
-        listOf("Result", "312 MB", "38 °C", "Measured", "Reported by phone").forEach { rule.onNodeWithText(it).assertIsDisplayed() }
+        rule.onNodeWithText("Result").assertIsDisplayed()
+        rule.onNodeWithText("312 MB").assert(hasText("Free") and hasText("Measured"))
+        rule.onNodeWithText("38 °C").assert(hasText("Temperature") and hasText("Reported by phone"))
+    }
+
+    @Test
+    fun resultCardDoesNotRepeatNotReported() {
+        show {
+            ResultCard(rows = listOf(ResultRow("Cycles", "Not reported", null), ResultRow("Health", "Unknown", null)))
+        }
+        rule.onNodeWithText("Cycles").assert(
+            SemanticsMatcher("says it once") { node ->
+                node.config[SemanticsProperties.Text].count { it.text == "Not reported" } == 1
+            },
+        )
+        rule.onNodeWithText("Health").assert(hasText("Not reported"))
     }
 
     @Test

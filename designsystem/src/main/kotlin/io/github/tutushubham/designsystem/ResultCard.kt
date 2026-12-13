@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import io.github.tutushubham.model.Source
@@ -22,7 +23,7 @@ public data class ResultRow(
     val source: Source?,
 )
 
-/** Before-and-after or reading values, each with its [SourceLabel]. */
+/** Before-and-after or reading values, each with its [SourceLabel], read as one item with its label and value. */
 @Composable
 public fun ResultCard(
     rows: List<ResultRow>,
@@ -37,11 +38,13 @@ public fun ResultCard(
             title?.let {
                 Text(it, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             }
+            val unavailable = stringResource(R.string.ds_source_unavailable)
             rows.forEach { row ->
                 Column(modifier = Modifier.semantics(mergeDescendants = true) {}) {
                     Text(row.label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(row.value, style = MaterialTheme.typography.titleLarge.merge(DsTabularFigures))
-                    SourceLabel(row.source)
+                    // A value that already says it is not reported is not said twice.
+                    if (row.source != null || row.value != unavailable) SourceLine(row.source)
                 }
             }
         }

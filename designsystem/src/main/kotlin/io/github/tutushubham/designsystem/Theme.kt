@@ -10,6 +10,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 
 /**
@@ -32,10 +33,12 @@ public fun DsTheme(
 ) {
     val context = LocalContext.current
     val scheme =
-        when {
-            !dynamicColor -> colorScheme
-            darkTheme -> dynamicDarkColorScheme(context)
-            else -> dynamicLightColorScheme(context)
+        if (dynamicColor) {
+            remember(context, darkTheme) {
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
+        } else {
+            colorScheme
         }
     CompositionLocalProvider(
         LocalStatusColors provides statusColors,

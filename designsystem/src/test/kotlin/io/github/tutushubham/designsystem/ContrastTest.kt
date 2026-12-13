@@ -1,7 +1,11 @@
 package io.github.tutushubham.designsystem
 
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -52,6 +56,26 @@ class ContrastTest {
     fun darkStatusRolesPass() = check(true, DarkStatusColors)
 
     @Test
+    fun neutralSchemeLeavesNoBaselineSurfaceRole() {
+        listOf(false, true).forEach { dark ->
+            val ours = neutralColorScheme(dark)
+            val base = if (dark) darkColorScheme() else lightColorScheme()
+            val roles: List<(ColorScheme) -> Color> =
+                listOf(
+                    { it.surfaceVariant },
+                    { it.onSurfaceVariant },
+                    { it.outline },
+                    { it.outlineVariant },
+                    { it.surfaceContainerLow },
+                    { it.surfaceContainer },
+                    { it.surfaceContainerHigh },
+                    { it.surfaceContainerHighest },
+                )
+            roles.forEachIndexed { i, role -> assertNotEquals("role $i $dark", role(base), role(ours)) }
+        }
+    }
+
+    @Test
     fun neutralSchemePairsPass() {
         listOf(false, true).forEach { dark ->
             val s = neutralColorScheme(dark)
@@ -64,6 +88,27 @@ class ContrastTest {
             assertText("surface", s.onSurface, s.surface)
             assertText("error", s.onError, s.error)
             assertText("errorContainer", s.onErrorContainer, s.errorContainer)
+            assertText("inverse", s.inverseOnSurface, s.inverseSurface)
+            assertText("inversePrimary", s.inversePrimary, s.inverseSurface)
+            val surfaces =
+                listOf(
+                    s.background,
+                    s.surface,
+                    s.surfaceVariant,
+                    s.surfaceDim,
+                    s.surfaceBright,
+                    s.surfaceContainerLowest,
+                    s.surfaceContainerLow,
+                    s.surfaceContainer,
+                    s.surfaceContainerHigh,
+                    s.surfaceContainerHighest,
+                )
+            surfaces.forEachIndexed { i, surface ->
+                assertText("onSurface $i $dark", s.onSurface, surface)
+                assertText("onSurfaceVariant $i $dark", s.onSurfaceVariant, surface)
+                assertIcon("primary $i $dark", s.primary, surface)
+                assertIcon("outline $i $dark", s.outline, surface)
+            }
         }
     }
 }

@@ -27,6 +27,16 @@ public fun SourceLabel(
     modifier: Modifier = Modifier,
     text: String? = null,
 ) {
+    SourceLine(source, modifier.semantics(mergeDescendants = true) {}, text)
+}
+
+/** The label without its own screen reader stop, for a row that reads it with the value it qualifies. */
+@Composable
+internal fun SourceLine(
+    source: Source?,
+    modifier: Modifier = Modifier,
+    text: String? = null,
+) {
     val label =
         text ?: stringResource(
             when (source) {
@@ -37,7 +47,7 @@ public fun SourceLabel(
             },
         )
     Row(
-        modifier = modifier.semantics(mergeDescendants = true) {},
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
