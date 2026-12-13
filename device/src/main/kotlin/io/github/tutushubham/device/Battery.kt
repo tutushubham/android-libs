@@ -123,7 +123,7 @@ internal fun parseBattery(
                 BatteryManager.BATTERY_STATUS_NOT_CHARGING -> ChargingState.NotCharging
                 else -> null
             },
-        // Reported in tenths of a degree. A phone with no sensor reports 0, so 0 is not shown.
+        // Reported in tenths of a degree. A phone with no sensor may report 0, so 0 is not shown.
         temperatureCelsius = extra(BatteryManager.EXTRA_TEMPERATURE)?.takeIf { it != 0 }?.let { reported(it / 10f) },
         voltageMillivolts = extra(BatteryManager.EXTRA_VOLTAGE)?.takeIf { it > 0 }?.let { reported(it) },
         health =
