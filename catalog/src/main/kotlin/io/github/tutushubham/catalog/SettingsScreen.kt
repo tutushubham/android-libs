@@ -1,5 +1,6 @@
 package io.github.tutushubham.catalog
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,7 +30,9 @@ import io.github.tutushubham.haptics.Haptics
 import io.github.tutushubham.haptics.Sound
 import io.github.tutushubham.prefs.Settings
 import io.github.tutushubham.prefs.SettingsRepository
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /** The stored settings, and each haptic and the completion sound as they respect them. */
 @Composable
@@ -46,8 +49,8 @@ fun SettingsScreen() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DsTokens.spacing.m),
         verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.s),
     ) {
-        Toggle("Haptic feedback", settings.haptics) { scope.launch { repository.setHaptics(it) } }
-        Toggle("Sound", settings.sound) { scope.launch { repository.setSound(it) } }
+        Toggle("Haptic feedback", settings.haptics) { scope.save { repository.setHaptics(it) } }
+        Toggle("Sound", settings.sound) { scope.save { repository.setSound(it) } }
         HapticEvent.entries.forEach { event ->
             OutlinedButton(onClick = { haptics.perform(event) }) { Text(event.name) }
         }
@@ -68,5 +71,16 @@ private fun Toggle(
     ) {
         Text(label)
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+// A write that fails leaves the switch as it was, which is what the user sees.
+private fun CoroutineScope.save(write: suspend () -> Unit) {
+    launch {
+        try {
+            write()
+        } catch (e: IOException) {
+            Log.w("Catalog", "Setting not saved", e)
+        }
     }
 }

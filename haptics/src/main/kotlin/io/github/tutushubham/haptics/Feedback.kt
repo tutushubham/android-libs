@@ -35,7 +35,7 @@ public fun interface Sound {
 /**
  * [Haptics] through [view]'s platform feedback, so the system touch-feedback setting is honoured and no
  * permission is needed. Silent when the app setting is off; with touch exploration (TalkBack) on, only
- * [HapticEvent.Confirm] and [HapticEvent.Reject] are felt.
+ * [HapticEvent.Confirm] and [HapticEvent.Reject] are felt. Holds [view]: keep it no longer than the view.
  */
 public fun Haptics(
     view: View,
@@ -45,7 +45,10 @@ public fun Haptics(
     return GatedHaptics(settings, { accessibility.isTouchExplorationEnabled }) { view.performHapticFeedback(it) }
 }
 
-/** The system click through [view], only with the app setting on and the system's touch sounds enabled. */
+/**
+ * The system click through [view], only with the app setting on and the system's touch sounds enabled.
+ * Holds [view]: keep it no longer than the view.
+ */
 public fun Sound(
     view: View,
     settings: () -> Settings,

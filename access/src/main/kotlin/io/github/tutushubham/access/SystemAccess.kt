@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * "Modify system settings". The app declares `android.permission.WRITE_SETTINGS`;
  * without that the state is [AccessState.Unavailable].
+ *
+ * The provider holds [screens], by default on [context]: keep it no longer than an Activity passed here.
  */
 public fun writeSettingsAccess(
     context: Context,
@@ -39,6 +41,8 @@ internal fun writeSettingsAccess(
 /**
  * "Usage access". The app declares `android.permission.PACKAGE_USAGE_STATS`;
  * without that the state is [AccessState.Unavailable].
+ *
+ * The provider holds [screens], by default on [context]: keep it no longer than an Activity passed here.
  */
 public fun usageAccess(
     context: Context,
@@ -83,6 +87,8 @@ private fun Context.stateOf(
     }
 }
 
+// Deprecated in the newest SDK, but it behaves the same on every level from minSdk.
+@Suppress("DEPRECATION")
 private fun Context.hasUsageStats(): Boolean {
     val ops = getSystemService(AppOpsManager::class.java)
     return when (ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)) {

@@ -1,6 +1,6 @@
 plugins {
     id("factory.android-library")
-    id("factory.compose")
+    id("factory.compose-runtime")
     id("factory.publish")
 }
 
@@ -14,4 +14,5 @@ dependencies {
     api(project(":model"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.navigation3.runtime)
+    api(libs.androidx.compose.runtime)
 }
