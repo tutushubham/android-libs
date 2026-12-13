@@ -1,7 +1,6 @@
 package io.github.tutushubham.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -156,7 +155,10 @@ public fun <K : Any> SelectableList(
                                 verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
                             ) {
                                 // Only the content: the disabled checkbox is already dimmed, and the reason stays readable.
-                                Box(modifier = Modifier.alpha(if (readOnly) DIMMED_ALPHA else 1f)) { Column { row(item) } }
+                                Column(
+                                    modifier = Modifier.alpha(if (readOnly) DIMMED_ALPHA else 1f),
+                                    verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
+                                ) { row(item) }
                                 item.lockedReason?.let { LockedBadge(it) }
                             }
                         }
