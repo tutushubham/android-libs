@@ -13,4 +13,7 @@
     <string name="ds_cancel">Cancel</string>
     <string name="ds_selected">Selected</string>
     <string name="ds_not_selected">Not selected</string>
+    <string name="ds_group_selected">%1$d of %2$d selected</string>
+    <string name="ds_group_expand">Expand %1$s</string>
+    <string name="ds_group_collapse">Collapse %1$s</string>
 </resources>

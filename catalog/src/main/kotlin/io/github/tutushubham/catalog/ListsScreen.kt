@@ -43,7 +43,10 @@ private val sampleGroups =
 
 /** A selectable list with locked rows and totals, and the confirm sheet body under it. */
 @Composable
-fun ListsScreen(initial: Set<String> = setOf("Item A")) {
+fun ListsScreen(
+    initial: Set<String> = setOf("Item A"),
+    readOnly: Boolean = false,
+) {
     Surface(color = MaterialTheme.colorScheme.background) {
         var selected by rememberSaveable { mutableStateOf(initial) }
         Column(modifier = Modifier.fillMaxSize()) {
@@ -51,6 +54,7 @@ fun ListsScreen(initial: Set<String> = setOf("Item A")) {
                 groups = sampleGroups,
                 selected = selected,
                 onSelectionChange = { selected = it },
+                readOnly = readOnly,
                 row = { Text(it.key, style = MaterialTheme.typography.bodyLarge) },
                 modifier = Modifier.fillMaxWidth().height(420.dp),
                 totals = {
@@ -62,7 +66,7 @@ fun ListsScreen(initial: Set<String> = setOf("Item A")) {
                 },
             )
             // The sheet shows only while something is selected; Cancel clears the selection and so closes it.
-            if (selected.isNotEmpty()) {
+            if (selected.isNotEmpty() && !readOnly) {
                 HorizontalDivider()
                 // Sample sizes: 24 MB per item. Real apps build this wording with plurals resources.
                 val count = selected.size

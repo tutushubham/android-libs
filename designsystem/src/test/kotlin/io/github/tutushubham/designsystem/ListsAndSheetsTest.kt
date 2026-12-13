@@ -3,9 +3,11 @@ package io.github.tutushubham.designsystem
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -23,9 +25,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -112,6 +117,112 @@ class ListsAndSheetsTest {
         assertEquals(setOf("a1", "a2"), selected.value)
         rule.onNodeWithText("Group A").performClick()
         assertEquals(emptySet<String>(), selected.value)
+    }
+
+    private data class SameText(
+        val n: Int,
+    ) {
+        override fun toString() = "same"
+    }
+
+    @Test
+    fun repeatedTitlesAndKeyTextsDoNotCrash() {
+        val repeated =
+            listOf(
+                SelectableGroup("Twin", listOf(SelectableItem(SameText(1)), SelectableItem(SameText(2)))),
+                SelectableGroup("Twin", listOf(SelectableItem(SameText(3)))),
+            )
+        show {
+            SelectableList(groups = repeated, selected = emptySet(), onSelectionChange = {}, row = { Text("row ${it.key.n}") })
+        }
+        rule.onNodeWithText("row 3").assertIsDisplayed()
+    }
+
+    @Test
+    fun rowsAndHeadersAreTappableAcrossTheWholeWidth() {
+        show {
+            SelectableList(
+                groups = groups,
+                selected = emptySet(),
+                onSelectionChange = {},
+                row = { Text("row ${it.key}") },
+                modifier = Modifier.width(300.dp),
+            )
+        }
+        rule.onNodeWithText("row a1").assertWidthIsEqualTo(300.dp)
+        // The header leaves 48dp for the expand button.
+        rule.onNodeWithText("Group A").assertWidthIsEqualTo(252.dp)
+    }
+
+    @Test
+    fun theGroupHeaderAnnouncesHowManyAreSelected() {
+        val selected = mutableStateOf(setOf("a1"))
+        show { list(selected) }
+        rule.onNodeWithText("Group A").assert(hasText("1 of 2 selected"))
+        rule.onNodeWithText("row a2").performClick()
+        rule.onNodeWithText("Group A").assert(hasText("2 of 2 selected"))
+    }
+
+    @Test
+    fun aGroupWithOnlyLockedRowsShowsNoCount() {
+        val locked = listOf(SelectableGroup("Protected", listOf(SelectableItem("p", lockedReason = "System app"))))
+        show { SelectableList(groups = locked, selected = emptySet(), onSelectionChange = {}, row = { Text(it.key) }) }
+        rule.onNodeWithText("0 of 0 selected", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun collapsingHidesTheRowsAndKeepsTheSelection() {
+        val selected = mutableStateOf(setOf("a1"))
+        val restoration = StateRestorationTester(rule)
+        restoration.setContent { list(selected) }
+        rule.onNodeWithContentDescription("Collapse Group A").performClick()
+        rule.onNodeWithText("row a1").assertDoesNotExist()
+        rule.onNodeWithText("Group A").assert(hasText("1 of 2 selected"))
+        restoration.emulateSavedInstanceStateRestore()
+        rule.onNodeWithText("row a1").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Expand Group A").performClick()
+        rule.onNodeWithText("row a1").assertIsOn()
+        assertEquals(setOf("a1"), selected.value)
+    }
+
+    @Test
+    fun aReadOnlyListShowsTheSelectionAndChangesNothing() {
+        val emitted = mutableListOf<Set<String>>()
+        show {
+            SelectableList(
+                groups = groups,
+                selected = setOf("a1"),
+                onSelectionChange = { emitted += it },
+                row = { Text("row ${it.key}") },
+                readOnly = true,
+            )
+        }
+        rule
+            .onNodeWithText("row a1")
+            .assertIsOn()
+            .assertIsNotEnabled()
+            .performClick()
+        rule.onNodeWithText("Group A").assertIsNotEnabled().performClick()
+        assertEquals(emptyList<Set<String>>(), emitted)
+        rule.onNodeWithContentDescription("Collapse Group A").performClick()
+        rule.onNodeWithText("row a1").assertDoesNotExist()
+    }
+
+    @Test
+    fun theCallerCanPadAndScrollTheList() {
+        val state = LazyListState()
+        show {
+            SelectableList(
+                groups = groups,
+                selected = emptySet(),
+                onSelectionChange = {},
+                row = { Text("row ${it.key}") },
+                state = state,
+                contentPadding = PaddingValues(top = 40.dp),
+            )
+        }
+        rule.waitForIdle()
+        assertTrue(state.layoutInfo.beforeContentPadding > 0)
     }
 
     @Test
