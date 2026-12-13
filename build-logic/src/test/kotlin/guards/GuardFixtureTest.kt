@@ -102,6 +102,11 @@ class GuardFixtureTest {
     }
 
     @Test
+    fun dependenciesFailOnAdsInWidgetkit() {
+        assertFails(dependencies("widgetkit", ":ads-api"), "no ads on a widget")
+    }
+
+    @Test
     fun dependenciesFailOnUnknownModule() {
         assertFails(dependencies("mystery"), "has no layer")
     }

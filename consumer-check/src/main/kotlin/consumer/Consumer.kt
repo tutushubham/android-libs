@@ -9,6 +9,7 @@ import io.github.tutushubham.model.FeatureId
 import io.github.tutushubham.prefs.Settings
 import io.github.tutushubham.scan.formatBytes
 import io.github.tutushubham.testing.RecordingHaptics
+import io.github.tutushubham.widgetkit.WidgetUpdates
 
 // One public type of each library: compiling this proves they resolve and link.
 fun use(screens: SystemScreens): List<Any?> =
@@ -21,4 +22,5 @@ fun use(screens: SystemScreens): List<Any?> =
         FeatureRegistry(emptyList()),
         RecordingHaptics().apply { perform(HapticEvent.Confirm) },
         DisclosureResult.Declined,
+        WidgetUpdates.DEFAULT_INTERVAL_MINUTES,
     )

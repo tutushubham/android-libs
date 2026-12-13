@@ -54,6 +54,10 @@ val catalogEntries =
             "Disclosure sheet before notifications and usage access; the last result.",
         ) { DisclosureScreen() },
         CatalogEntry(
+            FeatureId("widgetkit"),
+            "A home-screen widget whose button deep links here.",
+        ) { WidgetScreen() },
+        CatalogEntry(
             FeatureId("prefs and haptics"),
             "Stored settings, every haptic and the completion sound.",
         ) { SettingsScreen() },

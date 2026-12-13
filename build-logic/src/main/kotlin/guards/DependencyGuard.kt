@@ -41,6 +41,7 @@ abstract class DependencyGuard : DefaultTask() {
             val target = component.removePrefix(":")
             if (target == name || name == "catalog") return null
             if (target == "testing") return "$component is test-only"
+            if (name == "widgetkit" && target.startsWith("ads")) return "$component: no ads on a widget"
             if (layer == null) return null
             val targetLayer = LAYERS[target] ?: return "$component has no layer"
             return if (targetLayer > layer) "$component is layer L$targetLayer, above L$layer" else null
