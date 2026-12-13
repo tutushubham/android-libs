@@ -1,6 +1,7 @@
 package io.github.tutushubham.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -121,7 +122,9 @@ public fun <K : Any> SelectableList(
                     enabled = !readOnly && unlocked.isNotEmpty(),
                     dimmed = readOnly,
                     expanded = expanded,
-                    onExpandChange = { collapsed = if (expanded) collapsed + group.id else collapsed - group.id },
+                    onExpandChange = {
+                        collapsed = if (group.id in collapsed) collapsed - group.id else collapsed + group.id
+                    },
                     onToggle = {
                         onSelectionChange(
                             if (checked == ToggleableState.On) unlockedSelected - unlocked else unlockedSelected + unlocked,
@@ -143,7 +146,6 @@ public fun <K : Any> SelectableList(
                                             if (isSelected) unlockedSelected - item.key else unlockedSelected + item.key,
                                         )
                                     }.semantics { if (item.locked) disabled() }
-                                    .alpha(if (readOnly) DIMMED_ALPHA else 1f)
                                     .padding(horizontal = DsTokens.spacing.m),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -153,7 +155,8 @@ public fun <K : Any> SelectableList(
                                     Modifier.padding(start = DsTokens.spacing.s, top = DsTokens.spacing.xs, bottom = DsTokens.spacing.xs),
                                 verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
                             ) {
-                                row(item)
+                                // Only the content: the disabled checkbox is already dimmed, and the reason stays readable.
+                                Box(modifier = Modifier.alpha(if (readOnly) DIMMED_ALPHA else 1f)) { Column { row(item) } }
                                 item.lockedReason?.let { LockedBadge(it) }
                             }
                         }
@@ -186,12 +189,11 @@ private fun GroupHeader(
                     .weight(1f)
                     .heightIn(min = DsTokens.spacing.touchTarget)
                     .triStateToggleable(state = checked, enabled = enabled, role = Role.Checkbox, onClick = onToggle)
-                    .alpha(if (dimmed) DIMMED_ALPHA else 1f)
                     .padding(horizontal = DsTokens.spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TriStateCheckbox(state = checked, onClick = null, enabled = enabled)
-            Column(modifier = Modifier.padding(start = DsTokens.spacing.s)) {
+            Column(modifier = Modifier.padding(start = DsTokens.spacing.s).alpha(if (dimmed) DIMMED_ALPHA else 1f)) {
                 Text(text = title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 // A group with only locked rows has nothing to count.
                 if (selectableCount > 0) {

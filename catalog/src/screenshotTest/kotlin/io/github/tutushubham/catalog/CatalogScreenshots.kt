@@ -91,6 +91,13 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
+    @Preview(widthDp = 400, heightDp = 500, showBackground = true)
+    @Composable
+    fun ListsReadOnlyPreview() {
+        Themed { ListsScreen(initial = setOf("Item A", "Item D"), readOnly = true) }
+    }
+
+    @PreviewTest
     @Preview(widthDp = 400, heightDp = 900, showBackground = true)
     @Composable
     fun AdSlotPreview() {
