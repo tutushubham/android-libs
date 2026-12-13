@@ -3,11 +3,12 @@ package io.github.tutushubham.designsystem
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 
 /**
  * The body of a [ConfirmSheet]: the [verb] as a heading, the [summary] lines (exact count and size), what is
@@ -67,10 +69,11 @@ public fun ConfirmSheetContent(
                 }
                 undoNote?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth().padding(top = DsTokens.spacing.s),
                 horizontalArrangement = Arrangement.spacedBy(DsTokens.spacing.s, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 OutlinedButton(onClick = onCancel, modifier = Modifier.heightIn(min = DsTokens.spacing.touchTarget)) { Text(cancelLabel) }
                 Button(
@@ -108,7 +111,7 @@ public fun ConfirmSheet(
         onDismissRequest = onDismiss,
         modifier = modifier,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = MaterialTheme.shapes.extraLarge.copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp)),
     ) {
         ConfirmSheetContent(verb, summary, onConfirm, onDismiss, Modifier, notAffected, undoNote, cancelLabel)
     }
