@@ -14,7 +14,10 @@ public data class Settings(
     public val adsConsentShown: Boolean = false,
 )
 
-/** Reads and writes [Settings]. */
+/**
+ * Reads and writes [Settings]. The stored repository's setters throw [java.io.IOException] when the
+ * file cannot be written; catch it where the user changes a setting.
+ */
 public interface SettingsRepository {
     /** The current settings, then every change. */
     public val settings: Flow<Settings>

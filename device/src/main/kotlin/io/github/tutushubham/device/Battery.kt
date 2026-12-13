@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.Instant
+import java.util.concurrent.atomic.AtomicReference
 
 public enum class ChargingState { Charging, Discharging, Full, NotCharging }
 
@@ -48,10 +49,11 @@ private class AndroidBatteryReader(
         callbackFlow {
             val manager = context.getSystemService(BatteryManager::class.java)
             val power = context.getSystemService(PowerManager::class.java)
-            var last: Intent? = null
+            // Read on the collector's thread and written on the main thread.
+            val last = AtomicReference<Intent?>(null)
 
             fun send() {
-                val intent = last ?: return
+                val intent = last.get() ?: return
                 val counter = manager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
                 trySend(parseBattery(intent, counter, power.isPowerSaveMode, Instant.now()))
             }
@@ -61,7 +63,7 @@ private class AndroidBatteryReader(
                         context: Context,
                         intent: Intent,
                     ) {
-                        if (intent.action == Intent.ACTION_BATTERY_CHANGED) last = intent
+                        if (intent.action == Intent.ACTION_BATTERY_CHANGED) last.set(intent)
                         send()
                     }
                 }
@@ -75,7 +77,8 @@ private class AndroidBatteryReader(
                     context.registerReceiver(receiver, filter)
                 }
             if (sticky != null) {
-                last = sticky
+                // A broadcast that already arrived is newer than the sticky value.
+                last.compareAndSet(null, sticky)
                 send()
             }
             awaitClose { context.unregisterReceiver(receiver) }
@@ -120,8 +123,8 @@ internal fun parseBattery(
                 BatteryManager.BATTERY_STATUS_NOT_CHARGING -> ChargingState.NotCharging
                 else -> null
             },
-        // Reported in tenths of a degree.
-        temperatureCelsius = extra(BatteryManager.EXTRA_TEMPERATURE)?.let { reported(it / 10f) },
+        // Reported in tenths of a degree. A phone with no sensor reports 0, so 0 is not shown.
+        temperatureCelsius = extra(BatteryManager.EXTRA_TEMPERATURE)?.takeIf { it != 0 }?.let { reported(it / 10f) },
         voltageMillivolts = extra(BatteryManager.EXTRA_VOLTAGE)?.takeIf { it > 0 }?.let { reported(it) },
         health =
             when (extra(BatteryManager.EXTRA_HEALTH)) {

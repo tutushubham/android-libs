@@ -45,6 +45,14 @@ class DeviceTest {
     }
 
     @Test
+    fun aZeroTemperatureIsNotShownButAFrostIs() {
+        fun at(tenths: Int) = parseBattery(battery(null).putExtra(BatteryManager.EXTRA_TEMPERATURE, tenths), 1, false, now)
+
+        assertNull(at(0).temperatureCelsius)
+        assertEquals(-5f, at(-50).temperatureCelsius?.value)
+    }
+
+    @Test
     fun cycleCountIsShownOnlyWhenReported() {
         assertEquals(120, parseBattery(battery(120), 1, false, now).cycleCount?.value)
         assertNull(parseBattery(battery(0), 1, false, now).cycleCount)

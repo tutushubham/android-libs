@@ -26,7 +26,10 @@ public fun interface SystemScreens {
     public fun open(screen: SystemScreen): Boolean
 }
 
-/** The [SystemScreens] of this phone. Pass an Activity to keep the screen in the app's task. */
+/**
+ * The [SystemScreens] of this phone. Pass an Activity to keep the screen in the app's task.
+ * The result holds [context]: keep it no longer than an Activity passed here.
+ */
 public fun SystemScreens(context: Context): SystemScreens =
     SystemScreens { screen ->
         val intent = Intent(screen.action)

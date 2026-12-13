@@ -50,7 +50,7 @@ public fun HingeSafe(
         val vertical = fold?.orientation == FoldOrientation.Vertical
         // Only the axis the fold splits needs a bound: a vertical hinge is avoided inside a vertical scroll too.
         val bounded = if (vertical) constraints.hasBoundedWidth else constraints.hasBoundedHeight
-        if (!avoid || zone == null || !bounded) {
+        if (!avoid || !bounded) {
             val placeable = measurables.single().measure(constraints)
             return@Layout layout(placeable.width, placeable.height) { placeable.place(0, 0) }
         }

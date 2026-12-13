@@ -46,6 +46,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+// The newer ListItem overload lays the rows out differently; move when this one is removed.
+@Suppress("DEPRECATION")
 fun CatalogIndex(
     entries: List<CatalogEntry>,
     onOpen: (CatalogEntry) -> Unit = {},

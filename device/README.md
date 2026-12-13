@@ -9,4 +9,6 @@ Read-only device information. No permissions. A value the phone does not report 
 | `DisplayInfoReader(context).read()` | Default display mode and density |
 | `SystemScreens(context).open(screen)` | Opens a system settings screen; false if this phone has none |
 
+`SystemScreens(context)` holds `context`: when it is an Activity, keep the result no longer than the Activity (not in a ViewModel or singleton).
+
 For tests use `FakeBatteryReader` and `FakeSystemScreens` from `testing`.

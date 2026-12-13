@@ -61,6 +61,8 @@ private const val HINGE = 16
  * layouts place themselves. The tinted band is the safe zone nothing may cross. A test aid, not a user feature.
  */
 @Composable
+// The SliderState overload adds nothing to a test aid; move when the value overload is removed.
+@Suppress("DEPRECATION")
 fun PostureLabScreen(
     initialWidth: Int = 840,
     initialPosture: LabPosture = LabPosture.Book,
