@@ -16,6 +16,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `feature-api` | Android library (L1) | Feature entries, registry and entitlements for an app shell (`feature-api/README.md`) |
 | `access` | Android library (L2) | Special access: provider contract, manager and two providers (`access/README.md`) |
 | `disclosure` | Android library (L2) | Prominent disclosure sheet before a permission or special access request (`disclosure/README.md`) |
+| `widgetkit` | Android library (L2) | Glance widget helpers: colour bridge, status layout, contributed buttons, refresh (`widgetkit/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
 | `catalog` | sample app, not published | One row or screen per library |
 | `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |

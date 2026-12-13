@@ -1,0 +1,138 @@
+package io.github.tutushubham.widgetkit
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.glance.appwidget.testing.unit.GlanceAppWidgetUnitTest
+import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
+import androidx.glance.color.DayNightColorProvider
+import androidx.glance.testing.unit.assertHasClickAction
+import androidx.glance.testing.unit.hasContentDescription
+import androidx.glance.testing.unit.hasText
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+
+private class TestAction(
+    override val id: String,
+    override val order: Int,
+    private val display: Boolean = false,
+    private val available: Boolean = true,
+) : WidgetAction {
+    override val label = if (display) android.R.string.cancel else android.R.string.ok
+    override val spokenLabel = if (display) android.R.string.selectAll else android.R.string.copy
+    override val icon = android.R.drawable.ic_menu_view
+
+    override fun isAvailable(context: Context) = available
+
+    override fun onClick(context: Context) = deepLinkAction(context, Uri.parse("app://open/$id"))
+}
+
+@RunWith(RobolectricTestRunner::class)
+class WidgetKitTest {
+    private val context: Context = RuntimeEnvironment.getApplication()
+    private val open = TestAction("open", order = 2)
+    private val display = TestAction("display", order = 1, display = true)
+
+    @Test
+    fun bridgeMapsBothSchemesByDayAndNight() {
+        val colors =
+            dsWidgetColors(
+                lightColorScheme(primary = Color.Red, onSurface = Color.Green),
+                darkColorScheme(primary = Color.Blue, onSurface = Color.Yellow),
+            )
+
+        val primary = colors.primary as DayNightColorProvider
+        assertEquals(Color.Red, primary.day)
+        assertEquals(Color.Blue, primary.night)
+        val onSurface = colors.onSurface as DayNightColorProvider
+        assertEquals(Color.Green, onSurface.day)
+        assertEquals(Color.Yellow, onSurface.night)
+    }
+
+    @Test
+    fun onlyPassedAndAvailableActionsAreShownInOrder() {
+        val off = TestAction("off", order = 0, available = false)
+
+        assertEquals(listOf(display, open), widgetActions(context, setOf(open, off, display)))
+        assertEquals(emptyList<WidgetAction>(), widgetActions(context, emptySet()))
+    }
+
+    @Test
+    fun duplicateIdsAreRejected() {
+        assertThrows(IllegalArgumentException::class.java) {
+            widgetActions(context, listOf(open, TestAction("open", order = 5)))
+        }
+    }
+
+    @Test
+    fun deepLinkStaysInTheApp() {
+        val intent = deepLinkIntent(context, Uri.parse("app://open/x"))
+
+        assertEquals(Intent.ACTION_VIEW, intent.action)
+        assertEquals(context.packageName, intent.`package`)
+        assertEquals("app://open/x", intent.dataString)
+        assertTrue(intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+    }
+
+    @Test
+    fun layoutFollowsTheSize() {
+        assertEquals(WidgetLayout.Compact, widgetLayout(DpSize(219.dp, 300.dp)))
+        assertEquals(WidgetLayout.Wide, widgetLayout(DpSize(220.dp, 129.dp)))
+        assertEquals(WidgetLayout.Full, widgetLayout(DpSize(220.dp, 130.dp)))
+    }
+
+    @Test
+    fun fullShowsLinesAndEveryButtonWithItsSpokenDestination() =
+        render(DpSize(300.dp, 180.dp)) {
+            onNode(hasText("82%")).assertExists()
+            onNode(hasText("Updated 10:42")).assertExists()
+            onNode(hasText("Cancel")).assertExists()
+            onNode(hasContentDescription("Select all")).assertHasClickAction()
+            onNode(hasContentDescription("Copy")).assertHasClickAction()
+        }
+
+    @Test
+    fun wideDropsLabelsAndLinesButKeepsButtons() =
+        render(DpSize(300.dp, 80.dp)) {
+            onNode(hasText("82%")).assertExists()
+            onNode(hasText("Updated 10:42")).assertDoesNotExist()
+            onNode(hasText("Cancel")).assertDoesNotExist()
+            onNode(hasContentDescription("Select all")).assertHasClickAction()
+            onNode(hasContentDescription("Copy")).assertHasClickAction()
+        }
+
+    @Test
+    fun compactShowsOnlyTheCompactAction() =
+        render(DpSize(130.dp, 80.dp)) {
+            onNode(hasText("Charging")).assertExists()
+            onNode(hasContentDescription("Copy")).assertHasClickAction()
+            onNode(hasContentDescription("Select all")).assertDoesNotExist()
+        }
+
+    private fun render(
+        size: DpSize,
+        check: GlanceAppWidgetUnitTest.() -> Unit,
+    ) = runGlanceAppWidgetUnitTest {
+        setContext(context)
+        setAppWidgetSize(size)
+        provideComposable {
+            StatusWidgetContent(
+                title = "82%",
+                lines = listOf("Charging", "Updated 10:42"),
+                actions = widgetActions(context, listOf(open, display)),
+                compactAction = open,
+            )
+        }
+        check()
+    }
+}

@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             DsTheme(colorScheme = neutralColorScheme(isSystemInDarkTheme())) {
-                var open by rememberSaveable { mutableStateOf<String?>(null) }
+                var open by rememberSaveable { mutableStateOf(intent?.data?.lastPathSegment) }
                 val entry = catalogEntries.firstOrNull { it.id.value == open }
                 BackHandler(enabled = entry != null) { open = null }
                 if (entry?.content != null) {
