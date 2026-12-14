@@ -65,7 +65,7 @@ public class RecordingHaptics : Haptics {
 
 /**
  * An [AccessProvider] whose platform answer the test sets with [granted] or [platformState], seen after
- * [refresh] like a real one. [request] returns false when [opensSettings] is false or the state is Unavailable.
+ * [refresh] like a real one. [request] returns false when [opensSettings] is false or the last refreshed state is Unavailable.
  */
 public class FakeAccessProvider(
     override val id: AccessId,

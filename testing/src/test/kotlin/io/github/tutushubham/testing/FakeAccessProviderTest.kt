@@ -33,10 +33,11 @@ class FakeAccessProviderTest {
 
         provider.opensSettings = true
         provider.platformState = AccessState.Unavailable
+        assertTrue(provider.request())
         provider.refresh()
         assertFalse(provider.request())
 
-        assertEquals(3, provider.requests)
+        assertEquals(4, provider.requests)
     }
 
     @Test
