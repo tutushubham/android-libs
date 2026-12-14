@@ -16,7 +16,7 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | AndroidX Activity Compose (`disclosure`, `catalog`) | 1.13.0 (Apache 2.0) |
 | Compose Material icons core, Material3 adaptive navigation suite (`designsystem`; icons also `catalog`) | from the Compose BOM (Apache 2.0) |
 | AndroidX Window and `window-testing` (`designsystem`) | 1.5.1 (Apache 2.0) |
-| AndroidX DataStore Preferences (`prefs`) | 1.3.0 (Apache 2.0) |
+| AndroidX DataStore Preferences (`prefs`, `safety`) | 1.3.0 (Apache 2.0) |
 | kotlinx.coroutines | 1.10.2 (Apache 2.0) |
 | AndroidX Navigation 3 (`feature-api`, `catalog`) | 1.2.2 (Apache 2.0) |
 | Glance app widgets with `glance-material3` and testing (`widgetkit`) | 1.2.0 (Apache 2.0) |
