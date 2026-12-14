@@ -12,13 +12,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -81,27 +85,49 @@ public fun AboutScreen(
     adaptive: AdaptiveInfo = rememberAdaptiveInfo(),
     footer: @Composable () -> Unit = {},
 ) {
-    val identity: @Composable () -> Unit = { Identity(info, onContact) }
-    val rest: @Composable () -> Unit = {
-        Column {
-            Privacy(info.privacy, onPrivacyPolicy)
-            Licenses(info.licenses)
-            footer()
+    // Kept here and moved, not rebuilt, so that folding and unfolding keeps what the user opened and where they were.
+    var open by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val scroll = rememberScrollState()
+    val identity =
+        remember {
+            movableContentOf { about: AboutInfo, contact: (AboutContact) -> Unit -> Identity(about, contact) }
+        }
+    val rest = remember { movableContentOf { content: @Composable () -> Unit -> content() } }
+    val below: @Composable () -> Unit = {
+        rest {
+            Column {
+                Privacy(info.privacy, onPrivacyPolicy)
+                Licenses(info.licenses, open) { open = if (it in open) open - it else open + it }
+                footer()
+            }
         }
     }
+    val above: @Composable () -> Unit = { identity(info, onContact) }
     when (adaptive.posture) {
         Posture.Book -> {
-            TwoPane(identity, rest, modifier.fillMaxSize(), info = adaptive)
+            TwoPane(
+                first = { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) { above() } },
+                second = { Column(Modifier.fillMaxSize().verticalScroll(scroll)) { below() } },
+                modifier = modifier.fillMaxSize(),
+                info = adaptive,
+                scrollPanes = false,
+            )
         }
 
         Posture.Tabletop -> {
-            TabletopLayout(identity, rest, modifier.fillMaxSize(), info = adaptive)
+            TabletopLayout(
+                top = above,
+                bottom = { Column(Modifier.fillMaxSize().verticalScroll(scroll)) { below() } },
+                modifier = modifier.fillMaxSize(),
+                info = adaptive,
+                scrollBottom = false,
+            )
         }
 
         Posture.Flat -> {
-            ScreenColumn(modifier) {
-                identity()
-                rest()
+            ScreenColumn(modifier, scroll) {
+                above()
+                below()
             }
         }
     }
@@ -177,9 +203,12 @@ private fun Privacy(
 }
 
 @Composable
-private fun Licenses(licenses: List<License>) {
+private fun Licenses(
+    licenses: List<License>,
+    open: List<String>,
+    onToggle: (String) -> Unit,
+) {
     if (licenses.isEmpty()) return
-    var open by rememberSaveable { mutableStateOf(emptyList<String>()) }
     SectionHeader(stringResource(R.string.factory_settings_licenses))
     licenses.forEach { license ->
         val expanded = license.name in open
@@ -187,7 +216,7 @@ private fun Licenses(licenses: List<License>) {
             stringResource(if (expanded) R.string.factory_settings_expanded else R.string.factory_settings_collapsed)
         val toggle =
             Modifier
-                .clickable { open = if (expanded) open - license.name else open + license.name }
+                .clickable { onToggle(license.name) }
                 .semantics { stateDescription = state }
         RowBody(license.name, supporting = null, modifier = toggle)
         if (expanded) {

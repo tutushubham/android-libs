@@ -14,9 +14,9 @@ android {
 dependencies {
     api(project(":prefs"))
     api(project(":feature-api"))
+    api(project(":designsystem"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.material3)
-    implementation(project(":designsystem"))
     implementation(project(":haptics"))
 
     testImplementation(project(":testing"))

@@ -2,12 +2,20 @@ package io.github.tutushubham.settings
 
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -197,5 +205,34 @@ class HelpAndAboutTest {
 
         assertTrue(rule.onNodeWithText("Made by Someone").getUnclippedBoundsInRoot().bottom <= 400.dp)
         assertTrue(rule.onNodeWithText("Some library").getUnclippedBoundsInRoot().top >= 400.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h640dp-mdpi")
+    fun aboutKeepsTheOpenLicenseScrollAndSlotStateAcrossLivePostureChanges() {
+        val flat = AdaptiveInfo.of(800.dp, 640.dp, null)
+        var adaptive by mutableStateOf(flat)
+        val licence = List(80) { "Line $it" }.joinToString("\n")
+        show {
+            AboutScreen(about.copy(licenses = listOf(License("Long library", licence))), {}, adaptive = adaptive) {
+                var taps by remember { mutableStateOf(0) }
+                Text("Taps $taps", Modifier.clickable { taps++ })
+            }
+        }
+
+        rule.onNodeWithText("Long library").performScrollTo().performClick()
+        rule.onNodeWithText("Taps 0").performScrollTo().performClick()
+        listOf(
+            AdaptiveInfo.of(800.dp, 640.dp, bookFold(800, 640)),
+            AdaptiveInfo.of(800.dp, 640.dp, tabletopFold(800, 640)),
+            flat,
+        ).forEach {
+            adaptive = it
+            rule.waitForIdle()
+            rule.onNodeWithText(licence).assertExists()
+            // Not back at the top. The exact line differs, since the text rewraps at another width.
+            rule.onNodeWithText("Taps 1").assertExists()
+            rule.onNodeWithText(about.privacy).assertIsNotDisplayed()
+        }
     }
 }

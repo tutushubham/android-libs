@@ -1,5 +1,6 @@
 package io.github.tutushubham.settings
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,10 +31,11 @@ private val MaxColumn = 560.dp
 @Composable
 internal fun ScreenColumn(
     modifier: Modifier,
+    scroll: ScrollState = rememberScrollState(),
     content: @Composable () -> Unit,
 ) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = MaxColumn).fillMaxWidth().verticalScroll(rememberScrollState())) { content() }
+        Column(Modifier.widthIn(max = MaxColumn).fillMaxWidth().verticalScroll(scroll)) { content() }
     }
 }
 
