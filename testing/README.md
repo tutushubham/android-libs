@@ -1,7 +1,19 @@
 # testing
 
-Test-only helpers for consumers of these libraries: use as `testImplementation`. Today: a fixed `testInstant` and `testMeasurement`, `screenSizeMatrix` (nine window sizes) and the `@PreviewAdaptive` multi-preview. Fakes, rules and postures arrive with the modules that need them.
+Test-only helpers for consumers of these libraries: use as `testImplementation`. It depends on `model`, `designsystem`, `haptics`, `device`, `access` and `prefs`, and hands them on.
+
+| Helper | Use |
+|---|---|
+| `testInstant`, `testMeasurement(...)` | A fixed time and a measurement taken at it |
+| `screenSizeMatrix` | Nine window sizes (three widths by three heights) |
+| `@PreviewAdaptive` | One preview per width class |
+| `bookFold(...)`, `tabletopFold(...)` | Simulated half-open hinges |
+| `AdaptiveCase`, `adaptiveMatrix` | Every flat size, plus book and tabletop at 610 and 900dp wide. Fold bounds assume one pixel per dp |
+| `InMemorySettingsRepository` | `SettingsRepository` with nothing on disk |
+| `FakeBatteryReader` | `BatteryReader` whose status the test sets |
+| `FakeSystemScreens` | `SystemScreens` with only the available screens; `opened` records what was opened |
+| `RecordingHaptics` | `Haptics` that records instead of vibrating |
+| `FakeAccessProvider` | `AccessProvider` the test grants by setting `granted`, seen after `refresh` |
+| `verifyAccessProviderContract(...)` | Contract check for an `AccessProvider` implementation |
 
 Test: `./gradlew :testing:check`.
-
-Adaptive helpers: `bookFold`, `tabletopFold` (simulated hinges), `AdaptiveCase` and `adaptiveMatrix` (every flat size, plus book and tabletop at 610 and 900dp wide). `testing` depends on `designsystem` for these.

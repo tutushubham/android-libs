@@ -17,7 +17,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | Module | Kind | Content |
 |---|---|---|
 | `model` | pure Kotlin | Shared types (`model/README.md`) |
-| `designsystem` | Android library (L1) | Tokens, theme, status roles (`designsystem/README.md`) |
+| `designsystem` | Android library (L1) | Tokens, theme, status roles, components, lists, ad slot frame, adaptive layouts (`designsystem/README.md`) |
 | `prefs` | Android library (L1) | Shared settings on DataStore (`prefs/README.md`) |
 | `scan` | pure Kotlin (L1) | Cancellable file scanner, delete allow-list, byte formatting (`scan/README.md`) |
 | `device` | Android library (L1) | Read-only battery, memory, display; system screens (`device/README.md`) |
@@ -28,7 +28,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `widgetkit` | Android library (L2) | Glance widget helpers: colour bridge, status layout, contributed buttons, refresh (`widgetkit/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
 | `catalog` | sample app, not published | One row or screen per library |
-| `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.publish` |
+| `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.compose-runtime`, `factory.publish`, `factory.ui-test`, `factory.screenshot`, `factory.guards`, `factory.serialization` |
 
 Layout, dependency rules, versioning and publishing are decided in phone-optimizer's `docs/architecture.md` (sections 2 and 3) and `docs/testing-strategy.md`.
 
