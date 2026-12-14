@@ -13,7 +13,7 @@ Test-only helpers for consumers of these libraries: use as `testImplementation`.
 | `FakeBatteryReader` | `BatteryReader` whose status the test sets |
 | `FakeSystemScreens` | `SystemScreens` with only the available screens; `opened` records what was opened |
 | `RecordingHaptics` | `Haptics` that records instead of vibrating |
-| `FakeAccessProvider` | `AccessProvider` the test grants by setting `granted`, seen after `refresh` |
+| `FakeAccessProvider` | `AccessProvider` whose answer the test sets with `granted` or `platformState` (any `AccessState`), seen after `refresh`; `opensSettings = false` makes `request()` fail |
 | `verifyAccessProviderContract(...)` | Contract check for an `AccessProvider` implementation |
 
 Test: `./gradlew :testing:check`.
