@@ -3,6 +3,9 @@
 @file:Suppress("UnstableApiUsage")
 
 import com.android.build.api.dsl.ApplicationExtension
+import org.gradle.api.attributes.Bundling
+import org.gradle.api.attributes.Category
+import org.gradle.api.attributes.Usage
 
 val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
@@ -24,3 +27,24 @@ pluginManager.withPlugin("com.android.application") {
 }
 
 tasks.matching { it.name == "check" }.configureEach { dependsOn("testDebugScreenshotTestDefaultTestSuite") }
+
+// ktlint-gradle makes no task for a test suite's sources, so the ktlint it already uses runs over them here.
+val ktlintCli =
+    configurations.create("screenshotKtlint") {
+        attributes.attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling::class.java, Bundling.EXTERNAL))
+        // A plain Java runtime classpath: without these, multiplatform dependencies resolve to metadata or sources jars.
+        attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, Usage.JAVA_RUNTIME))
+        attributes.attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category::class.java, Category.LIBRARY))
+    }
+dependencies {
+    ktlintCli("com.pinterest.ktlint:ktlint-cli:${libs.findVersion("ktlint").get().requiredVersion}")
+}
+val ktlintScreenshotTest =
+    tasks.register<JavaExec>("ktlintScreenshotTest") {
+        classpath = ktlintCli
+        mainClass.set("com.pinterest.ktlint.Main")
+        workingDir = projectDir
+        inputs.files(fileTree("src/screenshotTest"))
+        args("src/screenshotTest/**/*.kt")
+    }
+tasks.matching { it.name == "check" }.configureEach { dependsOn(ktlintScreenshotTest) }
