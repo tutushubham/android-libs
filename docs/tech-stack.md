@@ -13,7 +13,14 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | ktlint (plugin / tool) | 14.2.0 / 1.8.0 |
 | Tests | JUnit 4.13.2; JaCoCo for coverage reports |
 | Compose behaviour tests | Robolectric 4.18.1 (MIT) with `ui-test-junit4` |
-| Activity Result (`disclosure`) | AndroidX Activity Compose 1.13.0 (Apache 2.0) |
+| AndroidX Activity Compose (`disclosure`, `catalog`) | 1.13.0 (Apache 2.0) |
+| Compose Material icons core, Material3 adaptive navigation suite (`designsystem`; icons also `catalog`) | from the Compose BOM (Apache 2.0) |
+| AndroidX Window and `window-testing` (`designsystem`) | 1.5.1 (Apache 2.0) |
+| AndroidX DataStore Preferences (`prefs`, `safety`) | 1.3.0 (Apache 2.0) |
+| kotlinx.coroutines | 1.10.2 (Apache 2.0) |
+| AndroidX Navigation 3 (`feature-api`, `catalog`) | 1.2.2 (Apache 2.0) |
+| Glance app widgets with `glance-material3` and testing (`widgetkit`) | 1.2.0 (Apache 2.0) |
+| AndroidX WorkManager (`widgetkit`) | 2.12.0 (Apache 2.0) |
 | Screenshot tests | Compose Preview Screenshot Testing 0.0.1-alpha17 (Google, experimental), AGP test suite |
 
 `build-logic` depends on the Gradle plugin artifacts of AGP, Kotlin, the Compose compiler and ktlint (the same plugins the template applied directly).
