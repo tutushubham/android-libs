@@ -27,6 +27,7 @@ dependencies {
     implementation(project(":access"))
     implementation(project(":disclosure"))
     implementation(project(":widgetkit"))
+    implementation(project(":settings"))
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation3.ui)

@@ -3,4 +3,7 @@
     <string name="widget_description">Catalog widget: time of the last update and a button into the catalog.</string>
     <string name="widget_open">Open</string>
     <string name="widget_open_spoken">Open the catalog widget screen</string>
+    <string name="help_sample_title">Sample guide</string>
+    <string name="help_sample_question">What it cannot do</string>
+    <string name="help_sample_answer">The catalog changes nothing on your phone.</string>
 </resources>
