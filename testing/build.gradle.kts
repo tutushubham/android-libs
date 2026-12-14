@@ -1,6 +1,7 @@
 plugins {
     id("factory.android-library")
     id("factory.compose")
+    id("factory.ui-test")
     id("factory.publish")
 }
 
