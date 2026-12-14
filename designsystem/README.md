@@ -1,6 +1,6 @@
 # designsystem
 
-Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, no DI, no permissions; the public API uses only stable Material 3 APIs. Further components arrive in later cards and are listed here as they land.
+Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, no DI, no permissions; the public API uses only stable Material 3 APIs.
 
 | API | Contract |
 |---|---|
@@ -20,14 +20,11 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `SelectableList(groups, selected, onSelectionChange, row, totals, readOnly, state, contentPadding)`, `SelectableGroup`, `SelectableItem` | Grouped list; group checkbox selects unlocked rows only; a locked row shows its reason and is disabled. A locked key passed in `selected` shows unticked, is left out of every emitted set, and is reported by one `onSelectionChange` call without it. Group headers show "N of M selected" and collapse; `readOnly` dims and disables selection. Remove keys that leave the list from `selected` yourself |
 | `ConfirmSheet(verb, summary, onConfirm, onDismiss, notAffected, undoNote)`, `ConfirmSheetContent` | Final confirmation; Cancel first, confirm button repeats the verb. In a bounded height the text scrolls with the buttons pinned below it (under a scrolling parent it takes its full height); the sheet opens fully expanded; `onConfirm` fires at most once per action and the button is then disabled. The sheet uses an experimental Material 3 API internally, so callers need no opt-in |
 | `AdSlotFrame(modifier, label, content)` | Outline, label top-start, content slot; zero size when `content` is null, emits nothing or measures zero height; `content` may emit several nodes (laid out in a `Column`). With an ad it draws its own 24dp top clearance (AS3), so place it last and outside `spacedBy`; gutters come from the pane. The frame is one focus target read as "Advertisement"; a clickable creative stays its own stop. Measures under unbounded width. No ad type |
-
 | `AdaptiveInfo.of(width, height, fold)`, `rememberAdaptiveInfo()` | `WidthClass`, `HeightClass`, `Posture` (Flat, Book, Tabletop) and the `Fold`; classes per ux-flows 6.1 |
 | `FoldProvider`, `WindowFoldProvider`, `MutableFoldProvider`, `LocalFoldProvider` | The one posture input. The default reads `androidx.window`; tests and the posture lab provide a `MutableFoldProvider`. The live path `WindowInfoTracker` -> `WindowFoldProvider` is not verified on a device; only the `toFold()` mapping is unit-tested (check tracked on tutushubham/phone-optimizer#33) |
 | `HingeSafe(modifier, info) { }` | Lays content out in the larger side of a separating or occluding fold, never across the safe zone (fold bounds plus 16dp); the scope gives bounds and safe zone in local coordinates |
-
 | `TwoPane(first, second, info, scrollPanes)` | A separating fold is the boundary: side by side at a vertical one, above and below a horizontal one; else 40% / 60% by width; stacks (halves) if a side-by-side pane would be under 320dp, on the fold's wider side when there is one; first pane on the start side; 24dp gutters; needs a bounded size |
 | `TabletopLayout(top, bottom, info, scrollBottom)` | Top above and bottom below a separating horizontal fold, else one scrolling column; state is kept across folding; `top` must not scroll itself; pass `scrollBottom = false` for a lazy list |
-
 | `AdaptiveScaffold(destinations, selected, onSelect, info)`, `DsDestination`, `navigationFor(info)` | Navigation bar on compact width, rail from medium; uses `NavigationSuiteScaffold` |
 
 Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
