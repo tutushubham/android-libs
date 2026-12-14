@@ -12,7 +12,7 @@ public data class ScreenSize(
 public val screenSizeMatrix: List<ScreenSize> =
     listOf(400, 610, 900).flatMap { width -> listOf(400, 500, 1000).map { height -> ScreenSize(width, height) } }
 
-/** One preview per width class. Posture previews arrive with the design system's adaptive layer. */
+/** One preview per width class. For postures use [bookFold] and [tabletopFold]. */
 @Preview(name = "compact", widthDp = 400, heightDp = 500, showBackground = true)
 @Preview(name = "medium", widthDp = 610, heightDp = 500, showBackground = true)
 @Preview(name = "expanded", widthDp = 900, heightDp = 500, showBackground = true)
