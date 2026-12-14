@@ -6,7 +6,7 @@ The only way to run a destructive or stopping action (requirement X10): preview,
 |---|---|
 | `ProtectedList` | The app's rule for keys (package, path) that are never touched |
 | `Safety.preview(feature, keys)` | A `Preview` of the keys left after blank, repeated and protected ones are dropped |
-| `Preview.confirm()` | A single-use `Confirmation`; null when nothing is left. Call it from the user's confirming tap only |
+| `Preview.confirm()` | A single-use `Confirmation`, once per preview; null when nothing is left or on a second call. Call it from the user's confirming tap only |
 | `Safety.execute(confirmation, action)` | Checks protection again, runs `action`, records the outcome once. Null if the confirmation was already used |
 | `HistoryStore(context)` | The local log: newest first, the latest 200 entries of the last 90 days |
 

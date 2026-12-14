@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -53,6 +54,28 @@ class SafetyTest {
     fun `nothing to act on cannot be confirmed`() {
         assertNull(safety.preview(FEATURE, emptyList()).confirm())
         assertNull(safety.preview(FEATURE, listOf("launcher")).confirm())
+    }
+
+    @Test
+    fun `a second tap on the same preview gives no second confirmation`() {
+        val preview = safety.preview(FEATURE, listOf("a"))
+
+        assertNotNull(preview.confirm())
+        assertNull(preview.confirm())
+    }
+
+    @Test
+    fun `a protection check that throws at execution stops the action`() {
+        var broken = false
+        val safety = Safety(ProtectedList { check(!broken) { "unknown" }.let { false } }, history) { NOW }
+        val confirmation = safety.preview(FEATURE, listOf("a")).confirm()!!
+        broken = true
+
+        assertThrows(IllegalStateException::class.java) {
+            runBlocking { safety.execute(confirmation) { error("must not run") } }
+        }
+
+        assertEquals(emptyList<HistoryEntry>(), history.added.value)
     }
 
     @Test

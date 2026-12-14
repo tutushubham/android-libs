@@ -24,6 +24,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Duration
@@ -73,6 +74,29 @@ class HistoryStoreTest {
 
         assertEquals(listOf(newer, older), open { history, _ -> history.entries.first() })
     }
+
+    @Test
+    fun `an entry written late still sorts by its time`() {
+        val kept =
+            open { history, _ ->
+                history.add(entry(count = 2))
+                history.add(entry(NOW.minusSeconds(60), count = 1))
+                history.entries.first()
+            }
+
+        assertEquals(listOf(2, 1), kept.map { it.result.count })
+    }
+
+    @Test
+    fun `the store on the device keeps one log for every caller`() =
+        runBlocking {
+            val context = RuntimeEnvironment.getApplication()
+            now = Instant.now()
+
+            HistoryStore(context).add(entry(now, count = 9))
+
+            assertEquals(listOf(9), HistoryStore(context).entries.first().map { it.result.count })
+        }
 
     @Test
     fun `only the newest 200 entries are kept`() {

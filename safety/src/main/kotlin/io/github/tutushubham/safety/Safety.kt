@@ -20,8 +20,13 @@ public class Preview internal constructor(
     public val feature: FeatureId,
     public val keys: List<String>,
 ) {
-    /** Call this from the user's confirming tap only. Null when there is nothing to act on. */
-    public fun confirm(): Confirmation? = if (keys.isEmpty()) null else Confirmation(this)
+    private val confirmed = AtomicBoolean(false)
+
+    /**
+     * Call this from the user's confirming tap only.
+     * Null when there is nothing to act on, or this preview was already confirmed (a second tap).
+     */
+    public fun confirm(): Confirmation? = if (keys.isNotEmpty() && confirmed.compareAndSet(false, true)) Confirmation(this) else null
 }
 
 /** The user's consent to one [Preview]. It runs once. */
