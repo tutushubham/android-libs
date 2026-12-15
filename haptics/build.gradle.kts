@@ -11,4 +11,5 @@ android {
 
 dependencies {
     api(project(":prefs"))
+    testImplementation(libs.robolectric)
 }
