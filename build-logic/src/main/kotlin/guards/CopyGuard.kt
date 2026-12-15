@@ -13,7 +13,7 @@ import org.gradle.api.tasks.TaskAction
 import org.w3c.dom.Element
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** No booster or alarm wording in string resources (X9; list in the app's design-system.md section 9). */
+/** No booster or alarm wording in string resources or source literals (X9; the app's design-system.md section 9). */
 abstract class CopyGuard : DefaultTask() {
     @get:Input
     abstract val module: Property<String>
@@ -21,6 +21,10 @@ abstract class CopyGuard : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val resources: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sources: ConfigurableFileCollection
 
     /** Resource names allowed because the text carries a value measured in this run. */
     @get:Input
@@ -38,9 +42,12 @@ abstract class CopyGuard : DefaultTask() {
                 if (element.tagName !in TEXT_TAGS) continue
                 val name = element.getAttribute("name")
                 if (name in allowed.get()) continue
-                BANNED.find { it.containsMatchIn(element.textContent) }?.let {
-                    violations += "${file.name}: $name matches \"${it.pattern}\""
-                }
+                banned(element.textContent)?.let { violations += "${file.name}: $name matches \"$it\"" }
+            }
+        }
+        sources.files.sorted().forEach { file ->
+            LITERAL.findAll(file.readText()).forEach { literal ->
+                banned(literal.value.trim('"'))?.let { violations += "${file.name}: ${literal.value} matches \"$it\"" }
             }
         }
         if (violations.isNotEmpty()) {
@@ -48,20 +55,27 @@ abstract class CopyGuard : DefaultTask() {
         }
     }
 
+    private fun banned(text: String): String? = BANNED.find { it.containsMatchIn(text) }?.pattern
+
     private companion object {
+        /** A raw or a plain string literal, in Kotlin or Java. */
+        val LITERAL = Regex("\"\"\"[\\s\\S]*?\"\"\"|\"(?:[^\"\\\\\n]|\\\\.)*\"")
         val TEXT_TAGS = setOf("string", "string-array", "plurals")
         val BANNED =
             listOf(
                 "\\bboost",
-                "speed(s|ing)? up",
-                "optimi[sz]e performance",
+                "speed(s|ed|ing)?[ -]?up",
+                "\\boptimi[sz](e|es|ed|ing)\\b",
                 "\\bturbo",
-                "deep clean",
-                "\\bclean(s|ed|ing)? (up )?[\\d%][^ ]* ?[KMG]B",
+                "deep[ -]clean",
+                "\\bclean(s|ed|ing)?( up)?( to)? [\\d%][^ ]* ?[KMGT]i?B",
+                "\\bup to [\\d%][^ ]* ?[KMGT]i?B",
+                "\\bclean now\\b",
                 "junk[- ]free",
                 "your phone is (at risk|infected|slow)",
                 "issues found",
-                "\\bfix all\\b",
+                "\\bfix (all|now)\\b",
+                "^\\s*fix\\s*$",
                 "free up RAM",
             ).map { Regex(it, RegexOption.IGNORE_CASE) }
     }

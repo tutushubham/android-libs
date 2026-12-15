@@ -9,27 +9,30 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.android.tools.screenshot.PreviewTest
 import io.github.tutushubham.designsystem.AdaptiveInfo
+import io.github.tutushubham.designsystem.DsTheme
 import io.github.tutushubham.designsystem.TabletopLayout
 import io.github.tutushubham.designsystem.TwoPane
-import io.github.tutushubham.testing.bookFold
-import io.github.tutushubham.testing.tabletopFold
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.tooling.preview.Preview
-import com.android.tools.screenshot.PreviewTest
-import io.github.tutushubham.designsystem.DsTheme
 import io.github.tutushubham.designsystem.neutralColorScheme
 import io.github.tutushubham.testing.PreviewAdaptive
+import io.github.tutushubham.testing.bookFold
+import io.github.tutushubham.testing.tabletopFold
 
 @Composable
-private fun Themed(dark: Boolean = false, content: @Composable () -> Unit) {
+private fun Themed(
+    dark: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     DsTheme(colorScheme = neutralColorScheme(dark), darkTheme = dark, reducedMotion = true, content = content)
 }
 
@@ -173,4 +176,3 @@ private fun Region(name: String) {
         Text(name, color = MaterialTheme.colorScheme.onPrimaryContainer)
     }
 }
-

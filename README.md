@@ -59,14 +59,14 @@ Requires JDK 21 and the Android SDK (`ANDROID_HOME` set). The first test run dow
 
 ## Guards
 `check` fails on a rule break (`build-logic/src/main/kotlin/guards/`):
-- `manifestGuard*`: no Play-problematic permission or accessibility service in a merged manifest; `INTERNET` and `AD_ID` only in `ads-admob`.
-- `dependencyGuard*`: a module depends only on its own layer or lower; `testing` is test-only; no Hilt/Koin, ad, billing, analytics or network SDK.
-- `copyGuard`: no booster or alarm wording in string resources.
+- `manifestGuard*`: a merged release manifest names only the permissions listed for its module in `ManifestGuard.ALLOWED`, so a library declares none; no accessibility service or Shizuku provider.
+- `dependencyGuard*`: a module depends only on its own layer or lower; `testing` is test-only; an external dependency must be in an allowed group (AndroidX, JetBrains and a few others), and Hilt/Koin, ad, billing, analytics and network SDKs are not. `catalog` depends on every published library, which is how a permission from a library's dependencies is caught.
+- `copyGuard`: no booster or alarm wording in string resources or in Kotlin and Java string literals of production sources.
 
-`./gradlew -p build-logic test` runs each guard against a passing and a violating fixture project. A new module needs its layer in `DependencyGuard.LAYERS`.
+`./gradlew -p build-logic test` runs ktlint on `build-logic`, each guard against passing and violating fixtures, and `check` on a fixture build with a planted violation of each rule. A new module needs its layer in `DependencyGuard.LAYERS`.
 
 ## Adding a module
-1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`.
+1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`; add it to `catalog`'s dependencies.
 2. Add a README of its contract, tests and a catalog entry.
 3. CI picks it up from `./gradlew listModules`.
 4. Add or update the module in the factory's `registry/modules.yml` (purpose, usage doc, version, maturity) so other apps can find it.

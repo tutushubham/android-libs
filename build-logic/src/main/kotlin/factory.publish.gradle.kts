@@ -14,10 +14,16 @@ publishing {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/tutushubham/android-libs")
             credentials {
-                username = providers.environmentVariable("GITHUB_ACTOR")
-                    .orElse(providers.gradleProperty("gpr.user")).orNull
-                password = providers.environmentVariable("GITHUB_TOKEN")
-                    .orElse(providers.gradleProperty("gpr.key")).orNull
+                username =
+                    providers
+                        .environmentVariable("GITHUB_ACTOR")
+                        .orElse(providers.gradleProperty("gpr.user"))
+                        .orNull
+                password =
+                    providers
+                        .environmentVariable("GITHUB_TOKEN")
+                        .orElse(providers.gradleProperty("gpr.key"))
+                        .orNull
             }
         }
     }
