@@ -5,7 +5,7 @@ Reusable Android libraries built by the AI factory. Each module is a separate Gr
 Status: early. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
 
 ## Highlights
-- **12 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
+- **13 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
 - **Convention plugins** in `build-logic` (`factory.android-library`, `factory.compose`, `factory.publish` and more) keep each module's build file to a few lines, with Kotlin explicit API mode on.
 - **Build guards:** `check` fails on Play-problematic permissions, layer violations, banned SDKs or booster wording.
 - **Releases:** tag-based (`<module>/vX.Y.Z`) to GitHub Packages, with a consumer project built in CI.
@@ -27,6 +27,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `disclosure` | Android library (L2) | Prominent disclosure sheet before a permission or special access request (`disclosure/README.md`) |
 | `safety` | Android library (L2) | Preview, confirmation, protected list and history for destructive actions (`safety/README.md`) |
 | `widgetkit` | Android library (L2) | Glance widget helpers: colour bridge, status layout, contributed buttons, refresh (`widgetkit/README.md`) |
+| `settings` | Android library (L3) | Settings, Help and About screens (`settings/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
 | `catalog` | sample app, not published | One row or screen per library |
 | `build-logic` | included build | Convention plugins: `factory.jvm-library`, `factory.android-library`, `factory.android-app`, `factory.compose`, `factory.compose-runtime`, `factory.publish`, `factory.ui-test`, `factory.screenshot`, `factory.guards`, `factory.serialization` |

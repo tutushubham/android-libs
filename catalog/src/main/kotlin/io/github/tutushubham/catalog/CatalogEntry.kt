@@ -65,4 +65,8 @@ val catalogEntries =
             FeatureId("feature-api"),
             "A home screen and destinations built from a feature registry.",
         ) { FeaturesScreen() },
+        CatalogEntry(
+            FeatureId("settings"),
+            "Settings, Help and About screens with sample app content.",
+        ) { AppSettingsScreen() },
     )
