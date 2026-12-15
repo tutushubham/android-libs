@@ -31,7 +31,7 @@ val ktlintCheck =
         classpath = ktlintCli
         mainClass.set("com.pinterest.ktlint.Main")
         inputs.files(fileTree("src"), "build.gradle.kts", "settings.gradle.kts")
-        args("*.kts", "src/**/*.kt", "src/**/*.kts")
+        args("*.kts", "src/**/*.kt", "src/**/*.kts", "!build/**")
     }
 
 tasks.test {
