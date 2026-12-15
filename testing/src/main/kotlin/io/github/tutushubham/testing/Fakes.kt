@@ -63,12 +63,28 @@ public class RecordingHaptics : Haptics {
     }
 }
 
-/** An [AccessProvider] the test grants by setting [granted], seen after [refresh] like a real one. */
+/**
+ * An [AccessProvider] whose platform answer the test sets with [granted] or [platformState], seen after
+ * [refresh] like a real one. [request] returns false when [opensSettings] is false or the last refreshed state is Unavailable.
+ */
 public class FakeAccessProvider(
     override val id: AccessId,
-    public var granted: Boolean = false,
+    granted: Boolean = false,
 ) : AccessProvider {
-    private val current = MutableStateFlow(read())
+    /** What the platform would answer now. */
+    public var platformState: AccessState = if (granted) AccessState.Granted else AccessState.Needed
+
+    /** True when [platformState] is Granted; setting it sets Granted or Needed. */
+    public var granted: Boolean
+        get() = platformState == AccessState.Granted
+        set(value) {
+            platformState = if (value) AccessState.Granted else AccessState.Needed
+        }
+
+    /** False stands for a device with no settings screen to open. */
+    public var opensSettings: Boolean = true
+
+    private val current = MutableStateFlow(platformState)
 
     override val state: StateFlow<AccessState> = current
 
@@ -77,15 +93,13 @@ public class FakeAccessProvider(
         private set
 
     override fun refresh() {
-        current.value = read()
+        current.value = platformState
     }
 
     override fun request(): Boolean {
         requests++
-        return true
+        return opensSettings && current.value != AccessState.Unavailable
     }
-
-    private fun read() = if (granted) AccessState.Granted else AccessState.Needed
 }
 
 /**
