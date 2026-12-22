@@ -12,7 +12,10 @@ import org.gradle.api.tasks.TaskAction
 import org.w3c.dom.Element
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** No Play-problematic permission in any merged manifest (LR5); INTERNET and AD_ID only in ads-admob (X8, AD6). */
+/**
+ * A merged manifest may name only the permissions listed for its module in ALLOWED, so a module that is not listed
+ * gets none (LR5, X8, AD6). No accessibility service or Shizuku provider anywhere.
+ */
 abstract class ManifestGuard : DefaultTask() {
     @get:Input
     abstract val module: Property<String>
@@ -26,12 +29,13 @@ abstract class ManifestGuard : DefaultTask() {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(manifest.get().asFile)
         val elements = document.getElementsByTagName("*")
         val violations = mutableSetOf<String>()
+        val allowed = ALLOWED[module.get()].orEmpty()
         for (index in 0 until elements.length) {
             val element = elements.item(index) as Element
             val name = element.getAttribute("android:name")
-            if (element.tagName.startsWith("uses-permission")) {
-                val adsOnly = name in ADS_ONLY && module.get() != "ads-admob"
-                if (adsOnly || name in BANNED || name.startsWith("moe.shizuku")) violations += "permission $name"
+            // uses-permission(-sdk-23) requests one; permission(-group, -tree) declares one.
+            if (element.tagName.startsWith("uses-permission") || element.tagName.startsWith("permission")) {
+                if (name !in allowed) violations += "permission $name"
             }
             if (element.getAttribute("android:permission") == "android.permission.BIND_ACCESSIBILITY_SERVICE") {
                 violations += "accessibility service $name"
@@ -44,15 +48,25 @@ abstract class ManifestGuard : DefaultTask() {
     }
 
     private companion object {
-        val ADS_ONLY = setOf("android.permission.INTERNET", "com.google.android.gms.permission.AD_ID")
-        val BANNED =
-            setOf(
-                "android.permission.MANAGE_EXTERNAL_STORAGE",
-                "android.permission.QUERY_ALL_PACKAGES",
-                "android.permission.READ_MEDIA_IMAGES",
-                "android.permission.READ_MEDIA_VIDEO",
-                "android.permission.READ_MEDIA_AUDIO",
-                "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        /** A new entry needs a reason: every app that uses a library inherits its permissions. */
+        val ALLOWED =
+            mapOf(
+                // The ad SDK adapter.
+                "ads-admob" to setOf("android.permission.INTERNET", "com.google.android.gms.permission.AD_ID"),
+                // The sample app, never published.
+                "catalog" to
+                    setOf(
+                        // Declared by the app to show the `access` providers and notifications.
+                        "android.permission.WRITE_SETTINGS",
+                        "android.permission.PACKAGE_USAGE_STATS",
+                        "android.permission.POST_NOTIFICATIONS",
+                        // Merged in from WorkManager (widgetkit) and androidx.core.
+                        "android.permission.WAKE_LOCK",
+                        "android.permission.ACCESS_NETWORK_STATE",
+                        "android.permission.RECEIVE_BOOT_COMPLETED",
+                        "android.permission.FOREGROUND_SERVICE",
+                        "io.github.tutushubham.catalog.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+                    ),
             )
     }
 }

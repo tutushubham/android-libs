@@ -5,7 +5,7 @@ Reusable Android libraries built by the AI factory. Each module is a separate Gr
 Status: early. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
 
 ## Highlights
-- **13 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
+- **14 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
 - **Convention plugins** in `build-logic` (`factory.android-library`, `factory.compose`, `factory.publish` and more) keep each module's build file to a few lines, with Kotlin explicit API mode on.
 - **Build guards:** `check` fails on Play-problematic permissions, layer violations, banned SDKs or booster wording.
 - **Releases:** tag-based (`<module>/vX.Y.Z`) to GitHub Packages, with a consumer project built in CI.
@@ -26,6 +26,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `access` | Android library (L2) | Special access: provider contract, manager and two providers (`access/README.md`) |
 | `disclosure` | Android library (L2) | Prominent disclosure sheet before a permission or special access request (`disclosure/README.md`) |
 | `safety` | Android library (L2) | Preview, confirmation, protected list and history for destructive actions (`safety/README.md`) |
+| `media` | Android library (L2) | Photo and video albums; trash and delete through `safety` (`media/README.md`) |
 | `widgetkit` | Android library (L2) | Glance widget helpers: colour bridge, status layout, contributed buttons, refresh (`widgetkit/README.md`) |
 | `settings` | Android library (L3) | Settings, Help and About screens (`settings/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
@@ -59,14 +60,14 @@ Requires JDK 21 and the Android SDK (`ANDROID_HOME` set). The first test run dow
 
 ## Guards
 `check` fails on a rule break (`build-logic/src/main/kotlin/guards/`):
-- `manifestGuard*`: no Play-problematic permission or accessibility service in a merged manifest; `INTERNET` and `AD_ID` only in `ads-admob`.
-- `dependencyGuard*`: a module depends only on its own layer or lower; `testing` is test-only; no Hilt/Koin, ad, billing, analytics or network SDK.
-- `copyGuard`: no booster or alarm wording in string resources.
+- `manifestGuard*`: a merged release manifest names only the permissions listed for its module in `ManifestGuard.ALLOWED`, so a library declares none; no accessibility service or Shizuku provider.
+- `dependencyGuard*`: a module depends only on its own layer or lower; `testing` is test-only; an external dependency must be in an allowed group (AndroidX, JetBrains and a few others), and Hilt/Koin, ad, billing, analytics and network SDKs are not. `catalog` depends on every published library, which is how a permission from a library's dependencies is caught.
+- `copyGuard`: no booster or alarm wording in string resources or in Kotlin and Java string literals of production sources.
 
-`./gradlew -p build-logic test` runs each guard against a passing and a violating fixture project. A new module needs its layer in `DependencyGuard.LAYERS`.
+`./gradlew -p build-logic test` runs ktlint on `build-logic`, each guard against passing and violating fixtures, and `check` on a fixture build with a planted violation of each rule. A new module needs its layer in `DependencyGuard.LAYERS`.
 
 ## Adding a module
-1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`.
+1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`; add it to `catalog`'s dependencies.
 2. Add a README of its contract, tests and a catalog entry.
 3. CI picks it up from `./gradlew listModules`.
 4. Add or update the module in the factory's `registry/modules.yml` (purpose, usage doc, version, maturity) so other apps can find it.

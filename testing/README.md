@@ -1,6 +1,6 @@
 # testing
 
-Test-only helpers for consumers of these libraries: use as `testImplementation`. It depends on `model`, `designsystem`, `haptics`, `device`, `access` and `prefs`, and hands them on.
+Test-only helpers for consumers of these libraries: use as `testImplementation`. It depends on `model`, `designsystem`, `haptics`, `device`, `access`, `prefs` and `media` (which brings `safety`), and hands them on.
 
 | Helper | Use |
 |---|---|
@@ -13,7 +13,9 @@ Test-only helpers for consumers of these libraries: use as `testImplementation`.
 | `FakeBatteryReader` | `BatteryReader` whose status the test sets |
 | `FakeSystemScreens` | `SystemScreens` with only the available screens; `opened` records what was opened |
 | `RecordingHaptics` | `Haptics` that records instead of vibrating |
-| `FakeAccessProvider` | `AccessProvider` the test grants by setting `granted`, seen after `refresh` |
+| `FakeAccessProvider` | `AccessProvider` whose answer the test sets with `granted` or `platformState` (any `AccessState`), seen after `refresh`; `opensSettings = false` makes `request()` fail |
+| `FakeMediaSource`, `testMediaItem(...)` | `MediaSource` over albums the test sets and changes |
+| `FakeMediaRemover` | `MediaRemover` over a `FakeMediaSource`, through `Safety`; items in `failing` stay, items in `unverified` are reported unknown |
 | `verifyAccessProviderContract(...)` | Contract check for an `AccessProvider` implementation |
 
 Test: `./gradlew :testing:check`.

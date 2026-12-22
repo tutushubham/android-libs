@@ -15,8 +15,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -146,5 +148,53 @@ class HistoryStoreTest {
 
             assertEquals(listOf(4), history.entries.first().map { it.result.count })
         }
+    }
+
+    @Test
+    fun `clear empties the log, is still empty after a restart and leaves other values alone`() {
+        val other = stringPreferencesKey("other")
+        open { history, store ->
+            history.add(entry())
+            store.edit { it[other] = "kept" }
+
+            history.clear()
+
+            assertEquals(emptyList<HistoryEntry>(), history.entries.first())
+        }
+
+        open { history, store ->
+            assertEquals(emptyList<HistoryEntry>(), history.entries.first())
+            assertEquals("kept", store.data.first()[other])
+        }
+    }
+
+    @Test
+    fun `an entry recorded after a clear is kept and clearing an empty log is harmless`() {
+        val kept =
+            open { history, _ ->
+                history.clear()
+                history.add(entry(count = 1))
+                history.clear()
+                history.add(entry(count = 2))
+                history.entries.first()
+            }
+
+        assertEquals(listOf(2), kept.map { it.result.count })
+    }
+
+    @Test
+    fun `entries recorded while a clear runs never bring cleared ones back`() {
+        val kept =
+            open { history, _ ->
+                repeat(20) { history.add(entry(count = 100 + it)) }
+                coroutineScope {
+                    launch { history.clear() }
+                    repeat(20) { launch { history.add(entry(count = it)) } }
+                }
+                history.entries.first()
+            }
+
+        // The clear was launched first: every old entry is gone and every new one is there.
+        assertEquals((0 until 20).toList(), kept.map { it.result.count }.sorted())
     }
 }

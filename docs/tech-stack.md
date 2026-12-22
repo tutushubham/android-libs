@@ -21,6 +21,7 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | AndroidX Navigation 3 (`feature-api`, `catalog`) | 1.2.2 (Apache 2.0) |
 | Glance app widgets with `glance-material3` and testing (`widgetkit`) | 1.2.0 (Apache 2.0) |
 | AndroidX WorkManager (`widgetkit`) | 2.12.0 (Apache 2.0) |
+| Photos and videos (`media`) | No new dependency: platform MediaStore, `model`, `safety`, coroutines, Robolectric in tests |
 | Settings, Help, About (`settings`) | No new dependency: `prefs`, `haptics`, `feature-api`, Material 3 |
 | Screenshot tests | Compose Preview Screenshot Testing 0.0.1-alpha17 (Google, experimental), AGP test suite |
 

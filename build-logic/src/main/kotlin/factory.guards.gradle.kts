@@ -16,6 +16,12 @@ val copyGuard =
     tasks.register<CopyGuard>("copyGuard") {
         module.set(project.name)
         resources.from(fileTree("src") { include("*/res/values*/*.xml") })
+        sources.from(
+            fileTree("src") {
+                include("**/*.kt", "**/*.java")
+                exclude("test*/**", "androidTest*/**", "screenshotTest*/**")
+            },
+        )
         allowed.set(emptySet<String>())
     }
 wireIntoCheck(copyGuard)
@@ -30,8 +36,15 @@ fun guardVariant(variant: Variant) {
     val dependencyGuard =
         tasks.register<DependencyGuard>("dependencyGuard$suffix") {
             module.set(project.name)
+            // Every other module is published (testing is test-only), so the sample app must merge all of them.
+            if (project.name == "catalog") {
+                required.set(rootProject.subprojects.map { it.path }.filter { it != ":catalog" && it != ":testing" })
+            }
             listOf(variant.runtimeConfiguration, variant.compileConfiguration).forEach { configuration ->
-                components.addAll(configuration.incoming.resolutionResult.rootComponent.map(DependencyGuard::collect))
+                components.addAll(
+                    configuration.incoming.resolutionResult.rootComponent
+                        .map(DependencyGuard::collect),
+                )
             }
         }
     wireIntoCheck(manifestGuard)
@@ -54,7 +67,8 @@ pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
             module.set(project.name)
             listOf("runtimeClasspath", "compileClasspath").forEach { name ->
                 components.addAll(
-                    configurations.named(name)
+                    configurations
+                        .named(name)
                         .flatMap { it.incoming.resolutionResult.rootComponent }
                         .map(DependencyGuard::collect),
                 )

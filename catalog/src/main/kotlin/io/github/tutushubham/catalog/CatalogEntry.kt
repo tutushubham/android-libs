@@ -46,6 +46,10 @@ val catalogEntries =
             "Scan a sample folder, cancel it, and the delete allow-list.",
         ) { ScanScreen() },
         CatalogEntry(
+            FeatureId("media"),
+            "Photo access state and the albums it shows.",
+        ) { MediaScreen() },
+        CatalogEntry(
             FeatureId("access"),
             "State of each special access, and the way to grant it.",
         ) { AccessScreen() },

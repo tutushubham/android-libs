@@ -1,6 +1,7 @@
 plugins {
     id("factory.android-library")
     id("factory.compose")
+    id("factory.ui-test")
     id("factory.publish")
 }
 
@@ -17,6 +18,7 @@ dependencies {
     api(project(":device"))
     api(project(":access"))
     api(project(":prefs"))
+    api(project(":media"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui.tooling.preview)
 }

@@ -11,9 +11,15 @@ class GuardFixtureTest {
     @get:Rule
     val folder = TemporaryFolder()
 
-    private fun runner(task: String, files: Map<String, String>): GradleRunner {
+    private fun runner(
+        task: String,
+        files: Map<String, String>,
+    ): GradleRunner {
         files.forEach { (path, text) ->
-            folder.root.resolve(path).apply { parentFile.mkdirs() }.writeText(text)
+            folder.root
+                .resolve(path)
+                .apply { parentFile.mkdirs() }
+                .writeText(text)
         }
         folder.root.resolve("settings.gradle.kts").writeText("rootProject.name = \"fixture\"")
         folder.root.resolve("build.gradle.kts").writeText(
@@ -22,35 +28,43 @@ class GuardFixtureTest {
             $task
             """.trimIndent(),
         )
-        return GradleRunner.create().withProjectDir(folder.root).withPluginClasspath().withArguments("guard", "-q")
+        return GradleRunner
+            .create()
+            .withProjectDir(folder.root)
+            .withPluginClasspath()
+            .withArguments("guard", "-q")
     }
 
-    private fun manifest(body: String, module: String = "access") =
-        runner(
-            """
-            tasks.register<guards.ManifestGuard>("guard") {
-                module.set("$module")
-                manifest.set(file("AndroidManifest.xml"))
-            }
-            """.trimIndent(),
-            mapOf(
-                "AndroidManifest.xml" to
-                    "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">$body</manifest>",
-            ),
-        )
+    private fun manifest(
+        body: String,
+        module: String = "access",
+    ) = runner(
+        """
+        tasks.register<guards.ManifestGuard>("guard") {
+            module.set("$module")
+            manifest.set(file("AndroidManifest.xml"))
+        }
+        """.trimIndent(),
+        mapOf(
+            "AndroidManifest.xml" to
+                "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">$body</manifest>",
+        ),
+    )
 
     private fun permission(name: String) = "<uses-permission android:name=\"$name\" />"
 
-    private fun dependencies(module: String, vararg components: String) =
-        runner(
-            """
-            tasks.register<guards.DependencyGuard>("guard") {
-                module.set("$module")
-                components.set(setOf(${components.joinToString { "\"$it\"" }}))
-            }
-            """.trimIndent(),
-            emptyMap(),
-        )
+    private fun dependencies(
+        module: String,
+        vararg components: String,
+    ) = runner(
+        """
+        tasks.register<guards.DependencyGuard>("guard") {
+            module.set("$module")
+            components.set(setOf(${components.joinToString { "\"$it\"" }}))
+        }
+        """.trimIndent(),
+        emptyMap(),
+    )
 
     private fun copy(text: String) =
         runner(
@@ -64,14 +78,28 @@ class GuardFixtureTest {
             mapOf("src/main/res/values/strings.xml" to "<resources><string name=\"title\">$text</string></resources>"),
         )
 
-    private fun assertFails(runner: GradleRunner, expected: String) {
+    private fun assertFails(
+        runner: GradleRunner,
+        expected: String,
+    ) {
         val output = runner.buildAndFail().output
         assertTrue(output, output.contains(expected))
     }
 
     @Test
     fun manifestPassesWithAllowedPermission() {
-        manifest(permission("android.permission.WRITE_SETTINGS")).build()
+        manifest(permission("android.permission.WRITE_SETTINGS"), module = "catalog").build()
+        manifest("", module = "access").build()
+    }
+
+    @Test
+    fun manifestFailsOnAnyPermissionInALibrary() {
+        listOf("WRITE_SETTINGS", "SYSTEM_ALERT_WINDOW", "ACCESS_BACKGROUND_LOCATION", "WAKE_LOCK").forEach {
+            assertFails(manifest(permission("android.permission.$it"), module = "widgetkit"), it)
+        }
+        assertFails(manifest("<uses-permission-sdk-23 android:name=\"a.SDK23\" />"), "a.SDK23")
+        assertFails(manifest("<permission android:name=\"a.OWN\" />"), "a.OWN")
+        assertFails(manifest(permission("android.permission.READ_SMS"), module = "catalog"), "READ_SMS")
     }
 
     @Test
@@ -114,6 +142,29 @@ class GuardFixtureTest {
     @Test
     fun copyPassesWithHonestText() {
         copy("Freed 312 MB (measured)").build()
+    }
+
+    @Test
+    fun copyFailsOnEveryPattern() {
+        val banned =
+            listOf(
+                "Boost your phone",
+                "speed-up",
+                "Optimize your phone",
+                "Turbo mode",
+                "Deep clean",
+                "Clean 2 GB",
+                "Clean up to 2 GB",
+                "Free up to 2 GB",
+                "Clean now",
+                "Junk-free",
+                "Your phone is slow",
+                "3 issues found",
+                "Fix all",
+                "Fix",
+                "Free up RAM",
+            )
+        banned.forEach { assertFails(copy(it), "copyGuard") }
     }
 
     @Test

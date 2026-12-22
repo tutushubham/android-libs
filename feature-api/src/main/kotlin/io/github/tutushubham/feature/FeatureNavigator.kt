@@ -15,7 +15,10 @@ import androidx.navigation3.runtime.NavKey
  * - [back] pops whatever is on top, which is not necessarily the feature's own screen.
  */
 public interface FeatureNavigator {
-    /** Opens [key] on top of the current screen. */
+    /**
+     * Opens [key] on top of the current screen. Does nothing when an equal key is already on top,
+     * so a double tap opens one screen. The same class with other arguments is another key.
+     */
     public fun push(key: NavKey)
 
     /** Pops the top of the back stack, whoever owns it. Does nothing on the last key: leaving the app is the system's job. */
@@ -26,7 +29,7 @@ public interface FeatureNavigator {
 public fun FeatureNavigator(backStack: MutableList<NavKey>): FeatureNavigator =
     object : FeatureNavigator {
         override fun push(key: NavKey) {
-            backStack.add(key)
+            if (backStack.lastOrNull() != key) backStack.add(key)
         }
 
         override fun back() {
