@@ -5,6 +5,7 @@ import io.github.tutushubham.device.SystemScreens
 import io.github.tutushubham.disclosure.DisclosureResult
 import io.github.tutushubham.feature.FeatureRegistry
 import io.github.tutushubham.haptics.HapticEvent
+import io.github.tutushubham.media.MAX_ITEMS_PER_REQUEST
 import io.github.tutushubham.model.FeatureId
 import io.github.tutushubham.prefs.Settings
 import io.github.tutushubham.scan.formatBytes
@@ -23,4 +24,5 @@ fun use(screens: SystemScreens): List<Any?> =
         RecordingHaptics().apply { perform(HapticEvent.Confirm) },
         DisclosureResult.Declined,
         WidgetUpdates.DEFAULT_INTERVAL_MINUTES,
+        MAX_ITEMS_PER_REQUEST,
     )
