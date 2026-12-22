@@ -2,9 +2,12 @@ package io.github.tutushubham.media
 
 import android.Manifest
 import android.content.Context
+import android.net.Uri
 import io.github.tutushubham.media.FakeMediaProvider.Companion.VIDEO
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.take
@@ -112,6 +115,28 @@ class MediaSourceTest {
             assertEquals(listOf(2), withTimeout(10_000) { next.await() })
             job.cancel()
         }
+
+    @Test
+    fun stoppingCollectionUnregistersTheObserver() =
+        runBlocking {
+            val root = Uri.parse("content://media")
+            val observers = shadowOf(context.contentResolver)
+            val first = CompletableDeferred<Unit>()
+            val job = launch { source.albums().collect { first.complete(Unit) } }
+            withTimeout(10_000) { first.await() }
+            assertEquals(1, observers.getContentObservers(root).size)
+
+            job.cancelAndJoin()
+
+            assertEquals(0, observers.getContentObservers(root).size)
+        }
+
+    @Test
+    fun theVersionIsMediaStores() {
+        assertEquals("v1", runBlocking { source.version() })
+        provider.version = "v2"
+        assertEquals("v2", runBlocking { source.version() })
+    }
 
     @Test
     fun anUnreadableMediaStoreFailsInsteadOfLookingEmpty() {

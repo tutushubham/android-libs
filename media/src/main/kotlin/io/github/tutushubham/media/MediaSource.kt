@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
@@ -27,6 +28,12 @@ import java.time.Instant
  */
 public interface MediaSource {
     public fun access(): MediaAccess
+
+    /**
+     * MediaStore's version of the phone's own storage. When it differs from the one kept with stored ids or uris,
+     * the database was rebuilt and they may name other files: drop them.
+     */
+    public suspend fun version(): String
 
     /** Buckets that hold something, the one with the newest item first. */
     public fun albums(): Flow<List<Album>>
@@ -51,6 +58,8 @@ private class MediaStoreSource(
     private val resolver: ContentResolver = context.contentResolver
 
     override fun access(): MediaAccess = mediaAccessOf(context)
+
+    override suspend fun version(): String = withContext(Dispatchers.IO) { MediaStore.getVersion(context) }
 
     override fun albums(): Flow<List<Album>> =
         onChange {

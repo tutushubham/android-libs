@@ -41,6 +41,7 @@ public final class io/github/tutushubham/model/ActionStatus : java/lang/Enum {
 	public static final field Interrupted Lio/github/tutushubham/model/ActionStatus;
 	public static final field Partial Lio/github/tutushubham/model/ActionStatus;
 	public static final field Undone Lio/github/tutushubham/model/ActionStatus;
+	public static final field Unverified Lio/github/tutushubham/model/ActionStatus;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/ActionStatus;
 	public static fun values ()[Lio/github/tutushubham/model/ActionStatus;

@@ -15,7 +15,7 @@ Test-only helpers for consumers of these libraries: use as `testImplementation`.
 | `RecordingHaptics` | `Haptics` that records instead of vibrating |
 | `FakeAccessProvider` | `AccessProvider` whose answer the test sets with `granted` or `platformState` (any `AccessState`), seen after `refresh`; `opensSettings = false` makes `request()` fail |
 | `FakeMediaSource`, `testMediaItem(...)` | `MediaSource` over albums the test sets and changes |
-| `FakeMediaRemover` | `MediaRemover` over a `FakeMediaSource`, through `Safety`; items in `failing` stay |
+| `FakeMediaRemover` | `MediaRemover` over a `FakeMediaSource`, through `Safety`; items in `failing` stay, items in `unverified` are reported unknown |
 | `verifyAccessProviderContract(...)` | Contract check for an `AccessProvider` implementation |
 
 Test: `./gradlew :testing:check`.

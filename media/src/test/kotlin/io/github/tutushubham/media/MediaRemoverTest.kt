@@ -1,8 +1,13 @@
 package io.github.tutushubham.media
 
+import android.Manifest
 import android.app.PendingIntent
 import android.content.Context
 import android.net.Uri
+import android.os.Environment
+import android.os.Process
+import android.os.storage.StorageManager
+import android.provider.MediaStore
 import io.github.tutushubham.media.FakeMediaProvider.Companion.VIDEO
 import io.github.tutushubham.model.ActionStatus
 import io.github.tutushubham.model.FeatureId
@@ -24,7 +29,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.StorageVolumeBuilder
+import java.io.File
 
 private class RecordingHistory : HistoryStore {
     override val entries = MutableStateFlow(emptyList<HistoryEntry>())
@@ -164,8 +172,8 @@ class MediaRemoverTest {
 
         assertEquals(listOf(1L, 3L), provider.requests.single().ids)
         assertEquals(images(1L..1L) + imageUri(3), outcome.removed)
-        assertEquals(listOf(imageUri(2), imageUri(4)), outcome.missing)
-        assertEquals(4, outcome.requested)
+        assertEquals(listOf(imageUri(2), videoUri(3), imageUri(4)), outcome.missing)
+        assertEquals(5, outcome.requested)
         assertEquals(ActionStatus.Partial, recorded.status)
     }
 
@@ -224,13 +232,21 @@ class MediaRemoverTest {
     }
 
     @Test
-    fun aDialogThatCannotBeLaunchedFailsItsChunk() {
-        add(1L..1L)
+    fun aDialogThatCannotBeLaunchedFailsAndStopsTheRun() {
+        add(1L..4_001L)
+        var launches = 0
 
-        val outcome = remove(images(1L..1L)) { throw IllegalStateException("no activity") }
+        val outcome =
+            remove(images(1L..4_001L)) {
+                launches++
+                throw IllegalStateException("no activity")
+            }
 
-        assertEquals(ChunkStatus.Failed, outcome.chunks.single().status)
-        assertEquals(images(1L..1L), outcome.chunks.single().notRemoved)
+        assertEquals(1, launches)
+        assertEquals(1, provider.requests.size)
+        assertEquals(List(3) { ChunkStatus.Failed }, outcome.chunks.map { it.status })
+        assertEquals(4_001, outcome.chunks.sumOf { it.notRemoved.size })
+        assertEquals(ActionStatus.Interrupted, recorded.status)
     }
 
     @Test
@@ -255,8 +271,12 @@ class MediaRemoverTest {
                 true
             }
 
-        assertEquals(ChunkStatus.Failed, outcome.chunks.single().status)
+        assertEquals(ChunkStatus.Unverified, outcome.chunks.single().status)
         assertEquals(emptyList<Uri>(), outcome.removed)
+        assertEquals(emptyList<Uri>(), outcome.chunks.single().notRemoved)
+        assertEquals(images(1L..1L), outcome.unknown)
+        assertEquals(1, outcome.requested)
+        assertEquals(ActionStatus.Unverified, recorded.status)
     }
 
     @Test
@@ -355,7 +375,7 @@ class MediaRemoverTest {
 
             assertNull("the cancellation is passed on", outcome)
             assertEquals(2_000, recorded.count)
-            assertEquals(ActionStatus.Partial, recorded.status)
+            assertEquals("the open dialog may still be allowed", ActionStatus.Unverified, recorded.status)
         }
 
     @Test
@@ -374,4 +394,107 @@ class MediaRemoverTest {
             assertEquals("screen gone", failure?.message)
             assertEquals(1, recorded.count)
         }
+
+    @Test
+    fun cancellationWithTheDialogUpIsUnknownNotKept() =
+        runBlocking {
+            add(1L..1L)
+
+            runCatching {
+                remover.remove(safety, confirmation(images(1L..1L)), RemovalKind.Delete) { throw CancellationException("gone") }
+            }
+
+            assertEquals(ActionStatus.Unverified, recorded.status)
+            assertEquals(0, recorded.count)
+        }
+
+    @Test
+    fun internalStorageAndAnotherVolumeAreNotTheItem() {
+        add(1L..1L)
+        val internal = Uri.parse("content://media/internal/images/media/1")
+        val card = Uri.parse("content://media/abcd-1234/images/media/1")
+
+        val outcome = remove(listOf(internal, card))
+
+        assertEquals(listOf(internal.toString()), outcome.rejected)
+        assertEquals(listOf(card), outcome.missing)
+        assertEquals(emptyList<Request>(), provider.requests)
+        assertEquals(listOf(1L), provider.ids())
+    }
+
+    @Test
+    fun theExternalAliasNamesAnItemOnAnyVolume() {
+        provider.add(1, volume = "abcd-1234")
+        val alias = Uri.parse("content://media/external/images/media/1")
+
+        assertEquals(listOf(alias), remove(listOf(alias)).removed)
+    }
+
+    @Test
+    fun aKeyOfTheWrongKindDoesNotSwallowTheRightOne() {
+        add(1L..1L)
+
+        val outcome = remove(listOf(videoUri(1), imageUri(1)))
+
+        assertEquals(images(1L..1L), outcome.removed)
+        assertEquals(listOf(videoUri(1)), outcome.missing)
+        assertEquals(2, outcome.requested)
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun underSelectedAccessOnlyVisibleItemsAreAsked() {
+        shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED)
+        add(1L..2L)
+        provider.hidden = setOf(2)
+
+        val outcome = remove(images(1L..2L), RemovalKind.Delete)
+
+        assertEquals(images(1L..1L), outcome.removed)
+        assertEquals(images(2L..2L), outcome.missing)
+        assertEquals(listOf(1L), provider.requests.single().ids)
+    }
+
+    @Test
+    @Config(sdk = [34])
+    fun itemsThatVanishWithAChangeOfAccessAreUnknown() {
+        val app = shadowOf(RuntimeEnvironment.getApplication())
+        app.grantPermissions(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
+        add(1L..1L)
+
+        val outcome =
+            remove(images(1L..1L), RemovalKind.Delete) {
+                app.denyPermissions(Manifest.permission.READ_MEDIA_IMAGES)
+                provider.hidden = setOf(1)
+                true
+            }
+
+        assertEquals(images(1L..1L), outcome.unknown)
+        assertEquals(0, outcome.removedBytes)
+        assertNull(recorded.measured)
+        assertEquals(ActionStatus.Unverified, recorded.status)
+    }
+
+    /** The volume an item was on is gone after the dialog, as when a card is pulled. */
+    @Test
+    fun itemsOfARemovedVolumeAreUnknown() {
+        val storage = shadowOf(context.getSystemService(StorageManager::class.java))
+        storage.addStorageVolume(
+            StorageVolumeBuilder("phone", File("/storage/emulated/0"), "Phone", Process.myUserHandle(), Environment.MEDIA_MOUNTED)
+                .setIsPrimary(true)
+                .build(),
+        )
+        assertEquals(setOf("external_primary"), MediaStore.getExternalVolumeNames(context))
+        add(1L..1L)
+
+        val outcome =
+            remove(images(1L..1L), RemovalKind.Delete) {
+                storage.resetStorageVolumeList()
+                provider.erase(1)
+                true
+            }
+
+        assertEquals(images(1L..1L), outcome.unknown)
+        assertEquals(emptyList<Uri>(), outcome.removed)
+    }
 }

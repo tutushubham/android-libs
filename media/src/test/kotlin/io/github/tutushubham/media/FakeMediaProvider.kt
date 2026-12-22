@@ -41,6 +41,11 @@ class FakeMediaProvider : ContentProvider() {
     /** Queries answer null, as a dead provider does. */
     var dead = false
 
+    var version = "v1"
+
+    /** Ids this app is not allowed to see, as outside a photo selection. */
+    var hidden = emptySet<Long>()
+
     /** Making a request throws. */
     var refuses = false
 
@@ -108,7 +113,8 @@ class FakeMediaProvider : ContentProvider() {
     ): Cursor? {
         if (dead) return null
         val visible = if (matchTrashed == MediaStore.MATCH_INCLUDE) null else "is_trashed = 0"
-        val where = listOfNotNull(selection, visible).joinToString(" AND ") { "($it)" }
+        val allowed = if (hidden.isEmpty()) null else "_id NOT IN (${hidden.joinToString(",")})"
+        val where = listOfNotNull(selection, visible, allowed).joinToString(" AND ") { "($it)" }
         return db.query("files", projection, where.ifEmpty { null }, args, null, null, null)
     }
 
@@ -140,6 +146,7 @@ class FakeMediaProvider : ContentProvider() {
         arg: String?,
         extras: Bundle?,
     ): Bundle {
+        if (method == "get_version") return Bundle().apply { putString(Intent.EXTRA_TEXT, version) }
         if (refuses) throw IllegalArgumentException("refused")
         @Suppress("DEPRECATION")
         val clip = extras!!.getParcelable<ClipData>("clip_data")!!

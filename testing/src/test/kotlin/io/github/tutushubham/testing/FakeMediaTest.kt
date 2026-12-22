@@ -8,6 +8,7 @@ import io.github.tutushubham.model.FeatureId
 import io.github.tutushubham.model.HistoryEntry
 import io.github.tutushubham.safety.HistoryStore
 import io.github.tutushubham.safety.Safety
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -77,5 +78,57 @@ class FakeMediaTest {
 
             assertEquals(ChunkStatus.Cancelled, outcome.chunks.single().status)
             assertEquals(3, source.items("Camera").first().size)
+        }
+
+    @Test
+    fun aThrowingConfirmFailsAndStops() =
+        runBlocking {
+            val outcome = remover.remove(safety, confirmation(toss.uri.toString()), RemovalKind.Trash) { error("no activity") }!!
+
+            assertEquals(ChunkStatus.Failed, outcome.chunks.single().status)
+            assertEquals(3, source.items("Camera").first().size)
+        }
+
+    @Test
+    fun aliasesAreOneItemAndOtherKeysAreRejected() =
+        runBlocking {
+            val alias = "content://media/external/images/media/3"
+            val internal = "content://media/internal/images/media/1"
+
+            val outcome = remover.remove(safety, confirmation(toss.uri.toString(), alias, internal), RemovalKind.Trash) { true }!!
+
+            assertEquals(listOf(toss.uri), outcome.removed)
+            assertEquals(listOf(internal), outcome.rejected)
+            assertEquals(2, outcome.requested)
+        }
+
+    @Test
+    fun unverifiedItemsAndACancelledCallerAreUnknown() =
+        runBlocking {
+            remover.unverified = setOf(toss.uri)
+            val outcome = remover.remove(safety, confirmation(toss.uri.toString()), RemovalKind.Delete) { true }!!
+
+            assertEquals(listOf(toss.uri), outcome.unknown)
+            assertEquals(
+                ActionStatus.Unverified,
+                recorded.value
+                    .last()
+                    .result.status,
+            )
+
+            val failure =
+                runCatching {
+                    remover.remove(safety, confirmation(keep.uri.toString()), RemovalKind.Delete) {
+                        throw CancellationException("gone")
+                    }
+                }.exceptionOrNull()
+
+            assertEquals("gone", failure?.message)
+            assertEquals(
+                ActionStatus.Unverified,
+                recorded.value
+                    .last()
+                    .result.status,
+            )
         }
 }
