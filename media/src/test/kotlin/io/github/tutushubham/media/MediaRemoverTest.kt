@@ -40,6 +40,10 @@ private class RecordingHistory : HistoryStore {
     override suspend fun add(entry: HistoryEntry) {
         entries.value += entry
     }
+
+    override suspend fun clear() {
+        entries.value = emptyList()
+    }
 }
 
 @RunWith(RobolectricTestRunner::class)

@@ -32,6 +32,10 @@ class FakeMediaTest {
             override suspend fun add(entry: HistoryEntry) {
                 recorded.value += entry
             }
+
+            override suspend fun clear() {
+                entries.value = emptyList()
+            }
         }
     private val safety = Safety({ false }, history)
     private val keep = testMediaItem(1)
