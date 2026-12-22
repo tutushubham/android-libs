@@ -5,7 +5,7 @@ Reusable Android libraries built by the AI factory. Each module is a separate Gr
 Status: early. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
 
 ## Highlights
-- **13 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
+- **14 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
 - **Convention plugins** in `build-logic` (`factory.android-library`, `factory.compose`, `factory.publish` and more) keep each module's build file to a few lines, with Kotlin explicit API mode on.
 - **Build guards:** `check` fails on Play-problematic permissions, layer violations, banned SDKs or booster wording.
 - **Releases:** tag-based (`<module>/vX.Y.Z`) to GitHub Packages, with a consumer project built in CI.
@@ -26,6 +26,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 | `access` | Android library (L2) | Special access: provider contract, manager and two providers (`access/README.md`) |
 | `disclosure` | Android library (L2) | Prominent disclosure sheet before a permission or special access request (`disclosure/README.md`) |
 | `safety` | Android library (L2) | Preview, confirmation, protected list and history for destructive actions (`safety/README.md`) |
+| `media` | Android library (L2) | Photo and video albums; trash and delete through `safety` (`media/README.md`) |
 | `widgetkit` | Android library (L2) | Glance widget helpers: colour bridge, status layout, contributed buttons, refresh (`widgetkit/README.md`) |
 | `settings` | Android library (L3) | Settings, Help and About screens (`settings/README.md`) |
 | `testing` | Android library, test-only | Test helpers (`testing/README.md`) |
