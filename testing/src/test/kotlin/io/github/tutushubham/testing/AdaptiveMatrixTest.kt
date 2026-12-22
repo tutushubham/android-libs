@@ -6,6 +6,7 @@ import io.github.tutushubham.designsystem.WidthClass
 import io.github.tutushubham.designsystem.navigationFor
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.math.roundToInt
 
 class AdaptiveMatrixTest {
     @Test
@@ -25,6 +26,25 @@ class AdaptiveMatrixTest {
         adaptiveMatrix.forEach {
             val expected = if (it.info.widthClass == WidthClass.Compact) NavigationKind.Bar else NavigationKind.Rail
             assertEquals(it.toString(), expected, navigationFor(it.info))
+        }
+    }
+
+    @Test
+    fun foldBoundsArePixelsAtTheGivenDensityAndTheClassesStayInDp() {
+        adaptiveMatrix.filter { it.posture != Posture.Flat }.forEach {
+            val dense = it.copy(density = 2.625f)
+            val bounds = requireNotNull(dense.fold).bounds
+            val width = (it.size.widthDp * 2.625f).roundToInt()
+            val height = (it.size.heightDp * 2.625f).roundToInt()
+            if (it.posture == Posture.Book) {
+                assertEquals(height, bounds.bottom)
+                assertEquals(width / 2, bounds.left)
+            } else {
+                assertEquals(width, bounds.right)
+                assertEquals(height / 2, bounds.top)
+            }
+            assertEquals(it.info.widthClass, dense.info.widthClass)
+            assertEquals(it.info.heightClass, dense.info.heightClass)
         }
     }
 }

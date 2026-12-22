@@ -35,7 +35,7 @@ fun AccessScreen() {
     ) {
         manager.providers.forEach { provider ->
             val state by provider.state.collectAsState()
-            Text("${provider.id.name}: ${state.name}")
+            Text("${provider.id.value}: ${state.name}")
             OutlinedButton(onClick = { provider.request() }) { Text("Open ${provider.id.name}") }
         }
     }

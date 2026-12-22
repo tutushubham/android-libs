@@ -14,8 +14,11 @@ public interface AccessProvider {
     public fun refresh()
 
     /**
-     * Opens the place where the user grants this access. False when nothing could be opened,
-     * which includes an [AccessState.Unavailable] access.
+     * Starts the request: opens a settings page, or calls a launcher the provider was given (for a runtime
+     * permission or an asynchronous grant, the host Activity supplies that function when it creates the provider).
+     * True means only that the request was started, never that it was granted: it does not change [state].
+     * Read the answer from [state] after [refresh]. False when nothing could be started, which includes an
+     * [AccessState.Unavailable] access.
      */
     public fun request(): Boolean
 }

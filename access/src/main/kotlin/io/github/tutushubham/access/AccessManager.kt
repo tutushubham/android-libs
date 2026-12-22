@@ -18,7 +18,7 @@ public class AccessManager(
         require(byId.size == providers.size) { "Two providers share an AccessId: ${providers.map { it.id }}" }
     }
 
-    /** In [AccessId] order, so lists do not move between launches. */
+    /** Sorted by [AccessId], so lists do not move between launches. */
     public val providers: List<AccessProvider> = byId.values.sortedBy { it.id }
 
     /** The state of every provided access. */

@@ -10,6 +10,7 @@ import io.github.tutushubham.model.AccessState
 import io.github.tutushubham.testing.FakeAccessProvider
 import io.github.tutushubham.testing.FakeSystemScreens
 import io.github.tutushubham.testing.verifyAccessProviderContract
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -125,5 +126,26 @@ class AccessTest {
         assertThrows(IllegalArgumentException::class.java) {
             AccessManager(listOf(FakeAccessProvider(AccessId.Media), FakeAccessProvider(AccessId.Media)))
         }
+    }
+
+    @Test
+    fun theContractRefusesARequestThatChangesState() {
+        val state = MutableStateFlow(AccessState.Needed)
+        val eager =
+            object : AccessProvider {
+                override val id = AccessId("Eager")
+                override val state = state
+
+                override fun refresh() = Unit
+
+                override fun request(): Boolean {
+                    state.value = AccessState.Granted
+                    return true
+                }
+            }
+
+        val failure = assertThrows(IllegalStateException::class.java) { verifyAccessProviderContract(eager) {} }
+
+        assertTrue(failure.message.orEmpty().startsWith("request() must not change state"))
     }
 }
