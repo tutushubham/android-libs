@@ -92,6 +92,7 @@ abstract class DependencyGuard : DefaultTask() {
                 "access" to 2,
                 "disclosure" to 2,
                 "safety" to 2,
+                "media" to 2,
                 "widgetkit" to 2,
                 "ads-ui" to 2,
                 "ads-fake" to 2,

@@ -18,6 +18,7 @@ dependencies {
     api(project(":device"))
     api(project(":access"))
     api(project(":prefs"))
+    api(project(":media"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui.tooling.preview)
 }
