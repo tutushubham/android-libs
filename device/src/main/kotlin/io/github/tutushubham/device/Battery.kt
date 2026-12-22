@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicReference
 
@@ -35,7 +36,10 @@ public data class BatteryStatus(
 )
 
 public interface BatteryReader {
-    /** The current status, then every change while collected. */
+    /**
+     * The current status, then every change while collected. A change of power source (mains, USB, wireless)
+     * also sends the status, although [BatteryStatus] does not carry it.
+     */
     public fun battery(): Flow<BatteryStatus>
 }
 
@@ -55,7 +59,8 @@ private class AndroidBatteryReader(
             fun send() {
                 val intent = last.get() ?: return
                 val counter = manager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
-                trySend(parseBattery(intent, counter, power.isPowerSaveMode, Instant.now()))
+                val status = parseBattery(intent, counter, power.isPowerSaveMode, Instant.now())
+                trySend(status to intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0))
             }
             val receiver =
                 object : BroadcastReceiver() {
@@ -82,7 +87,9 @@ private class AndroidBatteryReader(
                 send()
             }
             awaitClose { context.unregisterReceiver(receiver) }
-        }.conflate().distinctUntilChanged { old, new -> old.readings() == new.readings() }
+        }.conflate()
+            .distinctUntilChanged { old, new -> old.first.readings() == new.first.readings() && old.second == new.second }
+            .map { it.first }
 }
 
 // Everything but the timestamps, so an unchanged reading is not sent twice.
