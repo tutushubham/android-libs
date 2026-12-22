@@ -26,8 +26,9 @@ public enum class ChunkStatus {
     Cancelled,
 
     /**
-     * The request could not be made, or items were still there afterwards. After a dialog that threw, or a
-     * request the platform refused, later chunks are not asked and are [Failed] too.
+     * The request could not be made, or items were still there afterwards. After a dialog that threw, later
+     * chunks are not asked and are [Failed] too. A request the platform refused to make fails its own chunk
+     * only.
      */
     Failed,
 
