@@ -34,6 +34,10 @@ private class RecordingHistory : HistoryStore {
         yield()
         added.value = added.value + entry
     }
+
+    override suspend fun clear() {
+        added.value = emptyList()
+    }
 }
 
 class SafetyTest {
@@ -183,6 +187,8 @@ class SafetyTest {
                     override val entries: Flow<List<HistoryEntry>> = MutableStateFlow(emptyList())
 
                     override suspend fun add(entry: HistoryEntry) = throw IOException("full")
+
+                    override suspend fun clear() = Unit
                 }
             val safety = Safety(ProtectedList { false }, broken) { NOW }
 
