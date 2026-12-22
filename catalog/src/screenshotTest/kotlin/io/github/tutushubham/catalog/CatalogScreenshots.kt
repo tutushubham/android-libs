@@ -52,6 +52,13 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
+    @Preview(widthDp = 400, heightDp = 2400, showBackground = true)
+    @Composable
+    fun TokensFullPreview() {
+        Themed { TokensScreen() }
+    }
+
+    @PreviewTest
     @Preview(widthDp = 400, heightDp = 1900, showBackground = true)
     @Composable
     fun ComponentsPreview() {
@@ -80,10 +87,10 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
-    @Preview(widthDp = 400, heightDp = 1000, showBackground = true)
+    @Preview(widthDp = 400, heightDp = 1200, showBackground = true)
     @Composable
     fun ListsPreview() {
-        Themed { ListsScreen(initial = setOf("Item A", "Item D")) }
+        Themed { ListsScreen(initial = setOf("Item A", "Item D"), listHeight = 640.dp) }
     }
 
     @PreviewTest
@@ -127,6 +134,27 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1200, showBackground = true)
+    @Composable
+    fun ListsRtlPreview() {
+        Rtl { ListsScreen(initial = setOf("Item A", "Item D"), listHeight = 640.dp) }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 900, showBackground = true)
+    @Composable
+    fun AdSlotRtlPreview() {
+        Rtl { AdSlotScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 900, heightDp = 500, showBackground = true)
+    @Composable
+    fun AdaptiveShellRtlPreview() {
+        Rtl { BoxWithConstraints { AdaptiveShellScreen(info = AdaptiveInfo.of(maxWidth, maxHeight)) } }
+    }
+
+    @PreviewTest
     @Preview(widthDp = 610, heightDp = 500, showBackground = true)
     @Preview(widthDp = 900, heightDp = 500, showBackground = true)
     @Composable
@@ -148,6 +176,11 @@ class CatalogScreenshots {
     fun PostureLabPreview() {
         Themed { PostureLabScreen() }
     }
+}
+
+@Composable
+private fun Rtl(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Themed(content = content) }
 }
 
 /** The layouts at full preview size with a simulated 16dp occluding hinge in the middle. */

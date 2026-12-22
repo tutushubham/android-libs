@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.tutushubham.designsystem.ConfirmSheetContent
 import io.github.tutushubham.designsystem.SelectableGroup
@@ -46,6 +47,7 @@ private val sampleGroups =
 fun ListsScreen(
     initial: Set<String> = setOf("Item A"),
     readOnly: Boolean = false,
+    listHeight: Dp = 420.dp,
 ) {
     Surface(color = MaterialTheme.colorScheme.background) {
         var selected by rememberSaveable { mutableStateOf(initial) }
@@ -56,7 +58,7 @@ fun ListsScreen(
                 onSelectionChange = { selected = it },
                 readOnly = readOnly,
                 row = { Text(it.key, style = MaterialTheme.typography.bodyLarge) },
-                modifier = Modifier.fillMaxWidth().height(420.dp),
+                modifier = Modifier.fillMaxWidth().height(listHeight),
                 totals = {
                     Text(
                         "${selected.size} selected",
