@@ -29,6 +29,9 @@ public interface HistoryStore {
     public val entries: Flow<List<HistoryEntry>>
 
     public suspend fun add(entry: HistoryEntry)
+
+    /** Deletes every entry of this log and nothing else. Call it only from the user's confirming tap. Throws if it cannot. */
+    public suspend fun clear()
 }
 
 private val Context.historyFile: DataStore<Preferences> by preferencesDataStore(
@@ -57,6 +60,10 @@ internal class DataStoreHistoryStore(
         store.edit { preferences ->
             preferences[ENTRIES] = retained(listOf(entry) + decode(preferences)).joinToString("\n", transform = ::encode)
         }
+    }
+
+    override suspend fun clear() {
+        store.edit { it.remove(ENTRIES) }
     }
 
     private fun retained(entries: List<HistoryEntry>): List<HistoryEntry> {
