@@ -18,7 +18,11 @@ kotlin {
     explicitApi()
     // Fails `check` when the public API differs from the committed api/ dump.
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation { referenceDumpDir.set(layout.projectDirectory.dir("api")) }
+    abiValidation {
+        referenceDumpDir.set(layout.projectDirectory.dir("api"))
+        // Compose compiler output: its names change with the source text, not with the API.
+        filters { exclude { byNames.add("**.ComposableSingletons$*") } }
+    }
 }
 
 android {
