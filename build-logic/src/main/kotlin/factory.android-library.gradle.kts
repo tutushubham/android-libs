@@ -18,11 +18,7 @@ kotlin {
     explicitApi()
     // Fails `check` when the public API differs from the committed api/ dump.
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-    abiValidation {
-        referenceDumpDir.set(layout.projectDirectory.dir("api"))
-        // Compose compiler output: its names change with the source text, not with the API.
-        filters { exclude { byNames.add("**.ComposableSingletons$*") } }
-    }
+    abiValidation { referenceDumpDir.set(layout.projectDirectory.dir("api")) }
 }
 
 android {
@@ -53,7 +49,11 @@ android {
 // nothing. Hand them the release classes. The holder type is internal to the Kotlin plugin, hence reflection: a
 // Kotlin upgrade that changes it fails the build here rather than passing unchecked.
 tasks.matching { it.name == "internalDumpKotlinAbi" }.configureEach {
-    val classes = files(tasks.named<KotlinJvmCompile>("compileReleaseKotlin").flatMap { it.destinationDirectory })
+    // ComposableSingletons are Compose compiler output: their names change with the source text, not with the API.
+    val classes =
+        files(tasks.named<KotlinJvmCompile>("compileReleaseKotlin").flatMap { it.destinationDirectory })
+            .asFileTree
+            .matching { exclude("**/ComposableSingletons*") }
     val target =
         javaClass.classLoader
             .loadClass("org.jetbrains.kotlin.gradle.tasks.abi.KotlinAbiDumpTaskImpl\$JvmTargetInfo")

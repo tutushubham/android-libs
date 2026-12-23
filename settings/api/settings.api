@@ -45,21 +45,6 @@ public final class io/github/tutushubham/settings/AboutScreenKt {
 	public static final fun AboutScreen (Lio/github/tutushubham/settings/AboutInfo;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lio/github/tutushubham/designsystem/AdaptiveInfo;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
-public final class io/github/tutushubham/settings/ComposableSingletons$AboutScreenKt {
-	public static final field INSTANCE Lio/github/tutushubham/settings/ComposableSingletons$AboutScreenKt;
-	public fun <init> ()V
-	public final fun getLambda$-1433166405$settings ()Lkotlin/jvm/functions/Function2;
-	public final fun getLambda$-200669757$settings ()Lkotlin/jvm/functions/Function4;
-	public final fun getLambda$-2028714697$settings ()Lkotlin/jvm/functions/Function3;
-	public final fun getLambda$229270269$settings ()Lkotlin/jvm/functions/Function3;
-}
-
-public final class io/github/tutushubham/settings/ComposableSingletons$HelpKt {
-	public static final field INSTANCE Lio/github/tutushubham/settings/ComposableSingletons$HelpKt;
-	public fun <init> ()V
-	public final fun getLambda$1336019034$settings ()Lkotlin/jvm/functions/Function2;
-}
-
 public final class io/github/tutushubham/settings/HelpKt {
 	public static final fun HelpDetail (Lio/github/tutushubham/settings/HelpTopic;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun HelpList (Ljava/util/List;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V

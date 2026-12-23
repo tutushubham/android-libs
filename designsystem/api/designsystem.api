@@ -52,18 +52,6 @@ public final class io/github/tutushubham/designsystem/ColorKt {
 	public static final fun neutralColorScheme (Z)Landroidx/compose/material3/ColorScheme;
 }
 
-public final class io/github/tutushubham/designsystem/ComposableSingletons$SelectableListKt {
-	public static final field INSTANCE Lio/github/tutushubham/designsystem/ComposableSingletons$SelectableListKt;
-	public fun <init> ()V
-	public final fun getLambda$-2120016516$designsystem ()Lkotlin/jvm/functions/Function2;
-}
-
-public final class io/github/tutushubham/designsystem/ComposableSingletons$StateCardKt {
-	public static final field INSTANCE Lio/github/tutushubham/designsystem/ComposableSingletons$StateCardKt;
-	public fun <init> ()V
-	public final fun getLambda$-453713338$designsystem ()Lkotlin/jvm/functions/Function3;
-}
-
 public final class io/github/tutushubham/designsystem/ConfirmSheetKt {
 	public static final fun ConfirmSheet (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
 	public static final fun ConfirmSheetContent (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
