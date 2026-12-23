@@ -3,8 +3,12 @@ package io.github.tutushubham.device
 import android.app.Application
 import android.content.Intent
 import android.os.BatteryManager
+import android.os.Looper
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -84,6 +88,33 @@ class DeviceTest {
         val status = runBlocking { BatteryReader(app).battery().first() }
         assertEquals(80, status.levelPercent?.value)
     }
+
+    @Test
+    fun aPlugChangeAloneIsSentAgain() =
+        runBlocking {
+            fun plugged(source: Int) = battery(null).putExtra(BatteryManager.EXTRA_PLUGGED, source)
+
+            @Suppress("DEPRECATION")
+            app.sendStickyBroadcast(plugged(BatteryManager.BATTERY_PLUGGED_AC))
+            var sent = 0
+            val job = launch(start = CoroutineStart.UNDISPATCHED) { BatteryReader(app).battery().collect { sent++ } }
+
+            suspend fun settle() {
+                shadowOf(Looper.getMainLooper()).idle()
+                repeat(10) { yield() }
+            }
+            settle()
+            assertEquals(1, sent)
+
+            app.sendBroadcast(plugged(BatteryManager.BATTERY_PLUGGED_AC))
+            settle()
+            assertEquals(1, sent)
+
+            app.sendBroadcast(plugged(BatteryManager.BATTERY_PLUGGED_USB))
+            settle()
+            assertEquals(2, sent)
+            job.cancel()
+        }
 
     @Test
     fun anUnavailableScreenReturnsFalseInsteadOfCrashing() {
