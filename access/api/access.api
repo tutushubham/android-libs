@@ -1,0 +1,24 @@
+public final class io/github/tutushubham/access/AccessManager {
+	public fun <init> (Ljava/util/Collection;)V
+	public final fun getProviders ()Ljava/util/List;
+	public final fun getStates ()Lkotlinx/coroutines/flow/Flow;
+	public final fun missing (Ljava/util/Set;)Lkotlinx/coroutines/flow/Flow;
+	public final fun refresh ()V
+	public final fun request-5V059qo (Ljava/lang/String;)Z
+	public final fun state-5V059qo (Ljava/lang/String;)Lio/github/tutushubham/model/AccessState;
+}
+
+public abstract interface class io/github/tutushubham/access/AccessProvider {
+	public abstract fun getId-iP4FIjU ()Ljava/lang/String;
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun refresh ()V
+	public abstract fun request ()Z
+}
+
+public final class io/github/tutushubham/access/SystemAccessKt {
+	public static final fun usageAccess (Landroid/content/Context;Lio/github/tutushubham/device/SystemScreens;)Lio/github/tutushubham/access/AccessProvider;
+	public static synthetic fun usageAccess$default (Landroid/content/Context;Lio/github/tutushubham/device/SystemScreens;ILjava/lang/Object;)Lio/github/tutushubham/access/AccessProvider;
+	public static final fun writeSettingsAccess (Landroid/content/Context;Lio/github/tutushubham/device/SystemScreens;)Lio/github/tutushubham/access/AccessProvider;
+	public static synthetic fun writeSettingsAccess$default (Landroid/content/Context;Lio/github/tutushubham/device/SystemScreens;ILjava/lang/Object;)Lio/github/tutushubham/access/AccessProvider;
+}
+

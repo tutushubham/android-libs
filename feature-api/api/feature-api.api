@@ -1,0 +1,82 @@
+public final class io/github/tutushubham/feature/DistributionClass : java/lang/Enum {
+	public static final field PC Lio/github/tutushubham/feature/DistributionClass;
+	public static final field PP Lio/github/tutushubham/feature/DistributionClass;
+	public static final field PS Lio/github/tutushubham/feature/DistributionClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/feature/DistributionClass;
+	public static fun values ()[Lio/github/tutushubham/feature/DistributionClass;
+}
+
+public abstract interface class io/github/tutushubham/feature/Entitlements {
+	public static final field Companion Lio/github/tutushubham/feature/Entitlements$Companion;
+	public abstract fun isEnabled-CNn3Pxs (Ljava/lang/String;)Z
+}
+
+public final class io/github/tutushubham/feature/Entitlements$Companion {
+	public final fun getAllEnabled ()Lio/github/tutushubham/feature/Entitlements;
+}
+
+public abstract interface class io/github/tutushubham/feature/FeatureEntry {
+	public abstract fun HomeCard (Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V
+	public abstract fun destinations (Landroidx/navigation3/runtime/EntryProviderScope;Lio/github/tutushubham/feature/FeatureNavigator;)V
+	public abstract fun getDistributionClass ()Lio/github/tutushubham/feature/DistributionClass;
+	public fun getHelp ()Ljava/util/List;
+	public abstract fun getIcon ()I
+	public abstract fun getId-2JwCwJ4 ()Ljava/lang/String;
+	public fun getOrder ()I
+	public fun getPremiumCapable ()Z
+	public fun getRequiredAccess ()Ljava/util/Set;
+	public abstract fun getRoute ()Landroidx/navigation3/runtime/NavKey;
+	public abstract fun getTier ()Lio/github/tutushubham/feature/Tier;
+	public abstract fun getTitle ()I
+}
+
+public final class io/github/tutushubham/feature/FeatureEntry$DefaultImpls {
+	public static fun getHelp (Lio/github/tutushubham/feature/FeatureEntry;)Ljava/util/List;
+	public static fun getOrder (Lio/github/tutushubham/feature/FeatureEntry;)I
+	public static fun getPremiumCapable (Lio/github/tutushubham/feature/FeatureEntry;)Z
+	public static fun getRequiredAccess (Lio/github/tutushubham/feature/FeatureEntry;)Ljava/util/Set;
+}
+
+public abstract interface class io/github/tutushubham/feature/FeatureNavigator {
+	public abstract fun back ()V
+	public abstract fun push (Landroidx/navigation3/runtime/NavKey;)V
+}
+
+public final class io/github/tutushubham/feature/FeatureNavigatorKt {
+	public static final fun FeatureNavigator (Ljava/util/List;)Lio/github/tutushubham/feature/FeatureNavigator;
+}
+
+public final class io/github/tutushubham/feature/FeatureRegistry {
+	public static final field $stable I
+	public fun <init> (Ljava/util/Collection;)V
+	public final fun destinations (Landroidx/navigation3/runtime/EntryProviderScope;Lio/github/tutushubham/feature/FeatureNavigator;)V
+	public final fun get-CNn3Pxs (Ljava/lang/String;)Lio/github/tutushubham/feature/FeatureEntry;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getHelp ()Ljava/util/List;
+	public final fun getRequiredAccess ()Ljava/util/Set;
+}
+
+public final class io/github/tutushubham/feature/HelpEntry {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lio/github/tutushubham/feature/HelpEntry;
+	public static synthetic fun copy$default (Lio/github/tutushubham/feature/HelpEntry;IIILjava/lang/Object;)Lio/github/tutushubham/feature/HelpEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnswer ()I
+	public final fun getQuestion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/feature/Tier : java/lang/Enum {
+	public static final field L0 Lio/github/tutushubham/feature/Tier;
+	public static final field L1 Lio/github/tutushubham/feature/Tier;
+	public static final field L2 Lio/github/tutushubham/feature/Tier;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/feature/Tier;
+	public static fun values ()[Lio/github/tutushubham/feature/Tier;
+}
+
