@@ -1,24 +1,54 @@
+// An app that uses every published module, built minified, so a missing dependency, a manifest merge problem or a
+// class R8 cannot find fails here. Versions come from ../gradle, so this cannot fall behind the libraries.
+import com.android.build.api.dsl.ApplicationExtension
+import java.util.Properties
+
 // AGP's built-in Kotlin is older than the libraries' and cannot read them, so a consumer raises it like this.
-// Same version as `kotlin` in ../gradle/libs.versions.toml.
 buildscript {
-    dependencies { classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21") }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath(libs.android.gradle.plugin)
+        classpath(libs.kotlin.gradle.plugin)
+    }
 }
 
-plugins {
-    // Same version as `agp` in ../gradle/libs.versions.toml.
-    id("com.android.library") version "9.5.3"
-}
+apply(plugin = "com.android.application")
 
-android {
-    namespace = "consumer"
+extensions.configure<ApplicationExtension> {
+    namespace = "consumer.app"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
-    defaultConfig { minSdk = 31 }
+    defaultConfig {
+        applicationId = "consumer.app"
+        minSdk = 31
+    }
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
 }
 
+val libraries = rootDir.parentFile
+val libsVersion =
+    providers.gradleProperty("libsVersion").orNull
+        ?: Properties().apply { libraries.resolve("gradle.properties").reader().use(::load) }.getProperty("libsVersion")
+val published =
+    libraries.listFiles().orEmpty().filter {
+        val script = it.resolve("build.gradle.kts")
+        script.isFile && "id(\"factory.publish\")" in script.readText()
+    }.map { it.name }
+check(published.isNotEmpty()) { "no published module found in $libraries" }
+
 dependencies {
-    listOf("model", "designsystem", "prefs", "device", "scan", "haptics", "feature-api", "disclosure", "safety", "media", "widgetkit", "settings", "testing").forEach {
-        implementation("io.github.tutushubham:$it:0.1.0-SNAPSHOT")
+    published.forEach {
+        val configuration = if (it == "testing") "testImplementation" else "implementation"
+        add(configuration, "io.github.tutushubham:$it:$libsVersion")
     }
+    add("testImplementation", libs.junit)
 }

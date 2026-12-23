@@ -1,6 +1,6 @@
 # android-libs
 
-Reusable Android libraries built by the AI factory. Each module is a separate Gradle project with its own version, tests and README, published as `io.github.tutushubham:<module>`. First consumer: [phone-optimizer](https://github.com/tutushubham/phone-optimizer).
+Reusable Android libraries built by the AI factory. Each module is a separate Gradle project with its own tests and README, all at one version, published as `io.github.tutushubham:<module>`. First consumer: [phone-optimizer](https://github.com/tutushubham/phone-optimizer).
 
 Status: early. Nothing is published or released yet. Board: https://github.com/users/tutushubham/projects/2
 
@@ -36,14 +36,16 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 Layout, dependency rules, versioning and publishing are decided in phone-optimizer's `docs/architecture.md` (sections 2 and 3) and `docs/testing-strategy.md`.
 
 ## Releasing and using
-Releasing needs the owner's approval. Set the module's `version`, merge, then push the tag `<module>/vX.Y.Z` from `main`: the release workflow checks the module and publishes it to GitHub Packages. Release dependencies first; a release that depends on a SNAPSHOT is refused. `DRY_RUN=1 scripts/release.sh <tag>` runs the checks locally.
+Every module has one version, `libsVersion` in `gradle.properties`, so a module never points at a sibling that was not published with it. Releasing needs the owner's approval: set the version without `-SNAPSHOT`, merge, then push the tag `v<version>` from `main`. The release workflow checks everything with no write token, then publishes all modules to GitHub Packages. Then set the next `-SNAPSHOT` version. A published version cannot be replaced: if a publish fails part way, release the next patch version. `bash scripts/release.sh v<version>` runs the checks locally and publishes nothing.
+
+The owner's approval is a procedure, not a control: a tag push runs the workflow of the tagged commit, and this plan has no branch or tag rules to stop that. There is no changelog or compatibility table; the versions a release was built with are `gradle/libs.versions.toml` at its tag, and the history is the log.
 
 A consumer needs:
 - Kotlin at the version in `gradle/libs.versions.toml` on its build classpath (see `consumer-check/build.gradle.kts`); AGP's built-in Kotlin is too old.
 - For published artifacts, the repository `https://maven.pkg.github.com/tutushubham/android-libs` with a token that has `read:packages` (`gpr.user`, `gpr.key` in the user-level `gradle.properties`, never in a repo). A consumer's CI also needs access granted in the package settings.
 - Before anything is published, `includeBuild` of a local clone.
 
-`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. `model` and `scan` have a public API dump in `<module>/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
+`consumer-check/` builds such a consumer in CI as a minified app, from Maven Local (also under a rehearsed release version) and from source. `model` and `scan` have a public API dump in `<module>/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
 
 ## Build and test
 ```

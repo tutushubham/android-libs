@@ -1,5 +1,6 @@
 // Maven publication to GitHub Packages as io.github.tutushubham:<module>:<version>.
-// Each module sets its own `version`. Credentials come from CI or user-level Gradle properties.
+// Every module has the one version `libsVersion` (gradle.properties), so a module never points at a sibling
+// that was not published with it. Credentials come from CI or user-level Gradle properties.
 import com.android.build.api.dsl.LibraryExtension
 
 plugins {
@@ -7,6 +8,7 @@ plugins {
 }
 
 group = "io.github.tutushubham"
+version = providers.gradleProperty("libsVersion").get()
 
 publishing {
     repositories {

@@ -4,8 +4,6 @@ plugins {
     id("factory.publish")
 }
 
-version = "0.1.0-SNAPSHOT"
-
 android {
     namespace = "io.github.tutushubham.feature"
 }
