@@ -44,10 +44,10 @@ fun AccessScreen(providersFor: (Context) -> List<AccessProvider> = { listOf(writ
     ) {
         manager.providers.forEach { provider ->
             val state by provider.state.collectAsState()
-            Text("${provider.id.name}: ${state.name}")
-            OutlinedButton(onClick = { notOpened = if (provider.request()) null else provider.id }) { Text("Open ${provider.id.name}") }
+            Text("${provider.id.value}: ${state.name}")
+            OutlinedButton(onClick = { notOpened = if (provider.request()) null else provider.id }) { Text("Open ${provider.id.value}") }
             if (notOpened == provider.id) {
-                Text("${provider.id.name} is not available on this phone.", Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                Text("${provider.id.value} is not available on this phone.", Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
         }
     }

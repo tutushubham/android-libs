@@ -6,6 +6,7 @@ import io.github.tutushubham.designsystem.AdaptiveInfo
 import io.github.tutushubham.designsystem.Fold
 import io.github.tutushubham.designsystem.FoldOrientation
 import io.github.tutushubham.designsystem.Posture
+import kotlin.math.roundToInt
 
 /** A half-open vertical hinge in the middle of a window of [width] by [height] pixels, [hinge] pixels wide. */
 public fun bookFold(
@@ -35,18 +36,24 @@ public fun tabletopFold(
         occluding = occluding,
     )
 
-/** One cell of the size x posture matrix. Fold bounds assume one pixel per dp, as in JVM layout tests. */
+/**
+ * One cell of the size x posture matrix. [fold] bounds are in pixels at [density] pixels per dp; the default
+ * of 1 is what JVM layout tests use.
+ */
 public data class AdaptiveCase(
     public val size: ScreenSize,
     public val posture: Posture,
+    public val density: Float = 1f,
 ) {
     public val fold: Fold?
         get() =
             when (posture) {
                 Posture.Flat -> null
-                Posture.Book -> bookFold(size.widthDp, size.heightDp)
-                Posture.Tabletop -> tabletopFold(size.widthDp, size.heightDp)
+                Posture.Book -> bookFold(px(size.widthDp), px(size.heightDp))
+                Posture.Tabletop -> tabletopFold(px(size.widthDp), px(size.heightDp))
             }
+
+    private fun px(dp: Int): Int = (dp * density).roundToInt()
 
     public val info: AdaptiveInfo get() = AdaptiveInfo.of(size.widthDp.dp, size.heightDp.dp, fold)
 }

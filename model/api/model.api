@@ -1,12 +1,27 @@
-public final class io/github/tutushubham/model/AccessId : java/lang/Enum {
-	public static final field AllFiles Lio/github/tutushubham/model/AccessId;
-	public static final field Elevated Lio/github/tutushubham/model/AccessId;
-	public static final field Media Lio/github/tutushubham/model/AccessId;
-	public static final field UsageAccess Lio/github/tutushubham/model/AccessId;
-	public static final field WriteSettings Lio/github/tutushubham/model/AccessId;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/model/AccessId;
-	public static fun values ()[Lio/github/tutushubham/model/AccessId;
+public final class io/github/tutushubham/model/AccessId : java/lang/Comparable {
+	public static final field Companion Lio/github/tutushubham/model/AccessId$Companion;
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lio/github/tutushubham/model/AccessId;
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo-5V059qo (Ljava/lang/String;)I
+	public static fun compareTo-5V059qo (Ljava/lang/String;Ljava/lang/String;)I
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/model/AccessId$Companion {
+	public final fun getAllFiles-iP4FIjU ()Ljava/lang/String;
+	public final fun getElevated-iP4FIjU ()Ljava/lang/String;
+	public final fun getMedia-iP4FIjU ()Ljava/lang/String;
+	public final fun getUsageAccess-iP4FIjU ()Ljava/lang/String;
+	public final fun getWriteSettings-iP4FIjU ()Ljava/lang/String;
 }
 
 public final class io/github/tutushubham/model/AccessState : java/lang/Enum {

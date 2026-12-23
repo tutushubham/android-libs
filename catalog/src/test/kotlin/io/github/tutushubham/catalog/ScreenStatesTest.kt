@@ -24,7 +24,7 @@ class ScreenStatesTest {
     fun aRequestThatOpensNothingSaysSo() {
         val provider =
             object : AccessProvider {
-                override val id = AccessId.entries.first()
+                override val id = AccessId.WriteSettings
                 override val state = MutableStateFlow(AccessState.Unavailable)
 
                 override fun refresh() = Unit
@@ -32,8 +32,8 @@ class ScreenStatesTest {
                 override fun request() = false
             }
         compose.setContent { AccessScreen { listOf(provider) } }
-        compose.onNodeWithText("Open ${provider.id.name}").performClick()
-        compose.onNodeWithText("${provider.id.name} is not available on this phone.").assertIsDisplayed()
+        compose.onNodeWithText("Open ${provider.id.value}").performClick()
+        compose.onNodeWithText("${provider.id.value} is not available on this phone.").assertIsDisplayed()
     }
 
     @Test

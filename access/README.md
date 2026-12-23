@@ -13,4 +13,6 @@ Asking for special access, and knowing whether the app has it. Declares no permi
 
 Call `refresh()` when a screen resumes: the user grants these in system settings and nothing announces it. Pass an Activity as `context` to keep the settings page in the app's task; then create the providers in that Activity and keep them no longer than it lives (not in a ViewModel or singleton).
 
-For tests use `FakeAccessProvider` and `verifyAccessProviderContract` from `testing`.
+`request()` returning true means the request was started; read the grant from `state` after `refresh()`.
+
+For tests use `FakeAccessProvider` and `verifyAccessProviderContract`: this module's test fixtures, also handed on by `testing`.
