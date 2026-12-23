@@ -20,6 +20,16 @@ public data class MediaItem(
 )
 
 /**
+ * A [MediaItem] with its file name and the folder that holds it, relative to its volume (`Download/`).
+ * Either is null when the phone gives none.
+ */
+public data class MediaFile(
+    public val item: MediaItem,
+    public val name: String?,
+    public val folder: String?,
+)
+
+/**
  * A MediaStore bucket (a folder). [name] is null when the phone gives the folder none: the app supplies the text.
  * [cover] is the newest item.
  */
