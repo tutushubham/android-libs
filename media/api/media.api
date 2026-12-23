@@ -1,0 +1,143 @@
+public final class io/github/tutushubham/media/Album {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IJLio/github/tutushubham/media/MediaItem;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun component5 ()Lio/github/tutushubham/media/MediaItem;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IJLio/github/tutushubham/media/MediaItem;)Lio/github/tutushubham/media/Album;
+	public static synthetic fun copy$default (Lio/github/tutushubham/media/Album;Ljava/lang/String;Ljava/lang/String;IJLio/github/tutushubham/media/MediaItem;ILjava/lang/Object;)Lio/github/tutushubham/media/Album;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()J
+	public final fun getCount ()I
+	public final fun getCover ()Lio/github/tutushubham/media/MediaItem;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/media/ChunkOutcome {
+	public fun <init> (Lio/github/tutushubham/media/ChunkStatus;Ljava/util/List;Ljava/util/List;JLjava/util/List;)V
+	public synthetic fun <init> (Lio/github/tutushubham/media/ChunkStatus;Ljava/util/List;Ljava/util/List;JLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/tutushubham/media/ChunkStatus;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lio/github/tutushubham/media/ChunkStatus;Ljava/util/List;Ljava/util/List;JLjava/util/List;)Lio/github/tutushubham/media/ChunkOutcome;
+	public static synthetic fun copy$default (Lio/github/tutushubham/media/ChunkOutcome;Lio/github/tutushubham/media/ChunkStatus;Ljava/util/List;Ljava/util/List;JLjava/util/List;ILjava/lang/Object;)Lio/github/tutushubham/media/ChunkOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNotRemoved ()Ljava/util/List;
+	public final fun getRemoved ()Ljava/util/List;
+	public final fun getRemovedBytes ()J
+	public final fun getStatus ()Lio/github/tutushubham/media/ChunkStatus;
+	public final fun getUnknown ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/media/ChunkStatus : java/lang/Enum {
+	public static final field Cancelled Lio/github/tutushubham/media/ChunkStatus;
+	public static final field Failed Lio/github/tutushubham/media/ChunkStatus;
+	public static final field Removed Lio/github/tutushubham/media/ChunkStatus;
+	public static final field Unverified Lio/github/tutushubham/media/ChunkStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/media/ChunkStatus;
+	public static fun values ()[Lio/github/tutushubham/media/ChunkStatus;
+}
+
+public final class io/github/tutushubham/media/MediaAccess : java/lang/Enum {
+	public static final field Full Lio/github/tutushubham/media/MediaAccess;
+	public static final field ImagesOnly Lio/github/tutushubham/media/MediaAccess;
+	public static final field None Lio/github/tutushubham/media/MediaAccess;
+	public static final field Selected Lio/github/tutushubham/media/MediaAccess;
+	public static final field VideosOnly Lio/github/tutushubham/media/MediaAccess;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/media/MediaAccess;
+	public static fun values ()[Lio/github/tutushubham/media/MediaAccess;
+}
+
+public final class io/github/tutushubham/media/MediaItem {
+	public fun <init> (JLandroid/net/Uri;Lio/github/tutushubham/media/MediaType;JLjava/time/Instant;Ljava/time/Duration;)V
+	public final fun component1 ()J
+	public final fun component2 ()Landroid/net/Uri;
+	public final fun component3 ()Lio/github/tutushubham/media/MediaType;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/time/Instant;
+	public final fun component6 ()Ljava/time/Duration;
+	public final fun copy (JLandroid/net/Uri;Lio/github/tutushubham/media/MediaType;JLjava/time/Instant;Ljava/time/Duration;)Lio/github/tutushubham/media/MediaItem;
+	public static synthetic fun copy$default (Lio/github/tutushubham/media/MediaItem;JLandroid/net/Uri;Lio/github/tutushubham/media/MediaType;JLjava/time/Instant;Ljava/time/Duration;ILjava/lang/Object;)Lio/github/tutushubham/media/MediaItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()J
+	public final fun getDate ()Ljava/time/Instant;
+	public final fun getDuration ()Ljava/time/Duration;
+	public final fun getId ()J
+	public final fun getType ()Lio/github/tutushubham/media/MediaType;
+	public final fun getUri ()Landroid/net/Uri;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/tutushubham/media/MediaRemover {
+	public abstract fun remove (Lio/github/tutushubham/safety/Safety;Lio/github/tutushubham/safety/Confirmation;Lio/github/tutushubham/media/RemovalKind;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/tutushubham/media/MediaRemoverKt {
+	public static final fun MediaRemover (Landroid/content/Context;)Lio/github/tutushubham/media/MediaRemover;
+}
+
+public abstract interface class io/github/tutushubham/media/MediaSource {
+	public abstract fun access ()Lio/github/tutushubham/media/MediaAccess;
+	public abstract fun albums ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun items (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun version (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/tutushubham/media/MediaSourceKt {
+	public static final fun MediaSource (Landroid/content/Context;)Lio/github/tutushubham/media/MediaSource;
+}
+
+public final class io/github/tutushubham/media/MediaType : java/lang/Enum {
+	public static final field Image Lio/github/tutushubham/media/MediaType;
+	public static final field Video Lio/github/tutushubham/media/MediaType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/media/MediaType;
+	public static fun values ()[Lio/github/tutushubham/media/MediaType;
+}
+
+public final class io/github/tutushubham/media/RemovalKind : java/lang/Enum {
+	public static final field Delete Lio/github/tutushubham/media/RemovalKind;
+	public static final field Trash Lio/github/tutushubham/media/RemovalKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/media/RemovalKind;
+	public static fun values ()[Lio/github/tutushubham/media/RemovalKind;
+}
+
+public final class io/github/tutushubham/media/RemovalKt {
+	public static final field MAX_ITEMS_PER_REQUEST I
+}
+
+public final class io/github/tutushubham/media/RemovalOutcome {
+	public fun <init> (Lio/github/tutushubham/media/RemovalKind;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/tutushubham/media/RemovalKind;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/tutushubham/media/RemovalKind;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Lio/github/tutushubham/media/RemovalKind;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lio/github/tutushubham/media/RemovalOutcome;
+	public static synthetic fun copy$default (Lio/github/tutushubham/media/RemovalOutcome;Lio/github/tutushubham/media/RemovalKind;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/tutushubham/media/RemovalOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getKind ()Lio/github/tutushubham/media/RemovalKind;
+	public final fun getMissing ()Ljava/util/List;
+	public final fun getRejected ()Ljava/util/List;
+	public final fun getRemoved ()Ljava/util/List;
+	public final fun getRemovedBytes ()J
+	public final fun getRequested ()I
+	public final fun getUnknown ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun toActionResult (Ljava/time/Instant;)Lio/github/tutushubham/model/ActionResult;
+	public fun toString ()Ljava/lang/String;
+}
+

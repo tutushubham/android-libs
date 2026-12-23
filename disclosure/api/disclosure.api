@@ -1,0 +1,72 @@
+public abstract interface class io/github/tutushubham/disclosure/DisclosureRequester {
+	public abstract fun launch ()V
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureRequesterKt {
+	public static final fun rememberDisclosureRequester (Lio/github/tutushubham/disclosure/DisclosureTarget;Lio/github/tutushubham/disclosure/DisclosureText;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Lio/github/tutushubham/disclosure/DisclosureRequester;
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureResult : java/lang/Enum {
+	public static final field Declined Lio/github/tutushubham/disclosure/DisclosureResult;
+	public static final field Denied Lio/github/tutushubham/disclosure/DisclosureResult;
+	public static final field Granted Lio/github/tutushubham/disclosure/DisclosureResult;
+	public static final field PermanentlyDenied Lio/github/tutushubham/disclosure/DisclosureResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/disclosure/DisclosureResult;
+	public static fun values ()[Lio/github/tutushubham/disclosure/DisclosureResult;
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureSheetKt {
+	public static final fun DisclosureSheet (Lio/github/tutushubham/disclosure/DisclosureText;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun DisclosureSheetContent (Lio/github/tutushubham/disclosure/DisclosureText;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class io/github/tutushubham/disclosure/DisclosureTarget {
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureTarget$Runtime : io/github/tutushubham/disclosure/DisclosureTarget {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/github/tutushubham/disclosure/DisclosureTarget$Runtime;
+	public static synthetic fun copy$default (Lio/github/tutushubham/disclosure/DisclosureTarget$Runtime;Ljava/util/List;ILjava/lang/Object;)Lio/github/tutushubham/disclosure/DisclosureTarget$Runtime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPermissions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureTarget$Special : io/github/tutushubham/disclosure/DisclosureTarget {
+	public static final field $stable I
+	public fun <init> (Lio/github/tutushubham/access/AccessProvider;)V
+	public final fun component1 ()Lio/github/tutushubham/access/AccessProvider;
+	public final fun copy (Lio/github/tutushubham/access/AccessProvider;)Lio/github/tutushubham/disclosure/DisclosureTarget$Special;
+	public static synthetic fun copy$default (Lio/github/tutushubham/disclosure/DisclosureTarget$Special;Lio/github/tutushubham/access/AccessProvider;ILjava/lang/Object;)Lio/github/tutushubham/disclosure/DisclosureTarget$Special;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProvider ()Lio/github/tutushubham/access/AccessProvider;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/disclosure/DisclosureText {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/tutushubham/disclosure/DisclosureText;
+	public static synthetic fun copy$default (Lio/github/tutushubham/disclosure/DisclosureText;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/tutushubham/disclosure/DisclosureText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcceptLabel ()Ljava/lang/String;
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getDeclineLabel ()Ljava/lang/String;
+	public final fun getSettingsLabel ()Ljava/lang/String;
+	public final fun getSettingsNote ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

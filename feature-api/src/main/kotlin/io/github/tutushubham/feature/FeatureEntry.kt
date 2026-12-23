@@ -29,13 +29,6 @@ public data class HelpEntry(
     @param:StringRes public val answer: Int,
 )
 
-/** A button the feature offers to a home-screen widget. */
-public data class WidgetAction(
-    public val id: String,
-    @param:StringRes public val label: Int,
-    @param:DrawableRes public val icon: Int,
-)
-
 /**
  * Everything the app shell needs to know about one feature. A feature module implements it and the app
  * collects the entries, so the shell never names a feature and a build without a module simply lacks it.
@@ -68,8 +61,6 @@ public interface FeatureEntry {
     public val premiumCapable: Boolean get() = false
 
     public val help: List<HelpEntry> get() = emptyList()
-
-    public val widgetAction: WidgetAction? get() = null
 
     /** Registers the feature's destinations, [route] among them; they move with [navigator]. */
     public fun EntryProviderScope<NavKey>.destinations(navigator: FeatureNavigator)
