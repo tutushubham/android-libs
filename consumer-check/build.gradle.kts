@@ -29,7 +29,7 @@ extensions.configure<ApplicationExtension> {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "keep-libraries.pro")
         }
     }
 }

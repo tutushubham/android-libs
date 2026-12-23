@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   # A commit on main is always checked to the end.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 

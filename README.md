@@ -8,7 +8,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 - **14 modules in layers:** each with its own version, README and tests; `model` and `scan` also keep a public API dump.
 - **Convention plugins** in `build-logic` (`factory.android-library`, `factory.compose`, `factory.publish` and more) keep each module's build file to a few lines, with Kotlin explicit API mode on.
 - **Build guards:** `check` fails on Play-problematic permissions, layer violations, banned SDKs or booster wording.
-- **Releases:** tag-based (`<module>/vX.Y.Z`) to GitHub Packages, with a consumer project built in CI.
+- **Releases:** tag-based (`vX.Y.Z`, every module at one version) to GitHub Packages, with a consumer project built in CI.
 - **Tests:** Compose UI tests on the JVM with Robolectric, screenshot tests, and Glance widget tests. A catalog app shows every library.
 
 **Stack:** Kotlin 2.4, AGP 9.5, Jetpack Compose and Material 3, Navigation 3, Glance, DataStore, Coroutines, ktlint, minSdk 31. Built by the [AI Android studio](https://github.com/tutushubham/ai-factory).
