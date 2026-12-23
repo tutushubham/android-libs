@@ -1,0 +1,113 @@
+public final class io/github/tutushubham/testing/AdaptiveCase {
+	public static final field $stable I
+	public fun <init> (Lio/github/tutushubham/testing/ScreenSize;Lio/github/tutushubham/designsystem/Posture;F)V
+	public synthetic fun <init> (Lio/github/tutushubham/testing/ScreenSize;Lio/github/tutushubham/designsystem/Posture;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/tutushubham/testing/ScreenSize;
+	public final fun component2 ()Lio/github/tutushubham/designsystem/Posture;
+	public final fun component3 ()F
+	public final fun copy (Lio/github/tutushubham/testing/ScreenSize;Lio/github/tutushubham/designsystem/Posture;F)Lio/github/tutushubham/testing/AdaptiveCase;
+	public static synthetic fun copy$default (Lio/github/tutushubham/testing/AdaptiveCase;Lio/github/tutushubham/testing/ScreenSize;Lio/github/tutushubham/designsystem/Posture;FILjava/lang/Object;)Lio/github/tutushubham/testing/AdaptiveCase;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDensity ()F
+	public final fun getFold ()Lio/github/tutushubham/designsystem/Fold;
+	public final fun getInfo ()Lio/github/tutushubham/designsystem/AdaptiveInfo;
+	public final fun getPosture ()Lio/github/tutushubham/designsystem/Posture;
+	public final fun getSize ()Lio/github/tutushubham/testing/ScreenSize;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/testing/AdaptiveMatrixKt {
+	public static final fun bookFold (IIIZ)Lio/github/tutushubham/designsystem/Fold;
+	public static synthetic fun bookFold$default (IIIZILjava/lang/Object;)Lio/github/tutushubham/designsystem/Fold;
+	public static final fun getAdaptiveMatrix ()Ljava/util/List;
+	public static final fun tabletopFold (IIIZ)Lio/github/tutushubham/designsystem/Fold;
+	public static synthetic fun tabletopFold$default (IIIZILjava/lang/Object;)Lio/github/tutushubham/designsystem/Fold;
+}
+
+public final class io/github/tutushubham/testing/FakeBatteryReader : io/github/tutushubham/device/BatteryReader {
+	public static final field $stable I
+	public fun <init> (Lio/github/tutushubham/device/BatteryStatus;)V
+	public fun battery ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getStatus ()Lkotlinx/coroutines/flow/MutableStateFlow;
+}
+
+public final class io/github/tutushubham/testing/FakeMediaRemover : io/github/tutushubham/media/MediaRemover {
+	public static final field $stable I
+	public fun <init> (Landroid/content/Context;Lio/github/tutushubham/testing/FakeMediaSource;)V
+	public final fun getFailing ()Ljava/util/Set;
+	public final fun getUnverified ()Ljava/util/Set;
+	public fun remove (Lio/github/tutushubham/safety/Safety;Lio/github/tutushubham/safety/Confirmation;Lio/github/tutushubham/media/RemovalKind;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setFailing (Ljava/util/Set;)V
+	public final fun setUnverified (Ljava/util/Set;)V
+}
+
+public final class io/github/tutushubham/testing/FakeMediaSource : io/github/tutushubham/media/MediaSource {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Lio/github/tutushubham/media/MediaAccess;)V
+	public synthetic fun <init> (Ljava/util/Map;Lio/github/tutushubham/media/MediaAccess;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun access ()Lio/github/tutushubham/media/MediaAccess;
+	public fun albums ()Lkotlinx/coroutines/flow/Flow;
+	public final fun getCurrentAccess ()Lio/github/tutushubham/media/MediaAccess;
+	public final fun getCurrentVersion ()Ljava/lang/String;
+	public final fun getLibrary ()Lkotlinx/coroutines/flow/MutableStateFlow;
+	public fun items (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public final fun remove (Ljava/util/Collection;)V
+	public final fun setCurrentAccess (Lio/github/tutushubham/media/MediaAccess;)V
+	public final fun setCurrentVersion (Ljava/lang/String;)V
+	public fun version (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/tutushubham/testing/FixturesKt {
+	public static final fun getTestInstant ()Ljava/time/Instant;
+	public static final fun testMeasurement (Ljava/lang/Object;Lio/github/tutushubham/model/Source;)Lio/github/tutushubham/model/Measurement;
+	public static synthetic fun testMeasurement$default (Ljava/lang/Object;Lio/github/tutushubham/model/Source;ILjava/lang/Object;)Lio/github/tutushubham/model/Measurement;
+}
+
+public final class io/github/tutushubham/testing/InMemorySettingsRepository : io/github/tutushubham/prefs/SettingsRepository {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lio/github/tutushubham/prefs/Settings;)V
+	public synthetic fun <init> (Lio/github/tutushubham/prefs/Settings;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getSettings ()Lkotlinx/coroutines/flow/Flow;
+	public fun setAdsConsentShown (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setHaptics (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setOnboardingDone (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setSound (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setThemeMode (Lio/github/tutushubham/prefs/ThemeMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/tutushubham/testing/MediaFakesKt {
+	public static final fun testMediaItem (JLio/github/tutushubham/media/MediaType;J)Lio/github/tutushubham/media/MediaItem;
+	public static synthetic fun testMediaItem$default (JLio/github/tutushubham/media/MediaType;JILjava/lang/Object;)Lio/github/tutushubham/media/MediaItem;
+}
+
+public abstract interface annotation class io/github/tutushubham/testing/PreviewAdaptive : java/lang/annotation/Annotation {
+}
+
+public final class io/github/tutushubham/testing/RecordingHaptics : io/github/tutushubham/haptics/Haptics {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getEvents ()Ljava/util/List;
+	public fun perform (Lio/github/tutushubham/haptics/HapticEvent;)V
+}
+
+public final class io/github/tutushubham/testing/ScreenSize {
+	public static final field $stable I
+	public fun <init> (II)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Lio/github/tutushubham/testing/ScreenSize;
+	public static synthetic fun copy$default (Lio/github/tutushubham/testing/ScreenSize;IIILjava/lang/Object;)Lio/github/tutushubham/testing/ScreenSize;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeightDp ()I
+	public final fun getWidthDp ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/testing/ScreenSizesKt {
+	public static final fun getScreenSizeMatrix ()Ljava/util/List;
+}
+

@@ -1,0 +1,57 @@
+public abstract class io/github/tutushubham/widgetkit/RefreshingWidgetReceiver : androidx/glance/appwidget/GlanceAppWidgetReceiver {
+	public static final field $stable I
+	public fun <init> ()V
+	protected fun getRefreshMinutes ()J
+	public fun onDisabled (Landroid/content/Context;)V
+	public fun onUpdate (Landroid/content/Context;Landroid/appwidget/AppWidgetManager;[I)V
+}
+
+public final class io/github/tutushubham/widgetkit/StatusWidgetContentKt {
+	public static final fun StatusWidgetContent (Ljava/lang/String;Ljava/util/List;Landroidx/glance/GlanceModifier;Ljava/util/List;Lio/github/tutushubham/widgetkit/WidgetAction;Landroidx/compose/runtime/Composer;II)V
+	public static final fun widgetLayout-EaSLcWc (J)Lio/github/tutushubham/widgetkit/WidgetLayout;
+}
+
+public abstract interface class io/github/tutushubham/widgetkit/WidgetAction {
+	public abstract fun getIcon ()I
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getLabel ()I
+	public abstract fun getOrder ()I
+	public abstract fun getSpokenLabel ()I
+	public fun isAvailable (Landroid/content/Context;)Z
+	public abstract fun onClick (Landroid/content/Context;)Landroidx/glance/action/Action;
+}
+
+public final class io/github/tutushubham/widgetkit/WidgetAction$DefaultImpls {
+	public static fun isAvailable (Lio/github/tutushubham/widgetkit/WidgetAction;Landroid/content/Context;)Z
+}
+
+public final class io/github/tutushubham/widgetkit/WidgetActionKt {
+	public static final fun deepLinkAction (Landroid/content/Context;Landroid/net/Uri;)Landroidx/glance/action/Action;
+	public static final fun deepLinkIntent (Landroid/content/Context;Landroid/net/Uri;)Landroid/content/Intent;
+	public static final fun widgetActions (Landroid/content/Context;Ljava/util/Collection;)Ljava/util/List;
+}
+
+public final class io/github/tutushubham/widgetkit/WidgetLayout : java/lang/Enum {
+	public static final field Compact Lio/github/tutushubham/widgetkit/WidgetLayout;
+	public static final field Full Lio/github/tutushubham/widgetkit/WidgetLayout;
+	public static final field Wide Lio/github/tutushubham/widgetkit/WidgetLayout;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/widgetkit/WidgetLayout;
+	public static fun values ()[Lio/github/tutushubham/widgetkit/WidgetLayout;
+}
+
+public final class io/github/tutushubham/widgetkit/WidgetThemeKt {
+	public static final fun DsWidgetTheme (Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/ColorScheme;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun dsWidgetColors (Landroidx/compose/material3/ColorScheme;Landroidx/compose/material3/ColorScheme;)Landroidx/glance/color/ColorProviders;
+}
+
+public final class io/github/tutushubham/widgetkit/WidgetUpdates {
+	public static final field $stable I
+	public static final field DEFAULT_INTERVAL_MINUTES J
+	public static final field INSTANCE Lio/github/tutushubham/widgetkit/WidgetUpdates;
+	public final fun cancel (Landroid/content/Context;Ljava/lang/Class;)V
+	public final fun requestUpdate (Landroid/content/Context;Ljava/lang/Class;)V
+	public final fun schedule (Landroid/content/Context;Ljava/lang/Class;J)V
+	public static synthetic fun schedule$default (Lio/github/tutushubham/widgetkit/WidgetUpdates;Landroid/content/Context;Ljava/lang/Class;JILjava/lang/Object;)V
+}
+

@@ -1,0 +1,25 @@
+public final class io/github/tutushubham/haptics/FeedbackKt {
+	public static final fun Haptics (Landroid/view/View;Lkotlin/jvm/functions/Function0;)Lio/github/tutushubham/haptics/Haptics;
+	public static final fun Sound (Landroid/view/View;Lkotlin/jvm/functions/Function0;)Lio/github/tutushubham/haptics/Sound;
+}
+
+public final class io/github/tutushubham/haptics/HapticEvent : java/lang/Enum {
+	public static final field Confirm Lio/github/tutushubham/haptics/HapticEvent;
+	public static final field LongPress Lio/github/tutushubham/haptics/HapticEvent;
+	public static final field Reject Lio/github/tutushubham/haptics/HapticEvent;
+	public static final field SegmentTick Lio/github/tutushubham/haptics/HapticEvent;
+	public static final field ToggleOff Lio/github/tutushubham/haptics/HapticEvent;
+	public static final field ToggleOn Lio/github/tutushubham/haptics/HapticEvent;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/haptics/HapticEvent;
+	public static fun values ()[Lio/github/tutushubham/haptics/HapticEvent;
+}
+
+public abstract interface class io/github/tutushubham/haptics/Haptics {
+	public abstract fun perform (Lio/github/tutushubham/haptics/HapticEvent;)V
+}
+
+public abstract interface class io/github/tutushubham/haptics/Sound {
+	public abstract fun completion ()V
+}
+

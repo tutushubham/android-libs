@@ -1,0 +1,126 @@
+public final class io/github/tutushubham/device/BatteryHealth : java/lang/Enum {
+	public static final field Cold Lio/github/tutushubham/device/BatteryHealth;
+	public static final field Dead Lio/github/tutushubham/device/BatteryHealth;
+	public static final field Failure Lio/github/tutushubham/device/BatteryHealth;
+	public static final field Good Lio/github/tutushubham/device/BatteryHealth;
+	public static final field OverVoltage Lio/github/tutushubham/device/BatteryHealth;
+	public static final field Overheat Lio/github/tutushubham/device/BatteryHealth;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/device/BatteryHealth;
+	public static fun values ()[Lio/github/tutushubham/device/BatteryHealth;
+}
+
+public final class io/github/tutushubham/device/BatteryKt {
+	public static final fun BatteryReader (Landroid/content/Context;)Lio/github/tutushubham/device/BatteryReader;
+}
+
+public abstract interface class io/github/tutushubham/device/BatteryReader {
+	public abstract fun battery ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/tutushubham/device/BatteryStatus {
+	public fun <init> (Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/ChargingState;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/BatteryHealth;Ljava/lang/String;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Z)V
+	public final fun component1 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component2 ()Lio/github/tutushubham/device/ChargingState;
+	public final fun component3 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component4 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component5 ()Lio/github/tutushubham/device/BatteryHealth;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component8 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component9 ()Z
+	public final fun copy (Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/ChargingState;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/BatteryHealth;Ljava/lang/String;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Z)Lio/github/tutushubham/device/BatteryStatus;
+	public static synthetic fun copy$default (Lio/github/tutushubham/device/BatteryStatus;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/ChargingState;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/device/BatteryHealth;Ljava/lang/String;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;ZILjava/lang/Object;)Lio/github/tutushubham/device/BatteryStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChargeCounterMicroAmpHours ()Lio/github/tutushubham/model/Measurement;
+	public final fun getCharging ()Lio/github/tutushubham/device/ChargingState;
+	public final fun getCycleCount ()Lio/github/tutushubham/model/Measurement;
+	public final fun getHealth ()Lio/github/tutushubham/device/BatteryHealth;
+	public final fun getLevelPercent ()Lio/github/tutushubham/model/Measurement;
+	public final fun getPowerSaveOn ()Z
+	public final fun getTechnology ()Ljava/lang/String;
+	public final fun getTemperatureCelsius ()Lio/github/tutushubham/model/Measurement;
+	public final fun getVoltageMillivolts ()Lio/github/tutushubham/model/Measurement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/device/ChargingState : java/lang/Enum {
+	public static final field Charging Lio/github/tutushubham/device/ChargingState;
+	public static final field Discharging Lio/github/tutushubham/device/ChargingState;
+	public static final field Full Lio/github/tutushubham/device/ChargingState;
+	public static final field NotCharging Lio/github/tutushubham/device/ChargingState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/device/ChargingState;
+	public static fun values ()[Lio/github/tutushubham/device/ChargingState;
+}
+
+public abstract interface class io/github/tutushubham/device/DisplayInfoReader {
+	public abstract fun read ()Lio/github/tutushubham/device/DisplayStatus;
+}
+
+public final class io/github/tutushubham/device/DisplayKt {
+	public static final fun DisplayInfoReader (Landroid/content/Context;)Lio/github/tutushubham/device/DisplayInfoReader;
+}
+
+public final class io/github/tutushubham/device/DisplayStatus {
+	public fun <init> (IIIF)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()F
+	public final fun copy (IIIF)Lio/github/tutushubham/device/DisplayStatus;
+	public static synthetic fun copy$default (Lio/github/tutushubham/device/DisplayStatus;IIIFILjava/lang/Object;)Lio/github/tutushubham/device/DisplayStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDensityDpi ()I
+	public final fun getHeightPixels ()I
+	public final fun getRefreshRateHz ()F
+	public final fun getWidthPixels ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/device/MemoryKt {
+	public static final fun MemoryReader (Landroid/content/Context;)Lio/github/tutushubham/device/MemoryReader;
+}
+
+public abstract interface class io/github/tutushubham/device/MemoryReader {
+	public abstract fun read ()Lio/github/tutushubham/device/MemoryStatus;
+}
+
+public final class io/github/tutushubham/device/MemoryStatus {
+	public fun <init> (Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Z)V
+	public final fun component1 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component2 ()Lio/github/tutushubham/model/Measurement;
+	public final fun component3 ()Z
+	public final fun copy (Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;Z)Lio/github/tutushubham/device/MemoryStatus;
+	public static synthetic fun copy$default (Lio/github/tutushubham/device/MemoryStatus;Lio/github/tutushubham/model/Measurement;Lio/github/tutushubham/model/Measurement;ZILjava/lang/Object;)Lio/github/tutushubham/device/MemoryStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableBytes ()Lio/github/tutushubham/model/Measurement;
+	public final fun getLow ()Z
+	public final fun getTotalBytes ()Lio/github/tutushubham/model/Measurement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/device/SystemScreen : java/lang/Enum {
+	public static final field AllApps Lio/github/tutushubham/device/SystemScreen;
+	public static final field BatteryOptimization Lio/github/tutushubham/device/SystemScreen;
+	public static final field BatterySaver Lio/github/tutushubham/device/SystemScreen;
+	public static final field Display Lio/github/tutushubham/device/SystemScreen;
+	public static final field UsageAccessForApp Lio/github/tutushubham/device/SystemScreen;
+	public static final field UsageAccessList Lio/github/tutushubham/device/SystemScreen;
+	public static final field WriteSettings Lio/github/tutushubham/device/SystemScreen;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/device/SystemScreen;
+	public static fun values ()[Lio/github/tutushubham/device/SystemScreen;
+}
+
+public abstract interface class io/github/tutushubham/device/SystemScreens {
+	public abstract fun open (Lio/github/tutushubham/device/SystemScreen;)Z
+}
+
+public final class io/github/tutushubham/device/SystemScreensKt {
+	public static final fun SystemScreens (Landroid/content/Context;)Lio/github/tutushubham/device/SystemScreens;
+}
+

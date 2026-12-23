@@ -43,7 +43,7 @@ A consumer needs:
 - For published artifacts, the repository `https://maven.pkg.github.com/tutushubham/android-libs` with a token that has `read:packages` (`gpr.user`, `gpr.key` in the user-level `gradle.properties`, never in a repo). A consumer's CI also needs access granted in the package settings.
 - Before anything is published, `includeBuild` of a local clone.
 
-`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. `model` and `scan` have a public API dump in `<module>/api/`; after an intended API change run `./gradlew updateKotlinAbi`.
+`consumer-check/` builds such a consumer in CI, both from Maven Local and from source. Every library has a public API dump in `<module>/api/`, and `check` fails when the API differs from it; after an intended API change run `./gradlew updateKotlinAbi` and commit the dump.
 
 ## Build and test
 ```

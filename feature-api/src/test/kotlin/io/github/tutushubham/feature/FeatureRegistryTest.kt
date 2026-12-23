@@ -20,7 +20,6 @@ private class Fake(
     name: String,
     override val order: Int = 0,
     override val requiredAccess: Set<AccessId> = emptySet(),
-    override val widgetAction: WidgetAction? = null,
 ) : FeatureEntry {
     override val id = FeatureId(name)
     override val title = 0
@@ -70,10 +69,6 @@ class FeatureRegistryTest {
     @Test
     fun duplicateIdsAreRejected() {
         assertThrows(IllegalArgumentException::class.java) { FeatureRegistry(listOf(Fake("a"), Fake("a"))) }
-        val action = WidgetAction("run", 0, 0)
-        assertThrows(IllegalArgumentException::class.java) {
-            FeatureRegistry(listOf(Fake("a", widgetAction = action), Fake("b", widgetAction = action)))
-        }
     }
 
     @Test
