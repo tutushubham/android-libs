@@ -1,0 +1,341 @@
+public final class io/github/tutushubham/designsystem/AdSlotFrameKt {
+	public static final fun AdSlotFrame (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/AdaptiveInfo {
+	public static final field $stable I
+	public static final field Companion Lio/github/tutushubham/designsystem/AdaptiveInfo$Companion;
+	public fun <init> (Lio/github/tutushubham/designsystem/WidthClass;Lio/github/tutushubham/designsystem/HeightClass;Lio/github/tutushubham/designsystem/Posture;Lio/github/tutushubham/designsystem/Fold;)V
+	public final fun component1 ()Lio/github/tutushubham/designsystem/WidthClass;
+	public final fun component2 ()Lio/github/tutushubham/designsystem/HeightClass;
+	public final fun component3 ()Lio/github/tutushubham/designsystem/Posture;
+	public final fun component4 ()Lio/github/tutushubham/designsystem/Fold;
+	public final fun copy (Lio/github/tutushubham/designsystem/WidthClass;Lio/github/tutushubham/designsystem/HeightClass;Lio/github/tutushubham/designsystem/Posture;Lio/github/tutushubham/designsystem/Fold;)Lio/github/tutushubham/designsystem/AdaptiveInfo;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/AdaptiveInfo;Lio/github/tutushubham/designsystem/WidthClass;Lio/github/tutushubham/designsystem/HeightClass;Lio/github/tutushubham/designsystem/Posture;Lio/github/tutushubham/designsystem/Fold;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/AdaptiveInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFold ()Lio/github/tutushubham/designsystem/Fold;
+	public final fun getHeightClass ()Lio/github/tutushubham/designsystem/HeightClass;
+	public final fun getPosture ()Lio/github/tutushubham/designsystem/Posture;
+	public final fun getWidthClass ()Lio/github/tutushubham/designsystem/WidthClass;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/AdaptiveInfo$Companion {
+	public final fun of-Md-fbLM (FFLio/github/tutushubham/designsystem/Fold;)Lio/github/tutushubham/designsystem/AdaptiveInfo;
+	public static synthetic fun of-Md-fbLM$default (Lio/github/tutushubham/designsystem/AdaptiveInfo$Companion;FFLio/github/tutushubham/designsystem/Fold;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/AdaptiveInfo;
+}
+
+public final class io/github/tutushubham/designsystem/AdaptiveInfoKt {
+	public static final fun rememberAdaptiveInfo (Lio/github/tutushubham/designsystem/FoldProvider;Landroidx/compose/runtime/Composer;II)Lio/github/tutushubham/designsystem/AdaptiveInfo;
+}
+
+public final class io/github/tutushubham/designsystem/AdaptiveScaffoldKt {
+	public static final fun AdaptiveScaffold (Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lio/github/tutushubham/designsystem/AdaptiveInfo;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun navigationFor (Lio/github/tutushubham/designsystem/AdaptiveInfo;)Lio/github/tutushubham/designsystem/NavigationKind;
+}
+
+public final class io/github/tutushubham/designsystem/CardState : java/lang/Enum {
+	public static final field Blocked Lio/github/tutushubham/designsystem/CardState;
+	public static final field Granted Lio/github/tutushubham/designsystem/CardState;
+	public static final field Needed Lio/github/tutushubham/designsystem/CardState;
+	public static final field Off Lio/github/tutushubham/designsystem/CardState;
+	public static final field Unavailable Lio/github/tutushubham/designsystem/CardState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/CardState;
+	public static fun values ()[Lio/github/tutushubham/designsystem/CardState;
+}
+
+public final class io/github/tutushubham/designsystem/ColorKt {
+	public static final fun getDarkStatusColors ()Lio/github/tutushubham/designsystem/StatusColors;
+	public static final fun getLightStatusColors ()Lio/github/tutushubham/designsystem/StatusColors;
+	public static final fun neutralColorScheme (Z)Landroidx/compose/material3/ColorScheme;
+}
+
+public final class io/github/tutushubham/designsystem/ConfirmSheetKt {
+	public static final fun ConfirmSheet (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun ConfirmSheetContent (Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/DsDestination {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function2;
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lio/github/tutushubham/designsystem/DsDestination;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/DsDestination;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/DsDestination;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIcon ()Lkotlin/jvm/functions/Function2;
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/DsSpacing {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (FFFFFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FFFFFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2-D9Ej5fM ()F
+	public final fun component3-D9Ej5fM ()F
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5-D9Ej5fM ()F
+	public final fun component6-D9Ej5fM ()F
+	public final fun copy-erZIsFM (FFFFFF)Lio/github/tutushubham/designsystem/DsSpacing;
+	public static synthetic fun copy-erZIsFM$default (Lio/github/tutushubham/designsystem/DsSpacing;FFFFFFILjava/lang/Object;)Lio/github/tutushubham/designsystem/DsSpacing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getL-D9Ej5fM ()F
+	public final fun getM-D9Ej5fM ()F
+	public final fun getS-D9Ej5fM ()F
+	public final fun getTouchTarget-D9Ej5fM ()F
+	public final fun getXl-D9Ej5fM ()F
+	public final fun getXs-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/DsTokens {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/tutushubham/designsystem/DsTokens;
+	public final fun getReducedMotion (Landroidx/compose/runtime/Composer;I)Z
+	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lio/github/tutushubham/designsystem/DsSpacing;
+	public final fun getStatus (Landroidx/compose/runtime/Composer;I)Lio/github/tutushubham/designsystem/StatusColors;
+}
+
+public final class io/github/tutushubham/designsystem/EmptyStateKt {
+	public static final fun EmptyState (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/Fold {
+	public static final field $stable I
+	public fun <init> (Landroidx/compose/ui/unit/IntRect;Lio/github/tutushubham/designsystem/FoldOrientation;ZZZ)V
+	public synthetic fun <init> (Landroidx/compose/ui/unit/IntRect;Lio/github/tutushubham/designsystem/FoldOrientation;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/unit/IntRect;
+	public final fun component2 ()Lio/github/tutushubham/designsystem/FoldOrientation;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun copy (Landroidx/compose/ui/unit/IntRect;Lio/github/tutushubham/designsystem/FoldOrientation;ZZZ)Lio/github/tutushubham/designsystem/Fold;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/Fold;Landroidx/compose/ui/unit/IntRect;Lio/github/tutushubham/designsystem/FoldOrientation;ZZZILjava/lang/Object;)Lio/github/tutushubham/designsystem/Fold;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvoid ()Z
+	public final fun getBounds ()Landroidx/compose/ui/unit/IntRect;
+	public final fun getHalfOpened ()Z
+	public final fun getOccluding ()Z
+	public final fun getOrientation ()Lio/github/tutushubham/designsystem/FoldOrientation;
+	public final fun getSeparating ()Z
+	public fun hashCode ()I
+	public final fun safeZone (I)Landroidx/compose/ui/unit/IntRect;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/FoldOrientation : java/lang/Enum {
+	public static final field Horizontal Lio/github/tutushubham/designsystem/FoldOrientation;
+	public static final field Vertical Lio/github/tutushubham/designsystem/FoldOrientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/FoldOrientation;
+	public static fun values ()[Lio/github/tutushubham/designsystem/FoldOrientation;
+}
+
+public abstract interface class io/github/tutushubham/designsystem/FoldProvider {
+	public abstract fun folds (Landroid/content/Context;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class io/github/tutushubham/designsystem/FoldProviderKt {
+	public static final fun getLocalFoldProvider ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class io/github/tutushubham/designsystem/HeightClass : java/lang/Enum {
+	public static final field Compact Lio/github/tutushubham/designsystem/HeightClass;
+	public static final field Expanded Lio/github/tutushubham/designsystem/HeightClass;
+	public static final field Medium Lio/github/tutushubham/designsystem/HeightClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/HeightClass;
+	public static fun values ()[Lio/github/tutushubham/designsystem/HeightClass;
+}
+
+public final class io/github/tutushubham/designsystem/HingeSafeKt {
+	public static final fun HingeSafe (Landroidx/compose/ui/Modifier;Lio/github/tutushubham/designsystem/AdaptiveInfo;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/HingeSafeScope {
+	public static final field $stable I
+	public final fun getBounds ()Landroidx/compose/ui/geometry/Rect;
+	public final fun getFold ()Lio/github/tutushubham/designsystem/Fold;
+	public final fun getSafeZone ()Landroidx/compose/ui/geometry/Rect;
+}
+
+public final class io/github/tutushubham/designsystem/LockedBadgeKt {
+	public static final fun LockedBadge (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/MotionKt {
+	public static final fun dsEffectsSpec (Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public static final fun dsSpatialSpec (Landroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/FiniteAnimationSpec;
+	public static final fun systemReducedMotion (Landroidx/compose/runtime/Composer;I)Z
+}
+
+public final class io/github/tutushubham/designsystem/MutableFoldProvider : io/github/tutushubham/designsystem/FoldProvider {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lio/github/tutushubham/designsystem/Fold;)V
+	public synthetic fun <init> (Lio/github/tutushubham/designsystem/Fold;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun folds (Landroid/content/Context;)Lkotlinx/coroutines/flow/Flow;
+	public fun folds (Landroid/content/Context;)Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getFold ()Lio/github/tutushubham/designsystem/Fold;
+	public final fun setFold (Lio/github/tutushubham/designsystem/Fold;)V
+}
+
+public final class io/github/tutushubham/designsystem/NavigationKind : java/lang/Enum {
+	public static final field Bar Lio/github/tutushubham/designsystem/NavigationKind;
+	public static final field Rail Lio/github/tutushubham/designsystem/NavigationKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/NavigationKind;
+	public static fun values ()[Lio/github/tutushubham/designsystem/NavigationKind;
+}
+
+public final class io/github/tutushubham/designsystem/Posture : java/lang/Enum {
+	public static final field Book Lio/github/tutushubham/designsystem/Posture;
+	public static final field Flat Lio/github/tutushubham/designsystem/Posture;
+	public static final field Tabletop Lio/github/tutushubham/designsystem/Posture;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/Posture;
+	public static fun values ()[Lio/github/tutushubham/designsystem/Posture;
+}
+
+public final class io/github/tutushubham/designsystem/ResultCardKt {
+	public static final fun ResultCard (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/ResultRow {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/tutushubham/model/Source;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/tutushubham/model/Source;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/tutushubham/model/Source;)Lio/github/tutushubham/designsystem/ResultRow;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/ResultRow;Ljava/lang/String;Ljava/lang/String;Lio/github/tutushubham/model/Source;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/ResultRow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSource ()Lio/github/tutushubham/model/Source;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/SelectableGroup {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lio/github/tutushubham/designsystem/SelectableGroup;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/SelectableGroup;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/SelectableGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/SelectableItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Object;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Object;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Object;Ljava/lang/String;)Lio/github/tutushubham/designsystem/SelectableItem;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/SelectableItem;Ljava/lang/Object;Ljava/lang/String;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/SelectableItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/Object;
+	public final fun getLocked ()Z
+	public final fun getLockedReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/SelectableListKt {
+	public static final fun SelectableList (Ljava/util/List;Ljava/util/Set;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;ZLandroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/ShapeKt {
+	public static final fun getDsShapes ()Landroidx/compose/material3/Shapes;
+}
+
+public final class io/github/tutushubham/designsystem/SourceLabelKt {
+	public static final fun SourceLabel (Lio/github/tutushubham/model/Source;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/StateCardKt {
+	public static final fun StateCard (Lio/github/tutushubham/designsystem/CardState;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/StatusColors {
+	public static final field $stable I
+	public synthetic fun <init> (JJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component10-0d7_KjU ()J
+	public final fun component11-0d7_KjU ()J
+	public final fun component12-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-2qZNXz8 (JJJJJJJJJJJJ)Lio/github/tutushubham/designsystem/StatusColors;
+	public static synthetic fun copy-2qZNXz8$default (Lio/github/tutushubham/designsystem/StatusColors;JJJJJJJJJJJJILjava/lang/Object;)Lio/github/tutushubham/designsystem/StatusColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocked-0d7_KjU ()J
+	public final fun getBlockedContainer-0d7_KjU ()J
+	public final fun getCaution-0d7_KjU ()J
+	public final fun getCautionContainer-0d7_KjU ()J
+	public final fun getOk-0d7_KjU ()J
+	public final fun getOkContainer-0d7_KjU ()J
+	public final fun getOnBlocked-0d7_KjU ()J
+	public final fun getOnBlockedContainer-0d7_KjU ()J
+	public final fun getOnCaution-0d7_KjU ()J
+	public final fun getOnCautionContainer-0d7_KjU ()J
+	public final fun getOnOk-0d7_KjU ()J
+	public final fun getOnOkContainer-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/TabletopLayoutKt {
+	public static final fun TabletopLayout (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/tutushubham/designsystem/AdaptiveInfo;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/ThemeKt {
+	public static final fun DsTheme (Landroidx/compose/material3/ColorScheme;ZZLandroidx/compose/material3/Typography;Landroidx/compose/material3/Shapes;Lio/github/tutushubham/designsystem/StatusColors;Lio/github/tutushubham/designsystem/DsSpacing;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/TwoPaneKt {
+	public static final fun TwoPane (Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Lio/github/tutushubham/designsystem/AdaptiveInfo;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/TypeKt {
+	public static final fun getDsTabularFigures ()Landroidx/compose/ui/text/TextStyle;
+	public static final fun getDsTypography ()Landroidx/compose/material3/Typography;
+}
+
+public final class io/github/tutushubham/designsystem/WidthClass : java/lang/Enum {
+	public static final field Compact Lio/github/tutushubham/designsystem/WidthClass;
+	public static final field Expanded Lio/github/tutushubham/designsystem/WidthClass;
+	public static final field Medium Lio/github/tutushubham/designsystem/WidthClass;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/tutushubham/designsystem/WidthClass;
+	public static fun values ()[Lio/github/tutushubham/designsystem/WidthClass;
+}
+
+public final class io/github/tutushubham/designsystem/WindowFoldProvider : io/github/tutushubham/designsystem/FoldProvider {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/tutushubham/designsystem/WindowFoldProvider;
+	public fun folds (Landroid/content/Context;)Lkotlinx/coroutines/flow/Flow;
+}
+

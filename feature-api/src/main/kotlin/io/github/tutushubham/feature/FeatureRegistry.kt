@@ -7,7 +7,7 @@ import io.github.tutushubham.model.FeatureId
 
 /**
  * The features in this build, in a stable order whatever order they arrive in (a dependency-injection set has
- * none). Two features with the same id, or two widget actions with the same id, are a wiring error.
+ * none). Two features with the same id are a wiring error.
  */
 public class FeatureRegistry(
     entries: Collection<FeatureEntry>,
@@ -16,7 +16,6 @@ public class FeatureRegistry(
 
     init {
         requireUnique("feature", this.entries.map { it.id.value })
-        requireUnique("widget action", this.entries.mapNotNull { it.widgetAction?.id })
     }
 
     /** Null when this build does not contain the feature. */
@@ -26,8 +25,6 @@ public class FeatureRegistry(
     public val requiredAccess: Set<AccessId> = this.entries.flatMapTo(linkedSetOf()) { it.requiredAccess }
 
     public val help: List<HelpEntry> = this.entries.flatMap { it.help }
-
-    public val widgetActions: List<WidgetAction> = this.entries.mapNotNull { it.widgetAction }
 
     /** Registers every feature's destinations in the app's entry provider; they move with [navigator]. */
     public fun destinations(
