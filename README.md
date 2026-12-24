@@ -69,8 +69,8 @@ Requires JDK 21 and the Android SDK (`ANDROID_HOME` set). The first test run dow
 `./gradlew -p build-logic test` runs ktlint on `build-logic`, each guard against passing and violating fixtures, and `check` on a fixture build with a planted violation of each rule. A new module needs its layer in `DependencyGuard.LAYERS`.
 
 ## Adding a module
-1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set `version`; add it to `catalog`'s dependencies.
-2. Add a README of its contract, tests and a catalog entry.
+1. Add it to `settings.gradle.kts`; apply a library plugin and `factory.publish`; set no `version` (every module takes `libsVersion`); add it to `catalog`'s dependencies.
+2. Add a README of its contract, tests, a catalog entry and one of its types in `consumer-check`.
 3. CI picks it up from `./gradlew listModules`.
 4. Add or update the module in the factory's `registry/modules.yml` (purpose, usage doc, version, maturity) so other apps can find it.
 
