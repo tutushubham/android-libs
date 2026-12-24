@@ -73,8 +73,8 @@ class SurfacesTest {
         }
         rule.waitForIdle()
         assertEquals(brand, seen[0].first)
-        assertEquals(dsGradient(neutralColorScheme(true)).bottom, seen[1].first.bottom)
-        assertEquals(dsGradient(seen[2].second).top, seen[2].first.top)
+        assertEquals(dsGradient(neutralColorScheme(true)), seen[1].first)
+        assertEquals(dsGradient(seen[2].second), seen[2].first)
         assertNotEquals(brand, seen[2].first)
     }
 
@@ -140,16 +140,18 @@ class SurfacesTest {
                 hasText("Not reported") and hasText("GB") and hasText("battery temperature since you opened this screen"),
             )
         node.assertIsDisplayed()
-        val layouts = mutableListOf<TextLayoutResult>()
-        rule
-            .onNode(hasText("Not reported"), useUnmergedTree = true)
-            .fetchSemanticsNode()
-            .config[SemanticsActions.GetTextLayoutResult]
-            .action!!(layouts)
-        val layout = layouts.single()
-        assertEquals(2f, layout.layoutInput.density.fontScale)
-        assertFalse(layout.didOverflowHeight)
-        assertTrue(layout.lineCount >= 1 && (0 until layout.lineCount).none(layout::isLineEllipsized))
+        listOf("Not reported", "GB", "battery temperature since you opened this screen").forEach { text ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            rule
+                .onNode(hasText(text), useUnmergedTree = true)
+                .fetchSemanticsNode()
+                .config[SemanticsActions.GetTextLayoutResult]
+                .action!!(layouts)
+            val layout = layouts.single()
+            assertEquals(2f, layout.layoutInput.density.fontScale)
+            assertFalse("cut: $text", layout.didOverflowHeight)
+            assertFalse("ellipsized: $text", (0 until layout.lineCount).any(layout::isLineEllipsized))
+        }
     }
 }
 

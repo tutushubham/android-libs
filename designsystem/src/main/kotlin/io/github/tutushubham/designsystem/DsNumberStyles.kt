@@ -7,7 +7,8 @@ import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Light-weight styles with tabular figures for numbers that are read at a glance: [hero] is the one big number
- * of a screen, [large] a tile's value and [medium] a value beside other text.
+ * of a screen, [large] a value that leads its own card
+ * and [medium] a tile's value or a value beside other text.
  */
 @Immutable
 public data class DsNumberStyles(
