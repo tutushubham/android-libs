@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,6 +40,7 @@ private val SmallestSlot = 40.dp
 /**
  * Bars from a zero baseline in the order given, from the start side, each with its label. It is one screen
  * reader stop that reads every label and value. At large text, or where the bars do not fit, it shows rows.
+ * It measures its own width, so it cannot be asked for intrinsic sizes (`IntrinsicSize`).
  */
 @Composable
 public fun BarChart(
@@ -53,12 +55,17 @@ public fun BarChart(
 
     fun fraction(bar: Bar): Float? = bar.value.drawable()?.let { if (top == 0f) 0f else it / top }
     BoxWithConstraints(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }) {
-        if (largeText || maxWidth < SmallestSlot * bars.size) {
-            Column(verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.m)) {
+        val gap = DsTokens.spacing.xs
+        // The least width that gives every bar its slot; used as the width where the parent sets none.
+        val needed = max(SmallestSlot * bars.size + gap * (bars.size - 1), 0.dp)
+        val bounded = constraints.hasBoundedWidth
+        if (largeText || (bounded && maxWidth < needed)) {
+            Column(Modifier.rowsWidth(bounded), verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.m)) {
                 bars.forEach { ChartRow(it.label, it.valueText, fraction(it), color, progress) }
             }
         } else {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs)) {
+            val width = if (bounded) Modifier.fillMaxWidth() else Modifier.width(needed)
+            Row(width, horizontalArrangement = Arrangement.spacedBy(gap)) {
                 bars.forEach { bar ->
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.fillMaxWidth(0.6f).height(PlotHeight), contentAlignment = Alignment.BottomCenter) {

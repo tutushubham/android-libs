@@ -47,7 +47,8 @@ private const val AREA_ALPHA = 0.2f
 
 /**
  * A line of readings in the order taken, with a soft area under it. It has no words of its own, so
- * [contentDescription] says what it shows and its values. Time runs from the start side.
+ * [contentDescription] says what it shows and its values. Time runs from the start side. The height is scaled
+ * from the lowest reading to the highest, not from zero, so it shows change and not size.
  */
 @Composable
 public fun Sparkline(
@@ -60,12 +61,13 @@ public fun Sparkline(
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Canvas(modifier.fillMaxWidth().height(48.dp).clearAndSetSemantics { this.contentDescription = contentDescription }) {
         val stroke = 2.dp.toPx()
-        val width = size.width - stroke
-        val height = size.height - stroke
+        // Inset by the radius of a single reading's dot, so it is whole at the edges.
+        val width = size.width - 2 * stroke
+        val height = size.height - 2 * stroke
 
         fun place(point: Offset): Offset {
-            val x = stroke / 2 + point.x * width
-            return Offset(if (rtl) size.width - x else x, stroke / 2 + point.y * height)
+            val x = stroke + point.x * width
+            return Offset(if (rtl) size.width - x else x, stroke + point.y * height)
         }
         val shown = size.width * progress
         clipRect(left = if (rtl) size.width - shown else 0f, right = if (rtl) size.width else shown) {

@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +27,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import kotlin.math.PI
@@ -72,11 +74,13 @@ private val RingWidth = 12.dp
 private val RingGap = 6.dp
 private val GaugeSize = 240.dp
 private const val MAX_RINGS = 3
+private val SmallestPart = 2.dp
 
 /**
  * Up to three concentric rings, the first outermost, around [center], with a legend under them. The whole
  * gauge is one screen reader stop that reads [center] and the legend. At large text, or where the rings do not
- * fit, it shows rows with bars instead.
+ * fit, it shows rows with bars instead. Keep [center] to a number and a short label: it sits inside the inner
+ * ring. It measures its own width, so it cannot be asked for intrinsic sizes (`IntrinsicSize`).
  */
 @Composable
 public fun RingGauge(
@@ -93,7 +97,7 @@ public fun RingGauge(
     ) {
         val diameter = min(maxWidth, GaugeSize)
         if (largeText || diameter < GaugeSize * 0.8f) {
-            GaugeRows(rings, progress, center)
+            GaugeRows(rings, progress, center, Modifier.rowsWidth(constraints.hasBoundedWidth))
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -149,14 +153,18 @@ private fun GaugeRows(
     rings: List<GaugeRing>,
     progress: Float,
     center: @Composable () -> Unit,
+    modifier: Modifier,
 ) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.m)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.m)) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { center() }
         rings.forEach { ring ->
             ChartRow(ring.label, ring.valueText, ring.fraction.drawable(), ring.color, progress)
         }
     }
 }
+
+/** Rows fill their parent; where it sets no width, such as in a horizontal scroll, they take the gauge's. */
+internal fun Modifier.rowsWidth(bounded: Boolean): Modifier = if (bounded) fillMaxWidth() else width(GaugeSize)
 
 /** A label, its value and a bar of [fraction]; no bar when there is no number. */
 @Composable
@@ -171,14 +179,21 @@ internal fun ChartRow(
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(valueText, style = DsTokens.numbers.medium)
         fraction?.let {
-            Box(
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val track = MaterialTheme.colorScheme.surfaceContainerHighest
+            Canvas(
                 Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(track),
             ) {
-                Box(Modifier.fillMaxWidth(it.coerceAtMost(1f) * progress).fillMaxHeight().background(color))
+                val part = it.coerceAtMost(1f)
+                if (part > 0f) {
+                    // A value above zero stays visible.
+                    val length = maxOf(size.width * part * progress, SmallestPart.toPx())
+                    drawRect(color, Offset(if (rtl) size.width - length else 0f, 0f), Size(length, size.height))
+                }
             }
         }
     }

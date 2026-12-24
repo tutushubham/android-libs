@@ -1,12 +1,17 @@
 package io.github.tutushubham.designsystem
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -116,6 +121,25 @@ class ChartsTest {
     fun theBarChartStillSaysEverythingAsRows() {
         show { BarChart(bars) }
         rule.onNode(hasContentDescription("Jul: 2 GB. Aug: 0 B. Sep: Not reported")).assertIsDisplayed()
+    }
+
+    @Test
+    fun aBarChartInAHorizontalScrollStillHasASlotForEveryBar() {
+        show { Row(Modifier.horizontalScroll(rememberScrollState())) { BarChart(bars) } }
+        rule.onNode(hasContentDescription("Jul: 2 GB. Aug: 0 B. Sep: Not reported")).assertWidthIsAtLeast(128.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w400dp-h2000dp", fontScale = 2f)
+    fun rowsInAHorizontalScrollKeepAWidth() {
+        show {
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                BarChart(bars)
+                RingGauge(rings)
+            }
+        }
+        rule.onNode(hasContentDescription("Jul: 2 GB. Aug: 0 B. Sep: Not reported")).assertWidthIsAtLeast(240.dp)
+        rule.onNode(hasText("Storage used")).assertWidthIsAtLeast(240.dp)
     }
 
     @Test
