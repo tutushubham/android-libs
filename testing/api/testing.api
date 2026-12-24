@@ -53,6 +53,7 @@ public final class io/github/tutushubham/testing/FakeMediaSource : io/github/tut
 	public final fun getCurrentVersion ()Ljava/lang/String;
 	public final fun getLibrary ()Lkotlinx/coroutines/flow/MutableStateFlow;
 	public fun items (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun largest (J)Lkotlinx/coroutines/flow/Flow;
 	public final fun remove (Ljava/util/Collection;)V
 	public final fun setCurrentAccess (Lio/github/tutushubham/media/MediaAccess;)V
 	public final fun setCurrentVersion (Ljava/lang/String;)V

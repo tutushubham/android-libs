@@ -33,7 +33,7 @@ class FakeMediaProvider : ContentProvider() {
             execSQL(
                 "CREATE TABLE files (_id INTEGER PRIMARY KEY, media_type INTEGER, volume_name TEXT, bucket_id TEXT, " +
                     "bucket_display_name TEXT, _size INTEGER, datetaken INTEGER, date_modified INTEGER, duration INTEGER, " +
-                    "is_trashed INTEGER)",
+                    "is_trashed INTEGER, _display_name TEXT, relative_path TEXT)",
             )
         }
     val requests = mutableListOf<Request>()
@@ -60,6 +60,8 @@ class FakeMediaProvider : ContentProvider() {
         duration: Long? = null,
         volume: String = "external_primary",
         trashed: Boolean = false,
+        fileName: String? = "item$id",
+        folder: String? = "DCIM/Camera/",
     ) {
         db.insertOrThrow(
             "files",
@@ -75,6 +77,8 @@ class FakeMediaProvider : ContentProvider() {
                 put("date_modified", modifiedSeconds)
                 put("duration", duration)
                 put("is_trashed", if (trashed) 1 else 0)
+                put("_display_name", fileName)
+                put("relative_path", folder)
             },
         )
     }

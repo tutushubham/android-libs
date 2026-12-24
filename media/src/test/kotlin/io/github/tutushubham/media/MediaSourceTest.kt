@@ -40,6 +40,24 @@ class MediaSourceTest {
     private fun items(albumId: String) = runBlocking { source.items(albumId).first() }
 
     @Test
+    fun largestListsFilesFromTheGivenSizeUpWithNameAndFolder() {
+        provider.add(1, bytes = 99)
+        provider.add(2, bytes = 100, fileName = "a.jpg", folder = "Download/")
+        provider.add(3, bytes = 900, mediaType = VIDEO, bucket = "8", fileName = null, folder = null)
+        provider.add(4, bytes = 900, trashed = true)
+        provider.add(5, bytes = 900, mediaType = 2) // audio
+        provider.add(6, bytes = 100)
+
+        val files = runBlocking { source.largest(100).first() }
+
+        assertEquals(listOf(3L, 6L, 2L), files.map { it.item.id })
+        assertNull(files[0].name)
+        assertNull(files[0].folder)
+        assertEquals("a.jpg", files[2].name)
+        assertEquals("Download/", files[2].folder)
+    }
+
+    @Test
     fun albumsAreGroupedByBucketNewestFirst() {
         provider.add(1, bucket = "7", name = "Camera", bytes = 10)
         provider.add(2, bucket = "8", name = "Screenshots", bytes = 20)
