@@ -2,6 +2,7 @@ package io.github.tutushubham.testing
 
 import android.content.Context
 import io.github.tutushubham.media.ChunkStatus
+import io.github.tutushubham.media.MediaType
 import io.github.tutushubham.media.RemovalKind
 import io.github.tutushubham.model.ActionStatus
 import io.github.tutushubham.model.FeatureId
@@ -45,6 +46,16 @@ class FakeMediaTest {
     private val remover = FakeMediaRemover(context, source)
 
     private fun confirmation(vararg uris: String) = safety.preview(FeatureId("clean"), uris.toList()).confirm()!!
+
+    @Test
+    fun theFakeListsTheLargestAsTheRealSourceDoes() {
+        val source = FakeMediaSource(mapOf("Camera" to listOf(testMediaItem(1, bytes = 10), testMediaItem(2, MediaType.Video, bytes = 30))))
+
+        val files = runBlocking { source.largest(11).first() }
+
+        assertEquals(listOf("2.mp4"), files.map { it.name })
+        assertEquals("Camera/", files.single().folder)
+    }
 
     @Test
     fun albumsSumTheirItemsNewestAsCover() =

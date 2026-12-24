@@ -58,6 +58,21 @@ public final class io/github/tutushubham/media/MediaAccess : java/lang/Enum {
 	public static fun values ()[Lio/github/tutushubham/media/MediaAccess;
 }
 
+public final class io/github/tutushubham/media/MediaFile {
+	public fun <init> (Lio/github/tutushubham/media/MediaItem;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Lio/github/tutushubham/media/MediaItem;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lio/github/tutushubham/media/MediaItem;Ljava/lang/String;Ljava/lang/String;)Lio/github/tutushubham/media/MediaFile;
+	public static synthetic fun copy$default (Lio/github/tutushubham/media/MediaFile;Lio/github/tutushubham/media/MediaItem;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/tutushubham/media/MediaFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFolder ()Ljava/lang/String;
+	public final fun getItem ()Lio/github/tutushubham/media/MediaItem;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/tutushubham/media/MediaItem {
 	public fun <init> (JLandroid/net/Uri;Lio/github/tutushubham/media/MediaType;JLjava/time/Instant;Ljava/time/Duration;)V
 	public final fun component1 ()J
@@ -91,6 +106,7 @@ public abstract interface class io/github/tutushubham/media/MediaSource {
 	public abstract fun access ()Lio/github/tutushubham/media/MediaAccess;
 	public abstract fun albums ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun items (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun largest (J)Lkotlinx/coroutines/flow/Flow;
 	public abstract fun version (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
