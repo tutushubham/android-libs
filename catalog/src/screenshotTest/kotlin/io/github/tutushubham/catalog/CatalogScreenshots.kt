@@ -88,6 +88,34 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1000, showBackground = true)
+    @Composable
+    fun ChartsPreview() {
+        Themed { ChartsScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1000, showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+    @Composable
+    fun ChartsDarkPreview() {
+        Themed(dark = true) { ChartsScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 360, heightDp = 2000, showBackground = true, fontScale = 2f)
+    @Composable
+    fun ChartsLargeFontPreview() {
+        Themed { ChartsScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1000, showBackground = true)
+    @Composable
+    fun ChartsRtlPreview() {
+        Rtl { ChartsScreen() }
+    }
+
+    @PreviewTest
     @Preview(widthDp = 400, heightDp = 1900, showBackground = true)
     @Composable
     fun ComponentsPreview() {

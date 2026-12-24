@@ -35,6 +35,26 @@ public final class io/github/tutushubham/designsystem/AdaptiveScaffoldKt {
 	public static final fun navigationFor (Lio/github/tutushubham/designsystem/AdaptiveInfo;)Lio/github/tutushubham/designsystem/NavigationKind;
 }
 
+public final class io/github/tutushubham/designsystem/Bar {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;)Lio/github/tutushubham/designsystem/Bar;
+	public static synthetic fun copy$default (Lio/github/tutushubham/designsystem/Bar;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;ILjava/lang/Object;)Lio/github/tutushubham/designsystem/Bar;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/Float;
+	public final fun getValueText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/tutushubham/designsystem/BarChartKt {
+	public static final fun BarChart-FNF3uiM (Ljava/util/List;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/tutushubham/designsystem/CardState : java/lang/Enum {
 	public static final field Blocked Lio/github/tutushubham/designsystem/CardState;
 	public static final field Granted Lio/github/tutushubham/designsystem/CardState;
@@ -182,6 +202,24 @@ public final class io/github/tutushubham/designsystem/FoldProviderKt {
 	public static final fun getLocalFoldProvider ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
+public final class io/github/tutushubham/designsystem/GaugeRing {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Float;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4-0d7_KjU ()J
+	public final fun copy-g2O1Hgs (Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;J)Lio/github/tutushubham/designsystem/GaugeRing;
+	public static synthetic fun copy-g2O1Hgs$default (Lio/github/tutushubham/designsystem/GaugeRing;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;JILjava/lang/Object;)Lio/github/tutushubham/designsystem/GaugeRing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getFraction ()Ljava/lang/Float;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValueText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/tutushubham/designsystem/HeightClass : java/lang/Enum {
 	public static final field Compact Lio/github/tutushubham/designsystem/HeightClass;
 	public static final field Expanded Lio/github/tutushubham/designsystem/HeightClass;
@@ -261,6 +299,10 @@ public final class io/github/tutushubham/designsystem/ResultRow {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/tutushubham/designsystem/RingGaugeKt {
+	public static final fun RingGauge (Ljava/util/List;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/tutushubham/designsystem/SelectableGroup {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
@@ -304,6 +346,10 @@ public final class io/github/tutushubham/designsystem/ShapeKt {
 
 public final class io/github/tutushubham/designsystem/SourceLabelKt {
 	public static final fun SourceLabel (Lio/github/tutushubham/model/Source;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/tutushubham/designsystem/SparklineKt {
+	public static final fun Sparkline-ww6aTOc (Ljava/util/List;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/tutushubham/designsystem/StateCardKt {

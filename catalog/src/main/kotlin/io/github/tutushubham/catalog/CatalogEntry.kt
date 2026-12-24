@@ -22,6 +22,10 @@ val catalogEntries =
             "Screen background, hero number, tiles and number styles.",
         ) { FoundationScreen() },
         CatalogEntry(
+            FeatureId("designsystem: charts"),
+            "Ring gauge, sparkline and bar chart, with missing values.",
+        ) { ChartsScreen() },
+        CatalogEntry(
             FeatureId("designsystem: components"),
             "Source label, state card, result card, locked badge, empty state.",
         ) { ComponentsScreen() },
