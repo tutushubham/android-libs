@@ -1,6 +1,7 @@
 package io.github.tutushubham.widgetkit
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,16 +58,26 @@ private val ButtonRow = 64.dp
 private val TitleHeight = 30.dp
 private val LineHeight = 20.dp
 
-/** What fits: the layout, how many buttons keep their size, and how many text lines are left room for. */
+/** The smaller heights a one-row compact widget uses to show both parts of its line. */
+private val SmallTitleHeight = 24.dp
+private val SmallLineHeight = 16.dp
+private const val PART_SEPARATOR = " · "
+
+/**
+ * What fits: the layout, how many buttons keep their size, how many text lines are left room for, and whether those lines
+ * go beside the title because there is no room for them under it.
+ */
 internal data class Fit(
     val layout: WidgetLayout,
     val buttons: Int,
     val lines: Int,
+    val beside: Boolean = false,
 )
 
 internal fun fit(
     size: DpSize,
     fontScale: Float,
+    wanted: Int = 2,
 ): Fit {
     var layout = widgetLayout(size)
     // Large text can leave no room for the labelled row under the title.
@@ -86,9 +97,40 @@ internal fun fit(
 
         WidgetLayout.Full -> {
             val spare = size.height - Padding * 2 - TitleHeight * fontScale - ButtonRow
-            Fit(layout, (width / Target).toInt(), (spare / (LineHeight * fontScale)).toInt())
+            val line = LineHeight * fontScale
+            val under = (spare / line).toInt().coerceAtMost(wanted)
+            val next = ((size.height - Padding * 2 - ButtonRow) / line).toInt().coerceAtMost(wanted)
+            val beside = next > under
+            Fit(layout, (width / Target).toInt(), if (beside) next else under, beside)
         }
     }
+}
+
+/** How the compact layout sets its text: the first line's parts, and whether the smaller text is needed. */
+internal data class CompactText(
+    val rows: List<String>,
+    val small: Boolean,
+    val height: Dp,
+)
+
+/**
+ * A compact widget is too narrow for a line such as `Charging · 30.0 °C`, so its two parts get a row each, in smaller
+ * text if the widget is one short row. Where even that does not fit, the line stays whole and is cut at the end.
+ */
+internal fun compactText(
+    line: String?,
+    height: Dp,
+    fontScale: Float,
+): CompactText {
+    val parts = line?.split(PART_SEPARATOR).orEmpty()
+    if (parts.size == 2) {
+        val normal = (TitleHeight + LineHeight * 2) * fontScale
+        if (normal <= height) return CompactText(parts, small = false, height = normal)
+        val small = (SmallTitleHeight + SmallLineHeight * 2) * fontScale
+        if (small <= height) return CompactText(parts, small = true, height = small)
+    }
+    val rows = listOfNotNull(line)
+    return CompactText(rows, small = false, height = (TitleHeight + LineHeight * rows.size) * fontScale)
 }
 
 /**
@@ -96,7 +138,8 @@ internal fun fit(
  * included, can be placed on it. Use `SizeMode.Exact` so the layout follows the widget's size.
  *
  * Pass [actions] through [widgetActions]. Buttons that do not fit at full size are left out from the end, and text lines
- * give way to the buttons. The compact layout shows only [compactAction].
+ * move beside the title, then give way, to keep the buttons. The compact layout shows only [compactAction] and the first
+ * line, with parts separated by ` · ` on rows of their own.
  */
 @Composable
 public fun StatusWidgetContent(
@@ -109,8 +152,13 @@ public fun StatusWidgetContent(
     val heading = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 22.sp, fontWeight = FontWeight.Bold)
     val body = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 14.sp)
     val size = LocalSize.current
-    val room = fit(size, LocalContext.current.resources.configuration.fontScale)
+    val fontScale = LocalContext.current.resources.configuration.fontScale
+    val room = fit(size, fontScale, lines.size)
     val shown = actions.take(room.buttons)
+    val compact = compactText(lines.firstOrNull(), size.height, fontScale)
+    val tight =
+        size.height < Target + Padding * 2 ||
+            (room.layout == WidgetLayout.Compact && size.height < compact.height + Padding * 2)
     Column(
         modifier =
             modifier
@@ -118,7 +166,7 @@ public fun StatusWidgetContent(
                 .appWidgetBackground()
                 .background(GlanceTheme.colors.widgetBackground)
                 .cornerRadius(android.R.dimen.system_app_widget_background_radius)
-                .padding(horizontal = Padding, vertical = if (size.height < Target + Padding * 2) 0.dp else Padding),
+                .padding(horizontal = Padding, vertical = if (tight) 0.dp else Padding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -126,8 +174,10 @@ public fun StatusWidgetContent(
             WidgetLayout.Compact -> {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(GlanceModifier.defaultWeight()) {
-                        Text(title, style = heading, maxLines = 1)
-                        lines.firstOrNull()?.let { Text(it, style = body, maxLines = 1) }
+                        val titleStyle = if (compact.small) TextStyle(heading.color, 18.sp, heading.fontWeight) else heading
+                        val rowStyle = if (compact.small) TextStyle(body.color, 12.sp) else body
+                        Text(title, style = titleStyle, maxLines = 1)
+                        compact.rows.forEach { Text(it, style = rowStyle, maxLines = 1) }
                     }
                     compactAction?.takeIf { room.buttons > 0 }?.let { ActionButton(it, labelled = false) }
                 }
@@ -141,8 +191,15 @@ public fun StatusWidgetContent(
             }
 
             WidgetLayout.Full -> {
-                Text(title, style = heading, maxLines = 1)
-                lines.take(room.lines).forEach { Text(it, style = body, maxLines = 1) }
+                if (room.beside) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, style = heading, maxLines = 1, modifier = GlanceModifier.padding(end = Padding))
+                        Column { lines.take(room.lines).forEach { Text(it, style = body, maxLines = 1) } }
+                    }
+                } else {
+                    Text(title, style = heading, maxLines = 1)
+                    lines.take(room.lines).forEach { Text(it, style = body, maxLines = 1) }
+                }
                 if (shown.isNotEmpty()) {
                     Row(GlanceModifier.fillMaxWidth().padding(top = 8.dp)) {
                         shown.forEach { ActionButton(it, labelled = true, GlanceModifier.defaultWeight()) }
