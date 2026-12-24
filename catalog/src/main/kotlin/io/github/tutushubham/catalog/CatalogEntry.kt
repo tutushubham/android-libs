@@ -18,6 +18,10 @@ val catalogEntries =
             "Colour roles, status roles with contrast, type, spacing, shape.",
         ) { TokensScreen() },
         CatalogEntry(
+            FeatureId("designsystem: foundation"),
+            "Screen background, hero number, tiles and number styles.",
+        ) { FoundationScreen() },
+        CatalogEntry(
             FeatureId("designsystem: components"),
             "Source label, state card, result card, locked badge, empty state.",
         ) { ComponentsScreen() },

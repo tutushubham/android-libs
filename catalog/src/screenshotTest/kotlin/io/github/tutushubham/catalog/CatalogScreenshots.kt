@@ -59,6 +59,35 @@ class CatalogScreenshots {
     }
 
     @PreviewTest
+    @Preview(widthDp = 400, heightDp = 700, showBackground = true)
+    @Preview(widthDp = 900, heightDp = 400, showBackground = true)
+    @Composable
+    fun FoundationPreview() {
+        Themed { FoundationScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 700, showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+    @Composable
+    fun FoundationDarkPreview() {
+        Themed(dark = true) { FoundationScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 360, heightDp = 900, showBackground = true, fontScale = 2f)
+    @Composable
+    fun FoundationLargeFontPreview() {
+        Themed { FoundationScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 700, showBackground = true)
+    @Composable
+    fun FoundationRtlPreview() {
+        Rtl { FoundationScreen() }
+    }
+
+    @PreviewTest
     @Preview(widthDp = 400, heightDp = 1900, showBackground = true)
     @Composable
     fun ComponentsPreview() {
