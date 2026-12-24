@@ -8,6 +8,7 @@ The phone's photos and videos as albums, and the only way to trash or delete the
 | `MediaSource(context).version()` | MediaStore version of the phone's own storage |
 | `MediaSource(context).albums()` | Flow of `Album` (MediaStore bucket): id, name, count, bytes, cover; newest first |
 | `MediaSource(context).items(albumId)` | Flow of `MediaItem`: id, uri, type, bytes, date, duration; newest first |
+| `MediaSource(context).largest(minBytes)` | Flow of `MediaFile` (item, file name, folder relative to its volume): photos and videos of at least that size, largest first |
 | `MediaRemover(context).remove(safety, confirmation, kind, confirm)` | Trash or permanent delete; returns `RemovalOutcome` |
 | `MAX_ITEMS_PER_REQUEST` | 2000, one system dialog each |
 

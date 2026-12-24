@@ -9,6 +9,7 @@ import io.github.tutushubham.media.ChunkOutcome
 import io.github.tutushubham.media.ChunkStatus
 import io.github.tutushubham.media.MAX_ITEMS_PER_REQUEST
 import io.github.tutushubham.media.MediaAccess
+import io.github.tutushubham.media.MediaFile
 import io.github.tutushubham.media.MediaItem
 import io.github.tutushubham.media.MediaRemover
 import io.github.tutushubham.media.MediaSource
@@ -64,6 +65,18 @@ public class FakeMediaSource(
         }
 
     override fun items(albumId: String): Flow<List<MediaItem>> = library.map { it[albumId].orEmpty().sortedByDescending(MediaItem::date) }
+
+    /** Names a file `<id>.jpg` or `<id>.mp4` in a folder named after its album. */
+    override fun largest(minBytes: Long): Flow<List<MediaFile>> =
+        library.map { albums ->
+            albums
+                .flatMap { (album, items) ->
+                    items.filter { it.bytes >= minBytes }.map { item ->
+                        val extension = if (item.type == MediaType.Video) "mp4" else "jpg"
+                        MediaFile(item, "${item.id}.$extension", "$album/")
+                    }
+                }.sortedWith(compareByDescending<MediaFile> { it.item.bytes }.thenByDescending { it.item.id })
+        }
 
     /** Takes [uris] out of every album. */
     public fun remove(uris: Collection<Uri>) {
