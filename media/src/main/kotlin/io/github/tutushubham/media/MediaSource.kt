@@ -40,6 +40,9 @@ public interface MediaSource {
 
     /** One album's items, newest first. Empty when the album is gone. */
     public fun items(albumId: String): Flow<List<MediaItem>>
+
+    /** Every photo and video of at least [minBytes] bytes, largest first. */
+    public fun largest(minBytes: Long): Flow<List<MediaFile>>
 }
 
 public fun MediaSource(context: Context): MediaSource = MediaStoreSource(context.applicationContext)
@@ -48,6 +51,8 @@ private class Row(
     val albumId: String,
     val albumName: String?,
     val item: MediaItem,
+    val fileName: String?,
+    val folder: String?,
 )
 
 private val newestFirst = compareByDescending<Row> { it.item.date }.thenByDescending { it.item.id }
@@ -72,6 +77,13 @@ private class MediaStoreSource(
 
     override fun items(albumId: String): Flow<List<MediaItem>> = onChange { read(albumId).map { it.item } }
 
+    override fun largest(minBytes: Long): Flow<List<MediaFile>> =
+        onChange {
+            read(null, minBytes)
+                .sortedWith(compareByDescending<Row> { it.item.bytes }.thenByDescending { it.item.id })
+                .map { MediaFile(it.item, it.fileName, it.folder) }
+        }
+
     private fun <T> onChange(read: () -> T): Flow<T> =
         callbackFlow {
             val observer =
@@ -89,7 +101,10 @@ private class MediaStoreSource(
             .flowOn(Dispatchers.IO)
             .distinctUntilChanged()
 
-    private fun read(albumId: String?): List<Row> {
+    private fun read(
+        albumId: String?,
+        minBytes: Long = 0,
+    ): List<Row> {
         var selection = "${FileColumns.MEDIA_TYPE} IN (${FileColumns.MEDIA_TYPE_IMAGE},${FileColumns.MEDIA_TYPE_VIDEO})"
         var args: Array<String>? = null
         if (albumId == "") {
@@ -98,6 +113,8 @@ private class MediaStoreSource(
             selection += " AND ${FileColumns.BUCKET_ID} = ?"
             args = arrayOf(albumId)
         }
+        // A number, so it can be part of the selection.
+        if (minBytes > 0) selection += " AND ${FileColumns.SIZE} >= $minBytes"
         val cursor =
             resolver.query(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL), PROJECTION, selection, args, null)
                 ?: throw IOException("MediaStore did not answer")
@@ -114,6 +131,8 @@ private class MediaStoreSource(
         val taken = cursor.getColumnIndexOrThrow(FileColumns.DATE_TAKEN)
         val modified = cursor.getColumnIndexOrThrow(FileColumns.DATE_MODIFIED)
         val duration = cursor.getColumnIndexOrThrow(FileColumns.DURATION)
+        val fileName = cursor.getColumnIndexOrThrow(FileColumns.DISPLAY_NAME)
+        val folder = cursor.getColumnIndexOrThrow(FileColumns.RELATIVE_PATH)
         val rows = ArrayList<Row>(cursor.count)
         while (cursor.moveToNext()) {
             val video = cursor.getInt(type) == FileColumns.MEDIA_TYPE_VIDEO
@@ -130,7 +149,8 @@ private class MediaStoreSource(
                     date = if (takenMillis > 0) Instant.ofEpochMilli(takenMillis) else Instant.ofEpochSecond(cursor.getLong(modified)),
                     duration = if (video && !cursor.isNull(duration)) Duration.ofMillis(cursor.getLong(duration)) else null,
                 )
-            rows += Row(cursor.getString(bucket).orEmpty(), cursor.getString(name), item)
+            rows +=
+                Row(cursor.getString(bucket).orEmpty(), cursor.getString(name), item, cursor.getString(fileName), cursor.getString(folder))
         }
         return rows
     }
@@ -147,6 +167,8 @@ private class MediaStoreSource(
                 FileColumns.DATE_TAKEN,
                 FileColumns.DATE_MODIFIED,
                 FileColumns.DURATION,
+                FileColumns.DISPLAY_NAME,
+                FileColumns.RELATIVE_PATH,
             )
     }
 }
