@@ -125,8 +125,14 @@ class ChartsTest {
 
     @Test
     fun aBarChartInAHorizontalScrollStillHasASlotForEveryBar() {
-        show { Row(Modifier.horizontalScroll(rememberScrollState())) { BarChart(bars) } }
+        show {
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                BarChart(bars)
+                Sparkline(listOf(1f, 2f), "Readings")
+            }
+        }
         rule.onNode(hasContentDescription("Jul: 2 GB. Aug: 0 B. Sep: Not reported")).assertWidthIsAtLeast(128.dp)
+        rule.onNode(hasContentDescription("Readings")).assertWidthIsAtLeast(96.dp)
     }
 
     @Test

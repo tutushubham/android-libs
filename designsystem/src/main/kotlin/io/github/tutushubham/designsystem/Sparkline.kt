@@ -3,6 +3,7 @@ package io.github.tutushubham.designsystem
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,6 +46,9 @@ internal fun sparkRuns(values: List<Float?>): List<List<Offset>> {
 
 private const val AREA_ALPHA = 0.2f
 
+/** The width where the parent sets none, such as in a horizontal scroll. */
+private val UnboundedWidth = 96.dp
+
 /**
  * A line of readings in the order taken, with a soft area under it. It has no words of its own, so
  * [contentDescription] says what it shows and its values. Time runs from the start side. The height is scaled
@@ -59,7 +63,7 @@ public fun Sparkline(
 ) {
     val progress = arrivalProgress()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Canvas(modifier.fillMaxWidth().height(48.dp).clearAndSetSemantics { this.contentDescription = contentDescription }) {
+    Canvas(modifier.widthIn(min = UnboundedWidth).fillMaxWidth().height(48.dp).clearAndSetSemantics { this.contentDescription = contentDescription }) {
         val stroke = 2.dp.toPx()
         // Inset by the radius of a single reading's dot, so it is whole at the edges.
         val width = size.width - 2 * stroke
