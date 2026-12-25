@@ -11,7 +11,7 @@ Status: early. Nothing is published or released yet. Board: https://github.com/u
 - **Releases:** tag-based (`vX.Y.Z`, every module at one version) to GitHub Packages, with a consumer project built in CI.
 - **Tests:** Compose UI tests on the JVM with Robolectric, screenshot tests, and Glance widget tests. A catalog app shows every library.
 
-**Stack:** Kotlin 2.4, AGP 9.5, Jetpack Compose and Material 3, Navigation 3, Glance, DataStore, Coroutines, ktlint, minSdk 31. Built by the [AI Android studio](https://github.com/tutushubham/ai-factory).
+**Stack:** Kotlin 2.4, AGP 9.5, Jetpack Compose and Material 3, Navigation 3, Glance, DataStore, Coroutines, ktlint, minSdk 33. Built by the [AI Android studio](https://github.com/tutushubham/ai-factory).
 
 ## Modules
 | Module | Kind | Content |

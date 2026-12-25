@@ -47,7 +47,7 @@ private class RecordingHistory : HistoryStore {
 }
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [31, 36])
+@Config(sdk = [33, 36])
 class MediaRemoverTest {
     private val context: Context = RuntimeEnvironment.getApplication()
     private val provider = FakeMediaProvider.install()

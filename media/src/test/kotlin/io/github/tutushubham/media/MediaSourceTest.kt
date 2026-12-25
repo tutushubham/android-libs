@@ -29,7 +29,7 @@ import java.time.Duration
 import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [31, 36])
+@Config(sdk = [33, 36])
 class MediaSourceTest {
     private val context: Context = RuntimeEnvironment.getApplication()
     private val provider = FakeMediaProvider.install()
@@ -183,13 +183,5 @@ class MediaSourceTest {
         shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(Manifest.permission.READ_MEDIA_VIDEO)
 
         assertEquals(MediaAccess.VideosOnly, source.access())
-    }
-
-    @Test
-    @Config(sdk = [31])
-    fun beforeAndroid13StorageReadIsTheAccess() {
-        assertEquals(MediaAccess.None, source.access())
-        shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(Manifest.permission.READ_EXTERNAL_STORAGE)
-        assertEquals(MediaAccess.Full, source.access())
     }
 }

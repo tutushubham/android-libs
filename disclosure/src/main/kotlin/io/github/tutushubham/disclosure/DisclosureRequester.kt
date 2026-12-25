@@ -7,7 +7,6 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
@@ -36,25 +35,10 @@ internal interface PermissionReader {
 private class ContextPermissionReader(
     private val context: Context,
 ) : PermissionReader {
-    // A permission the platform does not define yet is granted: the system never asks for it.
-    override fun granted(permission: String): Boolean =
-        !definedOn(permission, Build.VERSION.SDK_INT) || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+    override fun granted(permission: String): Boolean = context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
     override fun rationale(permission: String): Boolean = context.findActivity()?.shouldShowRequestPermissionRationale(permission) ?: false
 }
-
-/**
- * Permissions that do not exist below an API level and need nothing else there: the system never asks for them, so
- * they count as granted. Only `POST_NOTIFICATIONS` (33) qualifies. Replaced permissions (`READ_MEDIA_*` for
- * `READ_EXTERNAL_STORAGE`, `NEARBY_WIFI_DEVICES` for location, `BODY_SENSORS_BACKGROUND` for `BODY_SENSORS`) are the
- * app's to choose for the running API level; guessing here would report a missing access as granted.
- */
-private val introducedIn = mapOf("android.permission.POST_NOTIFICATIONS" to 33)
-
-internal fun definedOn(
-    permission: String,
-    sdk: Int,
-): Boolean = sdk >= (introducedIn[permission] ?: 0)
 
 private tailrec fun Context.findActivity(): Activity? =
     when (this) {
