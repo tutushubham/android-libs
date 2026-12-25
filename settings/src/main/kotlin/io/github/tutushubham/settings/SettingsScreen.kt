@@ -59,7 +59,8 @@ public fun ThemeMode.isDark(): Boolean =
 
 /**
  * The settings screen: theme, haptics and sound stored through [repository], the app's own sections, then Help
- * and About. In order: Appearance, Feedback, [access], [privacy] (the privacy-options entry, such as ad
+ * and About. With [wallpaperColors], Appearance also has the "Use wallpaper colors" switch: pass true only in
+ * an app that gives the stored choice to `DsTheme(dynamicColor = ...)`. In order: Appearance, Feedback, [access], [privacy] (the privacy-options entry, such as ad
  * choices), [data], Info. A null section is absent. The app draws the top bar, applies the theme (see [isDark])
  * and navigates; on wide screens its navigation can show the opened screen beside this one.
  *
@@ -74,6 +75,7 @@ public fun SettingsScreen(
     access: SettingsSection? = null,
     privacy: SettingsSection? = null,
     data: SettingsSection? = null,
+    wallpaperColors: Boolean = false,
 ) {
     val settings by remember(repository) { repository.settings }.collectAsState(initial = null)
     // Nothing until the stored values arrive, so a switch never shows a value that is not the user's.
@@ -96,6 +98,16 @@ public fun SettingsScreen(
     ScreenColumn(modifier) {
         SectionHeader(stringResource(R.string.factory_settings_appearance))
         ThemeRow(stored.themeMode) { save { setThemeMode(it) } }
+        if (wallpaperColors) {
+            SwitchRow(
+                title = stringResource(R.string.factory_settings_wallpaper_colors),
+                supporting = null,
+                checked = stored.wallpaperColors,
+            ) { on ->
+                haptics.perform(if (on) HapticEvent.ToggleOn else HapticEvent.ToggleOff)
+                save { setWallpaperColors(on) }
+            }
+        }
         SectionHeader(stringResource(R.string.factory_settings_feedback))
         SwitchRow(
             title = stringResource(R.string.factory_settings_haptics),

@@ -4,7 +4,7 @@ The Settings, Help and About screens (requirements X3, X4, X5). Generic labels a
 
 | Type | What it is |
 |---|---|
-| `SettingsScreen` | Theme, haptics and sound, stored through `prefs`; Help and About rows; three optional `SettingsSection`s for the app: `access`, `privacy` (the privacy-options entry, such as ad choices), `data` |
+| `SettingsScreen` | Theme, haptics and sound, stored through `prefs`; `wallpaperColors = true` adds the "Use wallpaper colors" switch; Help and About rows; three optional `SettingsSection`s for the app: `access`, `privacy` (the privacy-options entry, such as ad choices), `data` |
 | `SettingsRow` | The row for an app's section |
 | `ThemeMode.isDark()` | Turns the stored theme into what `DsTheme` takes |
 | `helpTopics(registry, extra)`, `HelpList`, `HelpDetail` | One topic per `FeatureEntry`, plus the app's guides; `HelpTopic.id` is what a feature's help button opens |
@@ -16,4 +16,4 @@ SettingsScreen(repository, onHelp = { ... }, onAbout = { ... },
     access = SettingsSection("Access") { SettingsRow("Permission manager", onClick = { ... }) })
 ```
 
-The app must apply the theme itself, fill `AboutInfo.contact` before a release, keep `AboutInfo.privacy` true to its manifest, and collect the licences. Not here: the permission manager, the history screen and the wallpaper-colours switch.
+The app must apply the theme itself, fill `AboutInfo.contact` before a release, keep `AboutInfo.privacy` true to its manifest, and collect the licences. Not here: the permission manager, the history screen. Applying the wallpaper choice is the app's: `DsTheme(dynamicColor = settings.wallpaperColors)`.

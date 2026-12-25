@@ -67,8 +67,17 @@ class SettingsRepositoryTest {
             it.setSound(true)
             it.setOnboardingDone(true)
             it.setAdsConsentShown(true)
+            it.setWallpaperColors(true)
         }
-        val expected = Settings(ThemeMode.Dark, haptics = false, sound = true, onboardingDone = true, adsConsentShown = true)
+        val expected =
+            Settings(
+                ThemeMode.Dark,
+                haptics = false,
+                sound = true,
+                onboardingDone = true,
+                adsConsentShown = true,
+                wallpaperColors = true,
+            )
         assertEquals(expected, open { it.settings.first() })
     }
 

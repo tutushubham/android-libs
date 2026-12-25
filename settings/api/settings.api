@@ -87,7 +87,7 @@ public final class io/github/tutushubham/settings/RowsKt {
 }
 
 public final class io/github/tutushubham/settings/SettingsScreenKt {
-	public static final fun SettingsScreen (Lio/github/tutushubham/prefs/SettingsRepository;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lio/github/tutushubham/settings/SettingsSection;Lio/github/tutushubham/settings/SettingsSection;Lio/github/tutushubham/settings/SettingsSection;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SettingsScreen (Lio/github/tutushubham/prefs/SettingsRepository;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lio/github/tutushubham/settings/SettingsSection;Lio/github/tutushubham/settings/SettingsSection;Lio/github/tutushubham/settings/SettingsSection;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun isDark (Lio/github/tutushubham/prefs/ThemeMode;Landroidx/compose/runtime/Composer;I)Z
 }
 

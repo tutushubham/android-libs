@@ -77,6 +77,7 @@ public final class io/github/tutushubham/testing/InMemorySettingsRepository : io
 	public fun setOnboardingDone (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun setSound (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun setThemeMode (Lio/github/tutushubham/prefs/ThemeMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setWallpaperColors (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class io/github/tutushubham/testing/MediaFakesKt {

@@ -25,6 +25,8 @@ public class InMemorySettingsRepository(
 
     override suspend fun setSound(enabled: Boolean): Unit = state.update { it.copy(sound = enabled) }
 
+    override suspend fun setWallpaperColors(enabled: Boolean): Unit = state.update { it.copy(wallpaperColors = enabled) }
+
     override suspend fun setOnboardingDone(done: Boolean): Unit = state.update { it.copy(onboardingDone = done) }
 
     override suspend fun setAdsConsentShown(shown: Boolean): Unit = state.update { it.copy(adsConsentShown = shown) }

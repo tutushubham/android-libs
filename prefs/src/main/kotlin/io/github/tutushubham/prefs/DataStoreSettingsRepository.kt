@@ -44,6 +44,8 @@ internal class DataStoreSettingsRepository(
 
     override suspend fun setSound(enabled: Boolean) = write(SOUND, enabled)
 
+    override suspend fun setWallpaperColors(enabled: Boolean) = write(WALLPAPER, enabled)
+
     override suspend fun setOnboardingDone(done: Boolean) = write(ONBOARDING, done)
 
     override suspend fun setAdsConsentShown(shown: Boolean) = write(ADS_CONSENT, shown)
@@ -63,6 +65,7 @@ internal class DataStoreSettingsRepository(
             sound = this[SOUND] ?: defaults.sound,
             onboardingDone = this[ONBOARDING] ?: defaults.onboardingDone,
             adsConsentShown = this[ADS_CONSENT] ?: defaults.adsConsentShown,
+            wallpaperColors = this[WALLPAPER] ?: defaults.wallpaperColors,
         )
     }
 
@@ -73,5 +76,6 @@ internal class DataStoreSettingsRepository(
         val SOUND = booleanPreferencesKey("sound")
         val ONBOARDING = booleanPreferencesKey("onboarding_done")
         val ADS_CONSENT = booleanPreferencesKey("ads_consent_shown")
+        val WALLPAPER = booleanPreferencesKey("wallpaper_colors")
     }
 }
