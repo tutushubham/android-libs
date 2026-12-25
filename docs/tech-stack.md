@@ -9,7 +9,7 @@ Versions live in `gradle/libs.versions.toml`; the toolchain line is shared with 
 | Kotlin | 2.4.21 |
 | Compose BOM | 2026.11.01 |
 | JDK / bytecode target | 21 / 17 |
-| compileSdk / targetSdk / minSdk | 37.2 / 36 / 31 |
+| compileSdk / targetSdk / minSdk | 37.2 / 36 / 33 |
 | ktlint (plugin / tool) | 14.2.0 / 1.8.0 |
 | Tests | JUnit 4.13.2; JaCoCo for coverage reports |
 | Compose behaviour tests | Robolectric 4.18.1 (MIT) with `ui-test-junit4` |

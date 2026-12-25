@@ -25,9 +25,6 @@ public enum class MediaAccess {
 
 internal fun mediaAccessOf(context: Context): MediaAccess {
     fun granted(permission: String) = context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-        return if (granted(Manifest.permission.READ_EXTERNAL_STORAGE)) MediaAccess.Full else MediaAccess.None
-    }
     val images = granted(Manifest.permission.READ_MEDIA_IMAGES)
     val videos = granted(Manifest.permission.READ_MEDIA_VIDEO)
     return when {

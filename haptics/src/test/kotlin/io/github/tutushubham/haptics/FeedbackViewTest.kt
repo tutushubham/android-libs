@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 
 /** The public factories, on a real view. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [32, 35, 36])
+@Config(sdk = [33, 35, 36])
 class FeedbackViewTest {
     private class SoundView(
         context: Context,

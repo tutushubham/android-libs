@@ -24,7 +24,7 @@ extensions.configure<ApplicationExtension> {
     }
     defaultConfig {
         applicationId = "consumer.app"
-        minSdk = 31
+        minSdk = 33
     }
     buildTypes {
         getByName("release") {

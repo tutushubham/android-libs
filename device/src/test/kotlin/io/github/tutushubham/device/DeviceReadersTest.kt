@@ -23,8 +23,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-// 32 is the oldest runtime at hand (minSdk is 31) and takes the pre-33 register branch.
-@Config(sdk = [32, 35, 36])
+// 33 is minSdk; 35 is the test phone.
+@Config(sdk = [33, 35, 36])
 class DeviceReadersTest {
     private val app: Application = RuntimeEnvironment.getApplication()
 

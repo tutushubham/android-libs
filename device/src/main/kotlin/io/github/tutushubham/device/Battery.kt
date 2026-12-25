@@ -75,12 +75,7 @@ private class AndroidBatteryReader(
             val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
             filter.addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
             // Both are system broadcasts. The battery one is sticky, so registering returns the current value.
-            val sticky =
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
-                } else {
-                    context.registerReceiver(receiver, filter)
-                }
+            val sticky = context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
             if (sticky != null) {
                 // A broadcast that already arrived is newer than the sticky value.
                 last.compareAndSet(null, sticky)

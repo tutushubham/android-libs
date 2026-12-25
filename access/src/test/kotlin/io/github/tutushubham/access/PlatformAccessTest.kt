@@ -15,8 +15,8 @@ import org.robolectric.annotation.Config
 
 /** The public factories against the platform's own answers. */
 @RunWith(RobolectricTestRunner::class)
-// 32 is the oldest runtime at hand (minSdk is 31); 35 is the test phone.
-@Config(sdk = [32, 35, 36])
+// 33 is minSdk; 35 is the test phone.
+@Config(sdk = [33, 35, 36])
 class PlatformAccessTest {
     private val app = RuntimeEnvironment.getApplication()
     private val screens = FakeSystemScreens()

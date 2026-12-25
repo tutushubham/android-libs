@@ -374,46 +374,12 @@ class DisclosureTest {
     }
 
     @Test
-    @Config(sdk = [32])
-    fun aPermissionThePlatformDoesNotDefineIsGrantedWithoutASheet() {
-        rule.setContent {
-            Host {
-                val requester =
-                    rememberDisclosureRequester(DisclosureTarget.Runtime(listOf(NOTIFICATIONS)), text, { results += it })
-                Button(onClick = requester::launch) { Text("Ask") }
-            }
-        }
-        rule.onNodeWithText("Ask").performClick()
-        assertClosed()
-        assertEquals(listOf(DisclosureResult.Granted), results)
-        assertTrue(registry.inputs.isEmpty())
-    }
-
-    @Test
     @Config(sdk = [33])
     fun theSamePermissionIsDisclosedWhereThePlatformDefinesIt() {
         rule.setContent {
             Host {
                 val requester =
                     rememberDisclosureRequester(DisclosureTarget.Runtime(listOf(NOTIFICATIONS)), text, { results += it })
-                Button(onClick = requester::launch) { Text("Ask") }
-            }
-        }
-        open()
-        assertTrue(results.isEmpty())
-    }
-
-    @Test
-    @Config(sdk = [32])
-    fun aReplacedPermissionIsNotTreatedAsGrantedBelowItsLevel() {
-        rule.setContent {
-            Host {
-                val requester =
-                    rememberDisclosureRequester(
-                        DisclosureTarget.Runtime(listOf("android.permission.READ_MEDIA_IMAGES")),
-                        text,
-                        { results += it },
-                    )
                 Button(onClick = requester::launch) { Text("Ask") }
             }
         }

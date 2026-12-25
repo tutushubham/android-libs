@@ -26,7 +26,7 @@ android {
         version = release(37) { minorApiLevel = 2 }
     }
     defaultConfig {
-        minSdk = 31
+        minSdk = 33
     }
     buildTypes {
         debug {
