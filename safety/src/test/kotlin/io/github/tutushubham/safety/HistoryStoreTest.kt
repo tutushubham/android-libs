@@ -16,10 +16,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -29,6 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 
@@ -63,6 +69,21 @@ class HistoryStoreTest {
         feature: String = "junk",
         measured: Measurement<Long>? = null,
     ) = HistoryEntry(FeatureId(feature), at, ActionResult(ActionStatus.Partial, count, measured))
+
+    @Test
+    fun `after a read error the log is read again`() {
+        open { history, store ->
+            history.add(entry())
+            var reads = 0
+            val failingOnce =
+                object : DataStore<Preferences> by store {
+                    override val data = flow { if (reads++ == 0) throw IOException("disk") else emitAll(store.data) }
+                }
+            val seen = withTimeout(5_000) { DataStoreHistoryStore(failingOnce) { now }.entries.take(2).toList() }
+
+            assertEquals(listOf(emptyList(), listOf(entry())), seen)
+        }
+    }
 
     @Test
     fun `entries survive a restart, newest first, with every field`() {
