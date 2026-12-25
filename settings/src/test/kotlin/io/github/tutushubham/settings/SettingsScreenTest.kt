@@ -106,6 +106,8 @@ class SettingsScreenTest {
         rule.onNodeWithText("Dark").performClick()
         val chosen = Settings(themeMode = ThemeMode.Dark, haptics = false, sound = true)
         rule.waitUntil(5_000) { runBlocking { repository.settings.first() } == chosen }
+        // DataStore shows a value just before its file is in place; a write that changes nothing waits for that.
+        runBlocking { repository.setSound(true) }
 
         // What a restarted app would read: a new store over a copy of the file.
         val copy = File(context.cacheDir, "restart.preferences_pb")

@@ -22,6 +22,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import kotlin.time.Duration.Companion.seconds
+
+// The default is too short for the first composition on a busy machine.
+private val TIMEOUT = 60.seconds
 
 private class TestAction(
     override val id: String,
@@ -148,7 +152,7 @@ class WidgetKitTest {
 
     @Test
     fun onlyTheButtonsThatFitAreDrawn() =
-        runGlanceAppWidgetUnitTest {
+        runGlanceAppWidgetUnitTest(TIMEOUT) {
             setContext(context)
             setAppWidgetSize(DpSize(220.dp, 130.dp))
             val six = (1..6).map { TestAction("a$it", order = it) }
@@ -197,7 +201,7 @@ class WidgetKitTest {
                 listOf("Charging", "Updated 10:42")
             },
         check: GlanceAppWidgetUnitTest.() -> Unit,
-    ) = runGlanceAppWidgetUnitTest {
+    ) = runGlanceAppWidgetUnitTest(TIMEOUT) {
         setContext(context)
         setAppWidgetSize(size)
         provideComposable {
