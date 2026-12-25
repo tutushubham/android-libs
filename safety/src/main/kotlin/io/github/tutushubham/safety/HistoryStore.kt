@@ -14,9 +14,10 @@ import io.github.tutushubham.model.FeatureId
 import io.github.tutushubham.model.HistoryEntry
 import io.github.tutushubham.model.Measurement
 import io.github.tutushubham.model.Source
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.retryWhen
 import java.io.IOException
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -43,6 +44,7 @@ private val Context.historyFile: DataStore<Preferences> by preferencesDataStore(
 public fun HistoryStore(context: Context): HistoryStore = DataStoreHistoryStore(context.applicationContext.historyFile)
 
 private const val MAX_ENTRIES = 200
+private const val RETRY_MILLIS = 1_000L
 private val MAX_AGE = Duration.ofDays(90)
 private val ENTRIES = stringPreferencesKey("entries")
 
@@ -50,11 +52,15 @@ internal class DataStoreHistoryStore(
     private val store: DataStore<Preferences>,
     private val clock: () -> Instant = Instant::now,
 ) : HistoryStore {
-    // An unreadable file shows as an empty log.
+    // A read error shows an empty log and reads again, so later entries still arrive.
     override val entries: Flow<List<HistoryEntry>> =
         store.data
-            .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { retained(decode(it)) }
+            .retryWhen { cause, _ ->
+                if (cause !is IOException) return@retryWhen false
+                emit(emptyPreferences())
+                delay(RETRY_MILLIS)
+                true
+            }.map { retained(decode(it)) }
 
     override suspend fun add(entry: HistoryEntry) {
         store.edit { preferences ->
@@ -89,7 +95,8 @@ internal class DataStoreHistoryStore(
     // Null for a line this version cannot read.
     private fun decodeLine(line: String): HistoryEntry? =
         try {
-            val (at, status, count, value, source, measuredAt, feature) = Fields(line.split("|"))
+            val (at, status, count, value, source) = line.split("|")
+            val (measuredAt, feature) = line.split("|").drop(5)
             val measured =
                 if (value.isEmpty()) {
                     null
@@ -106,22 +113,4 @@ internal class DataStoreHistoryStore(
         } catch (_: IndexOutOfBoundsException) {
             null
         }
-
-    private class Fields(
-        private val values: List<String>,
-    ) {
-        operator fun component1() = values[0]
-
-        operator fun component2() = values[1]
-
-        operator fun component3() = values[2]
-
-        operator fun component4() = values[3]
-
-        operator fun component5() = values[4]
-
-        operator fun component6() = values[5]
-
-        operator fun component7() = values[6]
-    }
 }

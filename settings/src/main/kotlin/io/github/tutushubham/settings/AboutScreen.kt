@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -216,7 +217,7 @@ private fun Licenses(
             stringResource(if (expanded) R.string.factory_settings_expanded else R.string.factory_settings_collapsed)
         val toggle =
             Modifier
-                .clickable { onToggle(license.name) }
+                .clickable(role = Role.Button) { onToggle(license.name) }
                 .semantics { stateDescription = state }
         RowBody(license.name, supporting = null, modifier = toggle)
         if (expanded) {

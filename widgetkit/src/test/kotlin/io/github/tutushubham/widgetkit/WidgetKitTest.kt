@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import kotlin.time.Duration.Companion.seconds
 
 private class TestAction(
     override val id: String,
@@ -37,6 +38,9 @@ private class TestAction(
 
     override fun onClick(context: Context) = deepLinkAction(context, Uri.parse("app://open/$id"))
 }
+
+// The default is 2 s of real time, which composing six actions can pass on a busy machine.
+private val TIMEOUT = 30.seconds
 
 @RunWith(RobolectricTestRunner::class)
 class WidgetKitTest {
@@ -148,7 +152,7 @@ class WidgetKitTest {
 
     @Test
     fun onlyTheButtonsThatFitAreDrawn() =
-        runGlanceAppWidgetUnitTest {
+        runGlanceAppWidgetUnitTest(TIMEOUT) {
             setContext(context)
             setAppWidgetSize(DpSize(220.dp, 130.dp))
             val six = (1..6).map { TestAction("a$it", order = it) }
@@ -197,7 +201,7 @@ class WidgetKitTest {
                 listOf("Charging", "Updated 10:42")
             },
         check: GlanceAppWidgetUnitTest.() -> Unit,
-    ) = runGlanceAppWidgetUnitTest {
+    ) = runGlanceAppWidgetUnitTest(TIMEOUT) {
         setContext(context)
         setAppWidgetSize(size)
         provideComposable {
