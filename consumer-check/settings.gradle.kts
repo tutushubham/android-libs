@@ -9,6 +9,7 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
+    versionCatalogs { create("libs") { from(files("../gradle/libs.versions.toml")) } }
     repositories {
         if (!providers.gradleProperty("fromSource").isPresent) {
             mavenLocal { content { includeGroup("io.github.tutushubham") } }

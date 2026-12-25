@@ -14,7 +14,7 @@ Home-screen widgets on Jetpack Glance: an app's colour schemes, a status-and-but
 Behaviour:
 - Buttons: a widget shows only the actions passed to it. There is no discovery, so put an optional feature's action in the source set of the build that has the feature. `isAvailable` hides it while it cannot be used.
 - No content slot: nothing else, an ad included, can be put on the layout. `dependencyGuard` keeps `ads-*` out of this module.
-- Every button is at least 48 dp and speaks `spokenLabel`; buttons that do not fit are left out from the end (order them by importance). Text lines, then labels, give way to the buttons.
+- Every button is at least 48 dp and speaks `spokenLabel`; buttons that do not fit are left out from the end (order them by importance). Text lines, then labels, give way to the buttons. A full layout without room for the lines under the title puts them beside it. A compact one puts the parts of its first line, separated by ` · `, on two rows (smaller text on a short widget).
 - Set `sizeMode = SizeMode.Exact`. Read changing values inside `provideContent`: Glance may keep a session alive and only recompose it.
 - Refresh is periodic (default 30 minutes, floor 15) and the system may delay it. Show when values were read. Call `requestUpdate` when the app itself changes them.
 - A system screen that may not exist: link to an app screen and open it there (`device`), which can show a message.

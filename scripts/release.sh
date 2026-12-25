@@ -1,29 +1,23 @@
 #!/usr/bin/env bash
-# Publishes one module to GitHub Packages from a tag name "<module>/vX.Y.Z".
-# DRY_RUN=1 does every check and stops before publishing.
+# Releases every module at the one version in gradle.properties, from a tag name "vX.Y.Z".
+# Without --publish it runs every check and publishes nothing.
 set -euo pipefail
 
-tag="${1:?usage: release.sh <module>/vX.Y.Z}"
+usage="usage: release.sh [--publish] vX.Y.Z"
 fail() { echo "release: $*" >&2; exit 1; }
 
-[[ "$tag" =~ ^([a-z][a-z-]*)/v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || fail "tag '$tag' is not <module>/vX.Y.Z"
-module="${BASH_REMATCH[1]}"
-version="${BASH_REMATCH[2]}"
-[[ -f "$module/build.gradle.kts" ]] || fail "no module '$module'"
-grep -q 'factory.publish' "$module/build.gradle.kts" || fail "'$module' is not a published module"
+publish=0
+if [[ "${1:-}" == "--publish" ]]; then publish=1; shift; fi
+tag="${1:?$usage}"
+[[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || fail "tag '$tag' is not vX.Y.Z"
+version="${BASH_REMATCH[1]}"
 
-declared="$(./gradlew -q ":$module:properties" --property version | sed -n 's/^version: //p')"
-[[ "$declared" == "$version" ]] || fail "$module declares version $declared, the tag says $version"
+declared="$(sed -n 's/^libsVersion=\([^[:space:]]*\).*/\1/p' gradle.properties)"
+[[ "$declared" == "$version" ]] || fail "gradle.properties declares version $declared, the tag says $version"
 
-./gradlew ":$module:check" ":$module:generatePomFileForReleasePublication"
-pom="$module/build/publications/release/pom-default.xml"
-# A release must not depend on anything that is still changing, such as an unreleased sibling module.
-if grep -q -- '-SNAPSHOT</version>' "$pom"; then
-    fail "$module depends on a SNAPSHOT; release its dependencies first"
+if [[ "$publish" == "1" ]]; then
+    ./gradlew publishAllPublicationsToGitHubPackagesRepository "-PlibsVersion=$version"
+else
+    ./gradlew check "-PlibsVersion=$version"
+    echo "release: $version passed the checks (nothing published)"
 fi
-
-if [[ "${DRY_RUN:-0}" == "1" ]]; then
-    echo "release: $module $version passed the checks (dry run, nothing published)"
-    exit 0
-fi
-./gradlew ":$module:publishReleasePublicationToGitHubPackagesRepository"
