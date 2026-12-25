@@ -4,6 +4,9 @@ import android.content.Context
 import android.provider.Settings.System
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertHasClickAction
@@ -65,6 +68,8 @@ private class MemoryRepository(
     override suspend fun setHaptics(enabled: Boolean) = write { copy(haptics = enabled) }
 
     override suspend fun setSound(enabled: Boolean) = write { copy(sound = enabled) }
+
+    override suspend fun setWallpaperColors(enabled: Boolean) = write { copy(wallpaperColors = enabled) }
 
     override suspend fun setOnboardingDone(done: Boolean) = write { copy(onboardingDone = done) }
 
@@ -158,6 +163,19 @@ class SettingsScreenTest {
 
         rule.onNodeWithText("Privacy", substring = true).assertDoesNotExist()
         rule.onNodeWithText("Access").assertDoesNotExist()
+    }
+
+    @Test
+    fun theWallpaperColorsSwitchIsOnlyThereWhenTheAppAsksAndStoresTheChoice() {
+        val repository = MemoryRepository()
+        var asked by mutableStateOf(false)
+        show { SettingsScreen(repository, onHelp = {}, onAbout = {}, wallpaperColors = asked) }
+        rule.onNodeWithText("Use wallpaper colors").assertDoesNotExist()
+
+        asked = true
+        rule.onNodeWithText("Use wallpaper colors").assertIsOff().performClick()
+        rule.onNodeWithText("Use wallpaper colors").assertIsOn()
+        assertTrue(repository.settings.value.wallpaperColors)
     }
 
     @Test

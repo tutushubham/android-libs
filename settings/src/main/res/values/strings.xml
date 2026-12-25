@@ -5,6 +5,7 @@
     <string name="factory_settings_theme_system">System</string>
     <string name="factory_settings_theme_light">Light</string>
     <string name="factory_settings_theme_dark">Dark</string>
+    <string name="factory_settings_wallpaper_colors">Use wallpaper colors</string>
     <string name="factory_settings_feedback">Feedback</string>
     <string name="factory_settings_haptics">Haptics</string>
     <string name="factory_settings_haptics_note">Also follows your phone\'s touch feedback setting</string>
