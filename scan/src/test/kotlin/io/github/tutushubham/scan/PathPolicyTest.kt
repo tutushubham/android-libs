@@ -59,6 +59,9 @@ class PathPolicyTest {
             "/storage/emulated/0/Recordings/a" to UserMedia,
             "/storage/emulated/0/Download/clip.MP4" to UserMedia,
             "/storage/emulated/0/Download/photo.heic" to UserMedia,
+            "/storage/emulated/0/Download/photo.AVIF" to UserMedia,
+            "/storage/emulated/0/Download/clip.m4v" to UserMedia,
+            "/storage/emulated/0/Download/shot.nef" to UserMedia,
         )
 
     @Test
