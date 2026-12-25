@@ -163,6 +163,7 @@ class SettingsScreenTest {
 
         rule.onNodeWithText("Privacy", substring = true).assertDoesNotExist()
         rule.onNodeWithText("Access").assertDoesNotExist()
+        rule.onNodeWithText("Use wallpaper colors").assertDoesNotExist()
     }
 
     @Test
