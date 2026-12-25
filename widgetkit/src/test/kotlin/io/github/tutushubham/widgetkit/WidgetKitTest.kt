@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import kotlin.time.Duration.Companion.seconds
 
 private class TestAction(
     override val id: String,
@@ -37,6 +38,9 @@ private class TestAction(
 
     override fun onClick(context: Context) = deepLinkAction(context, Uri.parse("app://open/$id"))
 }
+
+// The default is 2 s of real time, which composing six actions can pass on a busy machine.
+private val TIMEOUT = 30.seconds
 
 @RunWith(RobolectricTestRunner::class)
 class WidgetKitTest {
@@ -139,15 +143,16 @@ class WidgetKitTest {
 
     @Test
     fun linesAndThenLabelsGiveWayToTheButtons() {
-        assertEquals(1, fit(DpSize(300.dp, 130.dp), 1f).lines)
-        assertEquals(2, fit(DpSize(300.dp, 150.dp), 1f).lines)
+        assertEquals(Fit(WidgetLayout.Full, 5, 2, beside = true), fit(DpSize(300.dp, 130.dp), 1f))
+        assertEquals(Fit(WidgetLayout.Full, 5, 2), fit(DpSize(300.dp, 150.dp), 1f))
+        assertEquals(Fit(WidgetLayout.Full, 5, 1, beside = true), fit(DpSize(300.dp, 140.dp), 2f))
         assertEquals(WidgetLayout.Wide, fit(DpSize(300.dp, 139.dp), 2f).layout)
         assertEquals(WidgetLayout.Full, fit(DpSize(300.dp, 140.dp), 2f).layout)
     }
 
     @Test
     fun onlyTheButtonsThatFitAreDrawn() =
-        runGlanceAppWidgetUnitTest {
+        runGlanceAppWidgetUnitTest(TIMEOUT) {
             setContext(context)
             setAppWidgetSize(DpSize(220.dp, 130.dp))
             val six = (1..6).map { TestAction("a$it", order = it) }
@@ -156,19 +161,53 @@ class WidgetKitTest {
             }
             onAllNodes(hasClickAction()).assertCountEquals(4)
             onNode(hasText("Charging")).assertExists()
-            onNode(hasText("Updated 10:42")).assertDoesNotExist()
+            onNode(hasText("Updated 10:42")).assertExists()
         }
+
+    // The sizes a Nothing A063 launcher gives 4x2 and 2x1 cells.
+    @Test
+    fun launcherFourByTwoShowsBothLines() =
+        render(DpSize(288.dp, 136.dp)) {
+            onNode(hasText("Charging · 30.0 °C")).assertExists()
+            onNode(hasText("Updated 10:42")).assertExists()
+            onNode(hasText("Cancel")).assertExists()
+        }
+
+    @Test
+    fun launcherTwoByOneShowsTheWholeStateOnTwoRows() =
+        render(DpSize(136.dp, 61.dp)) {
+            onNode(hasText("Charging")).assertExists()
+            onNode(hasText("30.0 °C")).assertExists()
+            onNode(hasContentDescription("Copy")).assertHasClickAction()
+        }
+
+    @Test
+    fun compactLineSplitsOnlyWhenBothPartsFit() {
+        val line = "Charging · 30.0 °C"
+
+        assertTrue(compactText(line, 61.dp, 1f).small)
+        assertEquals(2, compactText(line, 56.dp, 1f).rows.size)
+        assertEquals(listOf(line), compactText(line, 55.dp, 1f).rows)
+        assertEquals(listOf(line), compactText(line, 61.dp, 1.3f).rows)
+        assertEquals(false, compactText(line, 70.dp, 1f).small)
+    }
 
     private fun render(
         size: DpSize,
+        lines: List<String> =
+            if (size.height == 136.dp || size.height == 61.dp) {
+                listOf("Charging · 30.0 °C", "Updated 10:42")
+            } else {
+                listOf("Charging", "Updated 10:42")
+            },
         check: GlanceAppWidgetUnitTest.() -> Unit,
-    ) = runGlanceAppWidgetUnitTest {
+    ) = runGlanceAppWidgetUnitTest(TIMEOUT) {
         setContext(context)
         setAppWidgetSize(size)
         provideComposable {
             StatusWidgetContent(
                 title = "82%",
-                lines = listOf("Charging", "Updated 10:42"),
+                lines = lines,
                 actions = widgetActions(context, listOf(open, display)),
                 compactAction = open,
             )

@@ -3,8 +3,6 @@ plugins {
     id("factory.publish")
 }
 
-version = "0.1.0-SNAPSHOT"
-
 android {
     testFixtures { enable = true }
     namespace = "io.github.tutushubham.access"

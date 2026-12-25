@@ -22,7 +22,6 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.height
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
@@ -107,11 +106,15 @@ class SettingsScreenTest {
         val chosen = Settings(themeMode = ThemeMode.Dark, haptics = false, sound = true)
         rule.waitUntil(5_000) { runBlocking { repository.settings.first() } == chosen }
 
+        // DataStore shows a value just before its file is in place; a write that changes nothing waits for that. Copying
+        // the file meanwhile can make Windows refuse to replace it.
+        runBlocking { repository.setSound(true) }
+
         // What a restarted app would read: a new store over a copy of the file.
         val copy = File(context.cacheDir, "restart.preferences_pb")
         File(context.filesDir, "datastore/factory_settings.preferences_pb").copyTo(copy, overwrite = true)
         val scope = CoroutineScope(Dispatchers.IO + Job())
-        val stored: Preferences = runBlocking { PreferenceDataStoreFactory.create(scope = scope) { copy }.data.first() }
+        val stored = runBlocking { PreferenceDataStoreFactory.create(scope = scope) { copy }.data.first() }
         scope.cancel()
         assertEquals("Dark", stored[stringPreferencesKey("theme_mode")])
         assertEquals(false, stored[booleanPreferencesKey("haptics")])
