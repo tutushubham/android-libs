@@ -43,6 +43,7 @@ public fun systemReducedMotion(): Boolean {
 internal val LocalReducedMotion = staticCompositionLocalOf { false }
 
 private const val REDUCED_MOTION_MILLIS = 100
+private const val FILL_MILLIS = 900
 
 /** Spring spec for size and position changes; they happen at once when reduced motion is on. */
 @Composable
@@ -53,3 +54,7 @@ public fun <T> dsSpatialSpec(): FiniteAnimationSpec<T> =
 @Composable
 public fun <T> dsEffectsSpec(): FiniteAnimationSpec<T> =
     if (LocalReducedMotion.current) tween(REDUCED_MOTION_MILLIS) else MaterialTheme.motionScheme.defaultEffectsSpec()
+
+/** For a gauge or chart filling once as it arrives; it is full at once when reduced motion is on. */
+@Composable
+public fun <T> dsFillSpec(): FiniteAnimationSpec<T> = if (LocalReducedMotion.current) snap() else tween(FILL_MILLIS)

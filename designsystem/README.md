@@ -4,14 +4,19 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 
 | API | Contract |
 |---|---|
-| `DsTheme(colorScheme, darkTheme, dynamicColor, typography, shapes, statusColors, spacing, reducedMotion, content)` | Wraps `MaterialTheme`. The app passes its brand scheme; with `dynamicColor` the wallpaper scheme replaces it |
+| `DsTheme(colorScheme, darkTheme, dynamicColor, typography, shapes, statusColors, spacing, reducedMotion, gradient, content)` | Wraps `MaterialTheme`. The app passes its brand scheme and, if it has one, its `gradient`; with `dynamicColor` the wallpaper scheme replaces both |
+| `DsGradient(top, bottom)`, `dsGradient(scheme)`, `ScreenBackground { }` | A soft glow from the top centre, by default the background tinted with primary. It paints behind its own content only, so wrap a screen's content, not `AdaptiveScaffold`. An app passing its own pair checks text contrast on `top` itself |
+| `Tile(onClick) { }` | Contained card on the background; with `onClick` the whole tile is one button of at least 48dp |
+| `HeroNumber(value, label, unit)` | The one big number of a screen, read as one item; wraps at large text |
+| `DsTokens.numbers` (`DsNumberStyles`: `hero`, `large`, `medium`) | Light-weight tabular figures on the theme's typography |
+| `dsFillSpec()` | A gauge or chart fills once on arrival; at once when animations are off |
 | `neutralColorScheme(darkTheme)` | Slate scheme for previews, the catalog and tests only |
 | `StatusColors`, `LightStatusColors`, `DarkStatusColors` | Roles `ok`, `caution`, `blocked`, each with on-colour and container pair; always show with an icon and text (A6) |
 | `DsSpacing` (xs 4, s 8, m 16, l 24, xl 32, `touchTarget` 48) | 4dp grid |
 | `DsShapes` | Shape scale XS 4dp to XL 28dp |
 | `DsTypography`, `DsTabularFigures` | M3 scale; semibold `titleMedium` and `headlineSmall`; tabular figures on `displaySmall` |
 | `systemReducedMotion()`, `dsSpatialSpec()`, `dsEffectsSpec()` | Springs from `MaterialTheme.motionScheme`; when animations are off, followed live, movement snaps and effects take a 100 ms fade (A5) |
-| `DsTokens.status`, `.spacing`, `.reducedMotion` | Read what `DsTheme` provides |
+| `DsTokens.status`, `.spacing`, `.reducedMotion`, `.gradient` | Read what `DsTheme` provides |
 | `SourceLabel(source, text)` | Reported / Measured / Estimate, or null for "not reported"; words are `ds_source_*` strings |
 | `StateCard(state, title, body, stateLabel, actions)` | `CardState` Granted / Needed / Unavailable / Blocked / Off by icon and word. `Needed` is for what is required to go on; `Off` is the neutral state for an optional access skipped or denied. Word and title read as one heading; actions wrap |
 | `ResultCard(rows, title)`, `ResultRow` | Label, value and `SourceLabel` per row, read as one item; a "Not reported" value without a source is shown once |
