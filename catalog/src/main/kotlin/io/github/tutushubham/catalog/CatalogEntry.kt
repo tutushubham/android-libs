@@ -26,6 +26,10 @@ val catalogEntries =
             "Ring gauge, sparkline and bar chart, with missing values.",
         ) { ChartsScreen() },
         CatalogEntry(
+            FeatureId("designsystem: map and cell"),
+            "Treemap with zoom, selection and its list; fill cell.",
+        ) { MapScreen() },
+        CatalogEntry(
             FeatureId("designsystem: components"),
             "Source label, state card, result card, locked badge, empty state.",
         ) { ComponentsScreen() },
