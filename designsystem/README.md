@@ -13,6 +13,8 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `RingGauge(rings, center)`, `GaugeRing(label, fraction, valueText, color)` | 1 to 3 concentric rings (first outermost) with a legend; one screen reader stop reading centre and legend. A null fraction draws no ring. Rows with bars above 1.3 font scale or when narrow |
 | `Sparkline(values, contentDescription)` | Readings in order from the start side; null leaves a gap. The description is the chart's only words |
 | `BarChart(bars)`, `Bar(label, value, valueText)` | Zero-based bars with labels, read as one stop with every label and value; rows above 1.3 font scale or when narrow. Every chart fills once on arrival |
+| `Treemap(items, state, selected, onSelectionChange, asList, mapHeight)`, `TreemapItem`, `rememberTreemapState()` | Area in proportion to value; zoom into groups; selection as ids of entries without children. Contract below |
+| `FillCell(level, live, color, surfaceColor, terminal) { }` | A cell filled to the level. Contract below |
 | `neutralColorScheme(darkTheme)` | Slate scheme for previews, the catalog and tests only |
 | `StatusColors`, `LightStatusColors`, `DarkStatusColors` | Roles `ok`, `caution`, `blocked`, each with on-colour and container pair; always show with an icon and text (A6) |
 | `DsSpacing` (xs 4, s 8, m 16, l 24, xl 32, `touchTarget` 48) | 4dp grid |
@@ -35,6 +37,52 @@ Brand-neutral Material 3 tokens and theme (layer L1). No app text, no branding, 
 | `TabletopLayout(top, bottom, info, scrollBottom)` | Top above and bottom below a separating horizontal fold, else one scrolling column; state is kept across folding; `top` must not scroll itself; pass `scrollBottom = false` for a lazy list |
 | `AdaptiveScaffold(destinations, selected, onSelect, info)`, `DsDestination`, `navigationFor(info)` | Navigation bar on compact width, rail from medium; uses `NavigationSuiteScaffold` |
 
-Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog (`Components` screen) and Compose tests for words, semantics and 200% font.
+## Treemap
+
+For "what takes the space": a junk scan or large files map.
+
+```
+[<-] Videos                 [ ]     header, only when zoomed: back, group, value, select all of it
+     31 GB
++---------------+---------+
+| Videos    [-] | Photos  |         tiles: label, value, detail, mark
+| 31 GB         | 18 GB   |
+|               +------+--+
+|               | 6 GB |  |         a tile too small to label is paint only
++---------------+------+--+
+[x] . Installer files, 1.6 GB       rows: what has no usable tile, and what has no number
+[ ] . Private data, Not reported
+```
+
+| State | What shows |
+|---|---|
+| Items | Map, largest first from the top start, mirrored in right-to-left. An item gets a tile it is used through only if the tile is at least 48dp both ways and shows its label and value whole; otherwise a row under the map carries it, so every item is named and reachable |
+| Null, zero or non-finite value | No area; a row |
+| No items | Nothing: the screen shows its own `EmptyState` |
+| `asList`, or font scale above 1.3 | Every item as a row, largest first. The same zoom and selection. The screen owns the map/list switch and its words |
+| Zoomed into a group | Header with back and the group; its children as above. `TreemapState.zoomOut()` is for the screen's `BackHandler`. A group that disappears from the data shows its parent |
+| Selection off (`onSelectionChange` null) | No marks or checkboxes; only groups react |
+| Selected, partly selected | Checkbox mark (tick or dash) and a border, not colour alone |
+| Locked (`selectable = false`) | Cannot be toggled, never emitted; say why in `detail` |
+
+- **Interaction:** tap a group to zoom; tap any other tile or row to toggle it. A group is selected by the checkbox in its row, or in the header once zoomed in; in the map a group's mark only shows. No long press.
+- **Numbers:** only the caller's. The library adds nothing up, so a group's value need not be the sum of its children. A 2dp gap is cut from each tile.
+- **Screen reader:** each tile and row is one stop with its own words; a group says "Selected", "Partly selected" or "Not selected" and "Show contents"; a group's checkbox is "Select <label>".
+- **Motion:** the map scales in once on arrival and on each zoom in; none when animations are off.
+- **Layout:** with a bounded height it scrolls itself with lazy rows (each level opens at its top, and Back returns to where the parent was), which is how to show many items; inside a vertical scroll (also a `TwoPane` or `TabletopLayout` pane that scrolls) rows are not lazy. Keep `rememberTreemapState()` and the selection above any posture branch.
+
+## Fill cell
+
+For one level, such as a battery: the cell is the chart.
+
+| State | What shows |
+|---|---|
+| `level` 0 to 1 | Liquid whose mean height is that part of the cell; above 1 is full; above zero is always visible |
+| `level` null or not a number | An empty outline; `content` says it is not reported |
+| `live` | The surface ripples. Never otherwise, at empty or full, or when animations are off |
+
+`content` holds the large number, status and icon; the library has no words here, and the cell is one screen reader stop reading them. It is 160dp to 200dp wide (times the font scale, within the parent), at least 260dp high, and grows with its content. The liquid is `primaryContainer` under `onSurface` text, both checked for contrast, with a `primary` surface line. The line can cross the content near the level, so keep that text large. Announcing changes (level steps, plug state) is the screen's job.
+
+Every `ds_` string can be overridden by the app. Each component has a preview and screenshot in the catalog and Compose tests for words, semantics and 200% font.
 
 Tests: `./gradlew :designsystem:check` (contrast of the status pairs and the scheme pairs, surface roles included, theme behaviour under Robolectric).

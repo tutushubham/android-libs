@@ -43,6 +43,10 @@ class ContrastTest {
         assertText("$mode caution container", status.onCautionContainer, status.cautionContainer)
         assertText("$mode blocked", status.onBlocked, status.blocked)
         assertText("$mode blocked container", status.onBlockedContainer, status.blockedContainer)
+        // The words over a fill cell, filled and empty, and its surface line.
+        assertText("$mode cell filled", scheme.onSurface, scheme.primaryContainer)
+        assertText("$mode cell empty", scheme.onSurface, scheme.surfaceContainerLow)
+        assertIcon("$mode cell surface", scheme.primary, scheme.surfaceContainerLow)
         listOf("ok" to status.ok, "caution" to status.caution, "blocked" to status.blocked).forEach { (name, color) ->
             assertIcon("$mode $name on surface", color, scheme.surface)
             assertText("$mode $name on surface", color, scheme.surface)

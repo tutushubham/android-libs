@@ -116,12 +116,12 @@ public fun HeroNumber(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs, Alignment.CenterHorizontally)) {
-            Text(value, modifier = Modifier.alignByBaseline(), style = DsTokens.numbers.hero, textAlign = TextAlign.Center)
-            unit?.let { Text(it, modifier = Modifier.alignByBaseline(), style = DsTokens.numbers.medium) }
+            Text(value, modifier = Modifier.alignByBaseline(), style = DsTokens.numbers.hero.ownDirection(), textAlign = TextAlign.Center)
+            unit?.let { Text(it, modifier = Modifier.alignByBaseline(), style = DsTokens.numbers.medium.ownDirection()) }
         }
         Text(
             label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.ownDirection(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )

@@ -1,6 +1,7 @@
 package io.github.tutushubham.designsystem
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,8 +18,7 @@ internal fun Float?.drawable(): Float? = this?.takeIf { it.isFinite() && it >= 0
 
 /** 0 to 1 once, as a chart arrives; it stays 1 across recreation and is 1 at once without animations. */
 @Composable
-internal fun arrivalProgress(): Float {
-    val spec = dsFillSpec<Float>()
+internal fun arrivalProgress(spec: FiniteAnimationSpec<Float> = dsFillSpec()): Float {
     val reduced = DsTokens.reducedMotion
     var arrived by rememberSaveable { mutableStateOf(false) }
     val progress = remember { Animatable(if (arrived || reduced) 1f else 0f) }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.android.tools.screenshot.PreviewTest
 import io.github.tutushubham.designsystem.AdaptiveInfo
 import io.github.tutushubham.designsystem.DsTheme
+import io.github.tutushubham.designsystem.DsTokens
+import io.github.tutushubham.designsystem.FillCell
 import io.github.tutushubham.designsystem.TabletopLayout
 import io.github.tutushubham.designsystem.TwoPane
 import io.github.tutushubham.designsystem.neutralColorScheme
@@ -113,6 +116,51 @@ class CatalogScreenshots {
     @Composable
     fun ChartsRtlPreview() {
         Rtl { ChartsScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1600, showBackground = true)
+    @Composable
+    fun MapPreview() {
+        Themed { MapScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1600, showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+    @Composable
+    fun MapDarkPreview() {
+        Themed(dark = true) { MapScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 360, heightDp = 2100, showBackground = true, fontScale = 2f)
+    @Composable
+    fun MapLargeFontPreview() {
+        Themed { MapScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 400, heightDp = 1600, showBackground = true)
+    @Composable
+    fun MapRtlPreview() {
+        Rtl { MapScreen() }
+    }
+
+    @PreviewTest
+    @Preview(widthDp = 900, heightDp = 500, showBackground = true)
+    @Composable
+    fun MapWidePreview() {
+        Themed { MapScreen() }
+    }
+
+    /** With animations on, the first frame of the ripple. */
+    @PreviewTest
+    @Preview(widthDp = 240, heightDp = 320, showBackground = true)
+    @Composable
+    fun FillCellRipplePreview() {
+        DsTheme(colorScheme = neutralColorScheme(false), darkTheme = false, reducedMotion = false) {
+            FillCell(0.5f, live = true, Modifier.padding(DsTokens.spacing.m)) { Text("50%") }
+        }
     }
 
     @PreviewTest
