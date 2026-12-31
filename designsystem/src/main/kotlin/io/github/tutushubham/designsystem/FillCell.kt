@@ -20,7 +20,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
@@ -119,12 +121,14 @@ public fun FillCell(
             contentAlignment = Alignment.Center,
         ) {
             CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                Column(
-                    modifier = Modifier.padding(DsTokens.spacing.m),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
-                    content = content,
-                )
+                ProvideTextStyle(LocalTextStyle.current.ownDirection()) {
+                    Column(
+                        modifier = Modifier.padding(DsTokens.spacing.m),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(DsTokens.spacing.xs),
+                        content = content,
+                    )
+                }
             }
         }
     }

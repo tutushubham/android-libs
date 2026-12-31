@@ -285,6 +285,30 @@ class TreemapTest {
         rule.onNode(hasText("File 499")).assertIsDisplayed()
     }
 
+    @Test
+    fun aGroupLowInTheListOpensAtItsTopAndBackReturnsToIt() {
+        val groups =
+            List(40) { g ->
+                val children = List(40) { TreemapItem("g${g}f$it", "File $g.$it", (40 - it).toDouble(), "1 MB") }
+                TreemapItem("g$g", "Group $g", (100 - g).toDouble(), "1 GB", children = children)
+            }
+        show { Box(Modifier.height(300.dp)) { Treemap(groups, asList = true) } }
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Group 30"))
+        rule.onNode(hasText("Group 30")).performClick()
+        rule.onNode(hasContentDescription("Back")).assertIsDisplayed()
+        rule.onNode(hasText("File 30.0")).assertIsDisplayed()
+        rule.onNode(hasContentDescription("Back")).performClick()
+        rule.onNode(hasText("Group 30")).assertIsDisplayed()
+    }
+
+    @Test
+    fun aRepeatedIdInABoundedListDoesNotCrash() {
+        val twice = listOf(TreemapItem("x", "First", 2.0, "2 MB"), TreemapItem("x", "Second", 1.0, "1 MB"))
+        show { Box(Modifier.height(300.dp)) { Treemap(twice, asList = true) } }
+        rule.onNode(hasText("First")).assertIsDisplayed()
+        rule.onNode(hasText("Second")).assertIsDisplayed()
+    }
+
     private fun toggle(state: ToggleableState) = SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, state)
 
     private fun state(words: String) = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, words)

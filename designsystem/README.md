@@ -68,8 +68,8 @@ For "what takes the space": a junk scan or large files map.
 - **Interaction:** tap a group to zoom; tap any other tile or row to toggle it. A group is selected by the checkbox in its row, or in the header once zoomed in; in the map a group's mark only shows. No long press.
 - **Numbers:** only the caller's. The library adds nothing up, so a group's value need not be the sum of its children. A 2dp gap is cut from each tile.
 - **Screen reader:** each tile and row is one stop with its own words; a group says "Selected", "Partly selected" or "Not selected" and "Show contents"; a group's checkbox is "Select <label>".
-- **Motion:** the map scales in once on arrival and on each zoom; none when animations are off.
-- **Layout:** with a bounded height it scrolls itself with lazy rows, which is how to show many items; inside a vertical scroll (also a `TwoPane` or `TabletopLayout` pane that scrolls) rows are not lazy. Keep `rememberTreemapState()` and the selection above any posture branch.
+- **Motion:** the map scales in once on arrival and on each zoom in; none when animations are off.
+- **Layout:** with a bounded height it scrolls itself with lazy rows (each level opens at its top, and Back returns to where the parent was), which is how to show many items; inside a vertical scroll (also a `TwoPane` or `TabletopLayout` pane that scrolls) rows are not lazy. Keep `rememberTreemapState()` and the selection above any posture branch.
 
 ## Fill cell
 

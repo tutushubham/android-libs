@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -88,16 +90,25 @@ import kotlin.math.floor
  * children; [selectable] false locks an entry and everything under it. Ids are unique in the whole tree.
  */
 @Immutable
-public data class TreemapItem(
-    val id: String,
-    val label: String,
-    val value: Double?,
-    val valueText: String,
-    val detail: String? = null,
-    val selectable: Boolean = true,
-    val color: Color = Color.Unspecified,
-    val children: List<TreemapItem> = emptyList(),
-)
+public class TreemapItem(
+    public val id: String,
+    public val label: String,
+    public val value: Double?,
+    public val valueText: String,
+    public val detail: String? = null,
+    public val selectable: Boolean = true,
+    public val color: Color = Color.Unspecified,
+    public val children: List<TreemapItem> = emptyList(),
+) {
+    // Not a data class: a later property must not change the signature of a public copy().
+    private fun parts() = listOf(id, label, value, valueText, detail, selectable, color, children)
+
+    override fun equals(other: Any?): Boolean = this === other || (other is TreemapItem && parts() == other.parts())
+
+    override fun hashCode(): Int = parts().hashCode()
+
+    override fun toString(): String = "TreemapItem(id=$id, label=$label, value=$value)"
+}
 
 /** Where a [Treemap] is zoomed to. Keep it above a posture branch; it is saved across recreation. */
 @Stable
@@ -248,6 +259,9 @@ public fun Treemap(
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val labelStyle = MaterialTheme.typography.labelLarge
+    val target = DsTokens.spacing.touchTarget
+    // Each level has its own scroll position: a group opens at its top, and Back returns to where its parent was.
+    val levels = rememberSaveableStateHolder()
     val valueStyle = DsTokens.numbers.medium
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -261,7 +275,7 @@ public fun Treemap(
         val tiles = drawn.zip(rects)
         val whole =
             tiles.filter { (e, rect) ->
-                density.holds(rect, e, select != null, measurer, labelStyle, valueStyle)
+                density.holds(rect, with(density) { target.toPx() }, e, select != null, measurer, labelStyle, valueStyle)
             }
         val inTiles = whole.mapTo(mutableSetOf()) { it.first }
         val rows = entries.filterNot { it in inTiles }
@@ -281,14 +295,17 @@ public fun Treemap(
         }
 
         if (constraints.hasBoundedHeight) {
-            // A key repeated in real data would crash the list.
-            val used = mutableSetOf<String>()
-            LazyColumn(Modifier.width(width)) {
-                item(key = "map") { top() }
-                rows.forEach { e ->
-                    var id = "row:${e.item.id}"
-                    while (!used.add(id)) id += "#"
-                    item(key = id) { rowOf(e) }
+            val path = trail.joinToString("/") { it.id }
+            levels.SaveableStateProvider(path) {
+                LazyColumn(Modifier.width(width), state = rememberLazyListState()) {
+                    // A key repeated in real data would crash the list.
+                    val used = mutableSetOf<String>()
+                    item(key = "map") { top() }
+                    rows.forEach { e ->
+                        var id = "row:${e.item.id}"
+                        while (!used.add(id)) id += "#"
+                        item(key = id) { rowOf(e) }
+                    }
                 }
             }
         } else {
@@ -307,6 +324,7 @@ private const val MID_LUMINANCE = 0.18f
 /** Whether a tile can be a 48dp target that shows its label and value whole, and its mark if it has one. */
 private fun Density.holds(
     rect: Rect,
+    target: Float,
     entry: Entry,
     selection: Boolean,
     measurer: TextMeasurer,
@@ -315,7 +333,6 @@ private fun Density.holds(
 ): Boolean {
     val tileWidth = rect.width - 2 * HalfGap.toPx()
     val tileHeight = rect.height - 2 * HalfGap.toPx()
-    val target = DsSpacing().touchTarget.toPx()
     if (tileWidth < target || tileHeight < target) return false
     val mark = if (selection && entry.leaves.isNotEmpty()) (MarkSize + TilePadding).toPx() else 0f
     val inner = floor(tileWidth - 2 * TilePadding.toPx()).toInt()
@@ -437,9 +454,9 @@ private fun MapTile(
                 Text(
                     e.item.label,
                     modifier = if (selectable) Modifier.padding(end = MarkSize + TilePadding) else Modifier,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelLarge.ownDirection(),
                 )
-                Text(e.item.valueText, style = DsTokens.numbers.medium, softWrap = false)
+                Text(e.item.valueText, style = DsTokens.numbers.medium.ownDirection(), softWrap = false)
                 e.item.detail?.let { Detail(it) }
             }
             // A group shows a mark only once something in it is selected: tapping it zooms.
@@ -462,7 +479,7 @@ private fun Detail(text: String) {
     Text(
         text,
         modifier = Modifier.alpha(if (fits) 1f else 0f),
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.labelSmall.ownDirection(),
         onTextLayout = { fits = !it.hasVisualOverflow },
     )
 }
@@ -494,8 +511,8 @@ private fun Header(
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.ds_back))
         }
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
-            Text(e.item.label, style = MaterialTheme.typography.titleMedium)
-            Text(e.item.valueText, style = MaterialTheme.typography.bodySmall)
+            Text(e.item.label, style = MaterialTheme.typography.titleMedium.ownDirection())
+            Text(e.item.valueText, style = MaterialTheme.typography.bodySmall.ownDirection())
         }
         if (select != null && e.leaves.isNotEmpty()) SelectBox(e, selected, select)
     }
@@ -575,10 +592,10 @@ private fun RowWords(
     ) {
         Box(Modifier.size(12.dp).clip(RoundedCornerShape(2.dp)).background(e.container))
         Column(Modifier.weight(1f)) {
-            Text(e.item.label, style = MaterialTheme.typography.bodyLarge)
-            Text(e.item.valueText, style = MaterialTheme.typography.bodyMedium)
+            Text(e.item.label, style = MaterialTheme.typography.bodyLarge.ownDirection())
+            Text(e.item.valueText, style = MaterialTheme.typography.bodyMedium.ownDirection())
             e.item.detail?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(it, style = MaterialTheme.typography.bodySmall.ownDirection(), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
